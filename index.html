@@ -4,10 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Discover Vexlor's Premium Lot Calculator, Chart Skin Pro, Forex and crypto trading tools, online shopping and local stays in Sri Lanka." />
+    <meta name="keywords" content="Vexlor, Premium Lot Calculator, Chart Skin Pro, forex position size calculator, crypto lot calculator, trading tools Sri Lanka, Kataragama shop, Kataragama guesthouse" />
     <meta name="author" content="Vexlor" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://vexlorlk.vercel.app/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:site_name" content="Vexlor" />
@@ -21,6 +24,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Vexlor digital services" />
+    <meta property="og:image:secure_url" content="https://vexlorlk.vercel.app/social-share.png" />
     <meta name="twitter:image" content="https://vexlorlk.vercel.app/social-share.png" />
     <meta name="twitter:image:alt" content="Vexlor digital services" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -46,21 +50,34 @@
       rel="stylesheet"
     />
 
-    <!-- Structured data: lets Google understand the brand and its social profiles -->
+    <!-- Structured data: lets Google understand the brand, its site and its social profiles -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Vexlor",
-        "url": "https://vexlorlk.vercel.app/",
-        "logo": "https://vexlorlk.vercel.app/icon-512.png",
-        "image": "https://vexlorlk.vercel.app/social-share.png",
-        "description": "Vexlor is a digital brand in Sri Lanka, bringing together tools and online services designed around speed, clarity and quality.",
-        "areaServed": "LK",
-        "sameAs": [
-          "https://t.me/vexlor_lk",
-          "https://www.tiktok.com/@excellentlk",
-          "https://www.facebook.com/share/1ECv43UeP1/"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://vexlorlk.vercel.app/#organization",
+            "name": "Vexlor",
+            "url": "https://vexlorlk.vercel.app/",
+            "logo": "https://vexlorlk.vercel.app/icon-512.png",
+            "image": "https://vexlorlk.vercel.app/social-share.png",
+            "description": "Vexlor is a digital brand in Sri Lanka, bringing together tools and online services designed around speed, clarity and quality.",
+            "areaServed": "LK",
+            "sameAs": [
+              "https://t.me/vexlor_lk",
+              "https://www.tiktok.com/@excellentlk",
+              "https://www.facebook.com/share/1ECv43UeP1/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://vexlorlk.vercel.app/#website",
+            "name": "Vexlor",
+            "url": "https://vexlorlk.vercel.app/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://vexlorlk.vercel.app/#organization" }
+          }
         ]
       }
     </script>
