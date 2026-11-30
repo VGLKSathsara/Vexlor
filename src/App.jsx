@@ -5,6 +5,7 @@ import Services from "./components/Services.jsx";
 import Prices from "./components/Prices.jsx";
 import Footer from "./components/Footer.jsx";
 import FloatingWhatsApp from "./components/FloatingWhatsApp.jsx";
+import Seo from "./components/Seo.jsx";
 import useActiveSection from "./hooks/useActiveSection.js";
 import useReveal from "./hooks/useReveal.js";
 import useOffscreenPause from "./hooks/useOffscreenPause.js";
@@ -17,6 +18,7 @@ export default function App() {
 
   return (
     <>
+      <Seo />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header active={active} />
       <main id="main-content" tabIndex={-1}>
