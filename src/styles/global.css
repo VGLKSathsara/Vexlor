@@ -503,10 +503,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .pricing-card--featured .pricing-card__period { color: #f4c3a2; }
 .pricing-card__offer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 17px; padding: 10px 13px; border: 1px solid rgba(255, 143, 60, .3); border-radius: 12px; background: rgba(244, 162, 97, .12); color: #ffbc8e; font-size: 12px; font-weight: 700; }
 .pricing-card__offer-sparkle { font-size: 18px; }
-.pricing-card__divider { height: 1px; background: var(--line); margin: 26px 0 22px; }
-.pricing-card--featured .pricing-card__divider { background: rgba(255,255,255,.17); }
-.pricing-card__includes { font-size: 12px; font-weight: 800; margin-bottom: 17px; }
-.pricing-card__features { display: grid; align-content: start; gap: 17px; flex: 1; margin-bottom: 32px; }
+.pricing-card__features { display: grid; align-content: start; gap: 17px; flex: 1; margin-bottom: 32px; margin-top: 26px; }
 .pricing-feature { display: flex; align-items: flex-start; gap: 11px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 .pricing-card--featured .pricing-feature { color: rgba(255, 246, 239, .92); }
 .pricing-feature__icon { flex: 0 0 21px; width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; font-size: 12px; font-weight: 800; color: var(--orange-600); background: var(--orange-100); }
@@ -653,7 +650,7 @@ h1,h2,h3{font-family:var(--font-brand);font-weight:600}
 .pricing-card__name{font-size:26px}
 .pricing-card__subtitle,.pricing-card__period,.pricing-feature{font-size:15px;line-height:1.5}
 .pricing-card__price-row{margin-top:20px}
-.pricing-card__includes,.pricing-feature__note,.pricing-card__footnote{font-size:13px}
+.pricing-feature__note,.pricing-card__footnote{font-size:13px}
 .pricing-card__features{gap:14px}
 .pricing-card__badge{background:#82D7D0;color:#1C2B2A}
 .pricing-card--featured .pricing-card__period,.pricing-card--featured .pricing-card__offer{color:#82D7D0}
@@ -662,12 +659,10 @@ h1,h2,h3{font-family:var(--font-brand);font-weight:600}
 .pricing-card__cta{min-height:52px;font-size:15px}
 .pricing-cta-arrow{display:inline-flex;flex-shrink:0;transition:transform .25s ease}
 .pricing-card__cta:hover .pricing-cta-arrow,.pricing-card__cta:focus-visible .pricing-cta-arrow,.pricing-card__cta:active .pricing-cta-arrow{transform:translateX(5px)}
-.pricing-cta-arrow--starter svg{animation:pricing-arrow-nudge 1.6s ease-in-out 2}
-@keyframes pricing-arrow-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .pricing-trust svg{vertical-align:middle}
 .pricing-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:640px){.pricing-grid[data-count="4"]{grid-template-columns:1fr;gap:16px}.pricing-card__top:empty{min-height:0}.pricing-grid[data-count="4"] .pricing-card{padding:24px}}
-@media(prefers-reduced-motion:reduce){.pricing-cta-arrow,.pricing-cta-arrow--starter svg{animation:none;transition:none}.pricing-card__cta:hover .pricing-cta-arrow,.pricing-card__cta:focus-visible .pricing-cta-arrow,.pricing-card__cta:active .pricing-cta-arrow{transform:none}}
+@media(prefers-reduced-motion:reduce){.pricing-cta-arrow{transition:none}.pricing-card__cta:hover .pricing-cta-arrow,.pricing-card__cta:focus-visible .pricing-cta-arrow,.pricing-card__cta:active .pricing-cta-arrow{transform:none}}
 
 /* Compact pricing layout: four plans on wide screens, two on tablets. */
 .pricing-grid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1120px;margin-top:30px}
@@ -680,17 +675,12 @@ h1,h2,h3{font-family:var(--font-brand);font-weight:600}
 .pricing-card__old-price{font-size:15px}
 .pricing-card__period{margin-top:6px}
 .pricing-card__offer{margin-top:10px;padding:7px 9px;font-size:11px}
-.pricing-card__divider{margin:14px 0 12px}
-.pricing-card__includes{margin-bottom:10px;font-size:12px}
-.pricing-card__features{gap:9px;margin-bottom:18px}
+.pricing-card__features{gap:9px;margin-bottom:18px;margin-top:16px}
 .pricing-feature__note,.pricing-card__footnote{font-size:11px}
 .pricing-card__cta{min-height:44px;padding:10px 12px;font-size:13px}
 .pricing-card__footnote{margin-top:8px}
-.pricing-cta-arrow--starter svg{animation:none}
-.pricing-cell.is-in .pricing-cta-arrow--starter svg{animation:pricing-arrow-nudge 1.6s ease-in-out 2}
 @media(max-width:1050px){.pricing-grid[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
 @media(max-width:560px){.pricing-grid[data-count="4"]{grid-template-columns:1fr;max-width:420px;gap:12px}.pricing-grid[data-count="4"] .pricing-card{padding:18px}.pricing-card__top:empty{min-height:0}}
-@media(prefers-reduced-motion:reduce){.pricing-cell.is-in .pricing-cta-arrow--starter svg{animation:none}}
 
 /* Final usability polish */
 .pricing-card__cta,.theme-toggle,.burger{min-height:44px}
@@ -700,3 +690,10 @@ h1,h2,h3{font-family:var(--font-brand);font-weight:600}
 :focus-visible{outline-offset:4px}
 .vex-art>span{color:#82D7D0}
 @media(max-width:560px){.pricing-card__subtitle,.pricing-card__period,.pricing-feature{font-size:14px}.pricing-card__cta{font-size:14px}}
+
+/* Pricing cards: icon tile + "Most Popular" tag, matching the reference layout */
+.pricing-card__top{justify-content:space-between}
+.pricing-card__icon{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--orange-100);color:var(--orange-600)}
+.pricing-card--featured .pricing-card__icon{background:rgba(130,215,208,.18);color:#82D7D0}
+.pricing-card__cta:not(.pricing-card__cta--featured){justify-content:center}
+@media(max-width:560px){.pricing-card__icon{width:40px;height:40px;border-radius:12px}}
