@@ -76,6 +76,7 @@ export const PRICING = {
   plans: [
     {
       name: "Starter",
+      icon: "leaf",
       subtitle: "Make every chart yours.",
       price: 1.99,
       period: "Chart Skin Pro access",
@@ -88,6 +89,7 @@ export const PRICING = {
     },
     {
       name: "Standard",
+      icon: "shield",
       subtitle: "Lock in one market, for life.",
       price: 8.99,
       period: "Lifetime calculator access",
@@ -101,6 +103,7 @@ export const PRICING = {
     },
     {
       name: "Popular",
+      icon: "star",
       subtitle: "Trade both markets at once.",
       price: 9.99,
       period: "30 days of calculator access",
@@ -113,6 +116,7 @@ export const PRICING = {
     },
     {
       name: "Pro Bundle",
+      icon: "bolt",
       subtitle: "Everything you need. One price.",
       price: 14.99,
       featured: true,
