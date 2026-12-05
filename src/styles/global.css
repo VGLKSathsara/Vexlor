@@ -569,8 +569,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .service-row:hover { padding-left: 0; } }
 
 /* Vexlor identity v2 — shared semantic surfaces and responsive layout */
-:root{--orange:#82D7D0;--orange-600:#2F7D76;--orange-hover:#9FE3DC;--orange-100:#E2F5F2;--ink:#1C2B2A;--ink-2:#344745;--muted:#5B6B69;--bg:#F5FAF9;--paper-deep:#E8F3F1;--white:#FFFFFF;--line:#D8E8E5;--font-brand:"Poppins",var(--font);--radius:16px;--shadow:0 8px 24px rgba(28,43,42,.07)}
-:root[data-theme="dark"]{color-scheme:dark;--ink:#EAF5F3;--ink-2:#C6D9D6;--muted:#9FB3B0;--bg:#0F1A19;--paper-deep:#203330;--white:#16221F;--line:#354744;--orange-600:#82D7D0;--orange-100:#263E39;--shadow:none}
+/*
+  Theme tokens — single source of truth for light/dark. Every component
+  reads the page background from --bg (and surfaces/text from --white,
+  --ink, etc.) instead of hard-coding colors, so switching the
+  `data-theme` attribute on <html> re-themes the whole site.
+  --bg is pinned to the two required values: light #F9FAFB, dark #0A0A0A.
+  --ink/--muted/--white/--line are tuned so text and surfaces keep
+  WCAG AA contrast (>=4.5:1 for body text) against that --bg.
+*/
+:root{--orange:#82D7D0;--orange-600:#2F7D76;--orange-hover:#9FE3DC;--orange-100:#E2F5F2;--ink:#1C2B2A;--ink-2:#344745;--muted:#5B6B69;--bg:#F9FAFB;--paper-deep:#E8F3F1;--white:#FFFFFF;--line:#D8E8E5;--font-brand:"Poppins",var(--font);--radius:16px;--shadow:0 8px 24px rgba(28,43,42,.07);color-scheme:light}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#EAF5F3;--ink-2:#C6D9D6;--muted:#9FB3B0;--bg:#0A0A0A;--paper-deep:#1C1C1C;--white:#141414;--line:#2A2A2A;--orange-600:#82D7D0;--orange-100:#263E39;--shadow:none}
 h1,h2,h3{font-family:var(--font-brand);font-weight:600}
 .brand__text{font-style:normal;font-weight:700;font-size:23px;letter-spacing:-1px}
 .brand:hover .brand__mark{transform:none}

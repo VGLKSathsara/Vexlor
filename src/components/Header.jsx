@@ -1,14 +1,29 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NAV } from "../data/site.js";
 
+const THEME_KEY = "vexlor-theme";
+
 export default function Header({ active }) {
   const [open, setOpen] = useState(false);
+
   const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem("vexlor-theme") === "dark"; } catch { return false; }
+    try {
+      const stored = localStorage.getItem(THEME_KEY);
+      if (stored === "dark" || stored === "light") return stored === "dark";
+    } catch {}
+    // No saved choice yet: fall back to what index.html's inline bootstrap
+    // script already applied from the OS preference (prefers-color-scheme),
+    // so React never contradicts the pre-paint theme on first load.
+    if (typeof document !== "undefined") return document.documentElement.dataset.theme === "dark";
+    return false;
   });
+
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    try { localStorage.setItem("vexlor-theme", dark ? "dark" : "light"); } catch {}
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", dark ? "#0A0A0A" : "#F9FAFB");
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch {}
   }, [dark]);
   const [scrolled, setScrolled] = useState(false);
   const [pill, setPill] = useState(null);
