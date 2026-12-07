@@ -1,46 +1,6 @@
-import { useEffect, useRef, useState } from "react";
 import { ABOUT } from "../data/site.js";
 import SocialIcon from "./SocialIcons.jsx";
 import Reveal from "./Reveal.jsx";
-
-// Counts "100+" up from 0 the first time it is on screen. Non-numeric values render as-is.
-function CountUp({ value }) {
-  const m = /^(\d+)(.*)$/.exec(value);
-  const ref = useRef(null);
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    if (!m) return;
-    const target = Number(m[1]);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      setN(target);
-      return;
-    }
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (t) => {
-          const p = Math.min(1, (t - t0) / 1400);
-          setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.6 }
-    );
-    io.observe(ref.current);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
-
-  return <span ref={ref}>{m ? `${n}${m[2]}` : value}</span>;
-}
 
 export default function About() {
   return (
@@ -76,7 +36,7 @@ export default function About() {
         <Reveal as="ul" delay={120} className="stats">
           {ABOUT.stats.map((s) => (
             <li key={s.label} className="stat">
-              <strong><CountUp value={s.value} /></strong>
+              <strong>{s.value}</strong>
               <span>{s.label}</span>
             </li>
           ))}

@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container footer__inner">
         <div className="footer__brand">
           <a href="#home" className="brand" aria-label="Vexlor home">
-            <img src="/vexlor-mark.svg" alt="" className="brand__mark" /><span className="brand__text">
+            <img src="/vexlor-mark.svg" width="30" height="30" alt="" className="brand__mark" /><span className="brand__text">
               vexlor
             </span>
           </a>
@@ -41,7 +41,7 @@ export default function Footer() {
       </div>
 
       <div className="container footer__bottom">
-        <small>© {new Date().getFullYear()} Vexlor. All rights reserved.</small>
+        <small suppressHydrationWarning>© {new Date().getFullYear()} Vexlor. All rights reserved.</small>
         <a href="#home" className="footer__top">
           Back to top <span aria-hidden="true">↑</span>
         </a>

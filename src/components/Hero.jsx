@@ -2,6 +2,12 @@ import { useEffect, useRef } from "react";
 function ParticleMark() {
   const ref = useRef(null);
   useEffect(() => {
+    // Static SVG is the default on touch devices, reduced-motion settings,
+    // and browsers without the required canvas/observer APIs.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !("ResizeObserver" in window) || !("IntersectionObserver" in window) ||
+        !("Path2D" in window)) return;
     const canvas = ref.current, ctx = canvas.getContext("2d");
     if (!ctx) return;
     const mask = document.createElement("canvas");
@@ -23,7 +29,7 @@ function ParticleMark() {
     function clear(){mouse=null;wake();}
     function draw(t){
       frame=0;
-      if(!visible||document.hidden)return;
+      if(!visible||document.hidden||!w||!h)return;
       ctx.clearRect(0,0,w,h);
       const seconds=motion.matches?7.6:Math.max(0,(t-start)/1000);
       const clamp=n=>Math.max(0,Math.min(1,n));
@@ -42,27 +48,38 @@ function ParticleMark() {
       ctx.fillText("VEXLOR",0,0,w*.88);
       ctx.restore();
       ctx.globalAlpha=1;
-      for(const p of points){
+      const radius=Math.max(.65,s/240*.78);
+      ctx.globalAlpha=(.55+.45*e)*Math.cos(angle);
+      // Batch particles into two paths instead of thousands of fill calls.
+      for(const light of [true,false]) {
+        ctx.fillStyle=light?"#82D7D0":"#3E9C94";
+        ctx.beginPath();
+        for(const p of points){
+          if(p.light!==light)continue;
         const px=p.x*e+Math.cos(p.a)*p.r*(1-e),py=p.y*e+Math.sin(p.a)*p.r*(1-e);
         const perspective=1/(1+px*Math.sin(angle)*.6);
         let x=w/2+s*px*Math.cos(angle)*perspective,y=h/2-h*.15*r+s*py*perspective;
         if(!motion.matches&&mouse){const dx=x-mouse.x,dy=y-mouse.y,d=Math.hypot(dx,dy);if(d>0&&d<65){x+=dx/d*(65-d)*.42;y+=dy/d*(65-d)*.42;}}
-        ctx.fillStyle=p.light?"#82D7D0":"#3E9C94";
-        ctx.globalAlpha=(.55+.45*e)*Math.cos(angle);ctx.beginPath();ctx.arc(x,y,Math.max(.65,s/240*.78),0,Math.PI*2);ctx.fill();
+          ctx.moveTo(x+radius,y);
+          ctx.arc(x,y,radius,0,Math.PI*2);
+        }
+        ctx.fill();
       }
       ctx.globalAlpha=1;
-      if(!motion.matches&&(seconds<7.6||mouse))frame=requestAnimationFrame(draw);
+      canvas.dataset.ready="true";
+      // Once settled, pointer events trigger a single redraw, not a permanent loop.
+      if(!motion.matches&&seconds<7.6)frame=requestAnimationFrame(draw);
     }
-    function wake(){if(!frame)frame=requestAnimationFrame(draw);}
+    function wake(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(draw);}
     const ro=new ResizeObserver(()=>{resize();wake();});ro.observe(canvas);
     const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake();});io.observe(canvas);
     const theme=new MutationObserver(wake);theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
     canvas.addEventListener("pointermove",pointer);canvas.addEventListener("pointerleave",clear);canvas.addEventListener("pointerup",clear);canvas.addEventListener("pointercancel",clear);
     document.addEventListener("visibilitychange",wake);motion.addEventListener("change",wake);
     resize();wake();
-    return()=>{cancelAnimationFrame(frame);ro.disconnect();io.disconnect();theme.disconnect();canvas.removeEventListener("pointermove",pointer);canvas.removeEventListener("pointerleave",clear);canvas.removeEventListener("pointerup",clear);canvas.removeEventListener("pointercancel",clear);document.removeEventListener("visibilitychange",wake);motion.removeEventListener("change",wake);};
+    return()=>{delete canvas.dataset.ready;cancelAnimationFrame(frame);ro.disconnect();io.disconnect();theme.disconnect();canvas.removeEventListener("pointermove",pointer);canvas.removeEventListener("pointerleave",clear);canvas.removeEventListener("pointerup",clear);canvas.removeEventListener("pointercancel",clear);document.removeEventListener("visibilitychange",wake);motion.removeEventListener("change",wake);};
   },[]);
-  return <canvas ref={ref} style={{position:"absolute",inset:0,width:"100%",height:"100%",zIndex:1,touchAction:"pan-y"}} />;
+  return <canvas ref={ref} className="vex-particles" />;
 }
 import { HERO } from "../data/site.js";
 export default function Hero() {
@@ -74,7 +91,7 @@ export default function Hero() {
         <p className="vex-description">{HERO.text}</p>
         <div className="hero__cta"><a className="btn btn--primary" href="#service">Explore services <span aria-hidden="true">↗</span></a><a className="btn btn--light" href="#prices">View pricing</a></div>
       </div>
-      <div className="vex-art" aria-hidden="true" style={{background:"var(--bg)",borderColor:"var(--line)"}}><div className="vex-grid"/><ParticleMark/><span>01 / DESIGNED FOR PROGRESS</span></div>
+      <div className="vex-art" aria-hidden="true" style={{background:"var(--bg)",borderColor:"var(--line)"}}><div className="vex-grid"/><ParticleMark/><div className="vex-fallback"><img src="/vexlor-mark.svg" width="120" height="120" alt="" /><strong>VEXLOR</strong></div><span>01 / DESIGNED FOR PROGRESS</span></div>
     </div>
   </section>;
 }

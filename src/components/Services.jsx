@@ -81,7 +81,7 @@ export default function Services() {
               </span>
 
               {/* Whole row is clickable via this link (stretched with CSS) */}
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="service-row__cta service-row__stretch">
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="service-row__cta service-row__stretch" aria-label={`${s.cta}: ${s.title}`}>
                 {s.cta} <span aria-hidden="true">↗</span>
               </a>
 
