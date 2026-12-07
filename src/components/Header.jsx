@@ -2,29 +2,27 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { NAV } from "../data/site.js";
 
 const THEME_KEY = "vexlor-theme";
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function Header({ active }) {
   const [open, setOpen] = useState(false);
 
-  const [dark, setDark] = useState(() => {
-    try {
-      const stored = localStorage.getItem(THEME_KEY);
-      if (stored === "dark" || stored === "light") return stored === "dark";
-    } catch {}
-    // No saved choice yet: fall back to what index.html's inline bootstrap
-    // script already applied from the OS preference (prefers-color-scheme),
-    // so React never contradicts the pre-paint theme on first load.
-    if (typeof document !== "undefined") return document.documentElement.dataset.theme === "dark";
-    return false;
-  });
+  // Match the static HTML on the first render; the head bootstrap already
+  // applies the saved or system theme before paint.
+  const [dark, setDark] = useState(false);
+  useBrowserLayoutEffect(() => {
+    setDark(document.documentElement.dataset.theme === "dark");
+  }, []);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#0A0A0A" : "#F9FAFB");
-    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch {}
-  }, [dark]);
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme !== "dark";
+    const theme = next ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next ? "#0A0A0A" : "#F9FAFB");
+    try { localStorage.setItem(THEME_KEY, theme); } catch {}
+    setDark(next);
+  }
   const [scrolled, setScrolled] = useState(false);
   const [pill, setPill] = useState(null);
   const [anim, setAnim] = useState(false);
@@ -35,17 +33,29 @@ export default function Header({ active }) {
 
   // shadow + scroll progress bar
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8);
+    let frame = 0;
+    let previousScrolled;
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const nextScrolled = y > 8;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      if (previousScrolled !== nextScrolled) {
+        previousScrolled = nextScrolled;
+        setScrolled(nextScrolled);
       }
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -59,15 +69,17 @@ export default function Header({ active }) {
     setPill({ left: link.offsetLeft, top: link.offsetTop, width: link.offsetWidth, height: link.offsetHeight });
   }, []);
 
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     measure();
   }, [active, open, measure]);
 
   useEffect(() => {
     window.addEventListener("resize", measure);
-    document.fonts?.ready.then(measure);
+    let mounted = true;
+    document.fonts?.ready.then(() => { if (mounted) measure(); });
     const t = setTimeout(() => setAnim(true), 150); // no slide-in on first paint
     return () => {
+      mounted = false;
       window.removeEventListener("resize", measure);
       clearTimeout(t);
     };
@@ -112,7 +124,7 @@ export default function Header({ active }) {
       <div className="progress" ref={barRef} aria-hidden="true" />
       <div className="header__bar">
         <a href="#home" className="brand" onClick={go} aria-label="Vexlor home">
-          <img src="/vexlor-mark.svg" alt="" className="brand__mark" />
+          <img src="/vexlor-mark.svg" width="30" height="30" alt="" className="brand__mark" />
           <span className="brand__text">
             vexlor
           </span>
@@ -139,7 +151,7 @@ export default function Header({ active }) {
           </a>
         </div>
 
-        <button className="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed={dark} onClick={() => setDark(v => !v)}><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"block",margin:"auto"}}>{dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></> : <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>}</svg></button>
+        <button className="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed={dark} onClick={toggleTheme}><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"block",margin:"auto"}}>{dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></> : <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>}</svg></button>
         <button
           className={`burger ${open ? "is-open" : ""}`}
           onClick={() => setOpen((v) => !v)}

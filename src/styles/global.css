@@ -707,3 +707,22 @@ h1,h2,h3{font-family:var(--font-brand);font-weight:600}
 .pricing-card--featured .pricing-card__icon{background:rgba(130,215,208,.18);color:#82D7D0}
 .pricing-card__cta:not(.pricing-card__cta--featured){justify-content:center}
 @media(max-width:560px){.pricing-card__icon{width:40px;height:40px;border-radius:12px}}
+
+/* Performance pass: static first paint, lightweight touch-device rendering. */
+.vex-particles { position:absolute; inset:0; width:100%; height:100%; z-index:2; touch-action:pan-y; }
+.vex-fallback { position:relative; z-index:1; display:grid; justify-items:center; gap:8px; width:100%; pointer-events:none; }
+.vex-fallback img { width:55%; height:auto; aspect-ratio:1; }
+.vex-fallback strong { color:var(--accent-ink); font:600 clamp(24px,5vw,58px)/1 var(--font); }
+.vex-particles[data-ready] + .vex-fallback { visibility:hidden; }
+.vex-art>span { z-index:3; color:var(--accent-ink); }
+.site-ad { max-width:1120px; margin-inline:auto; min-width:0; }
+.vex-copy, .vex-art, .pricing-card, .service-row__body { min-width:0; }
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  .header__bar,.is-scrolled .header__bar { background:var(--white); backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .whatsapp-float::after { animation:none; }
+}
+@media (max-width:480px) {
+  .vex-copy h1 { font-size:clamp(32px,10vw,46px); overflow-wrap:anywhere; }
+  .hero__cta .btn { max-width:100%; }
+  .pricing-card__cta { white-space:normal; text-align:center; }
+}

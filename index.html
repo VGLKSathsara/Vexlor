@@ -3,6 +3,7 @@
   <head>
     
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#F9FAFB" />
     <!--
       Theme bootstrap: runs synchronously, before any CSS paints, so the
       correct background (light #F9FAFB / dark #0A0A0A, see
@@ -67,7 +68,6 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#F9FAFB" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Vexlor" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -76,8 +76,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      rel="stylesheet" media="print" onload="this.media='all'"
     />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet" /></noscript>
 
     <!-- Structured data: lets Google understand the brand, its site and its social profiles -->
     <script type="application/ld+json">
@@ -114,7 +115,10 @@
   </head>
   <body>
     
-<!-- First Unit -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <div class="site-ad" aria-label="Advertisement">
+<!-- Existing responsive ad unit, below primary content. -->
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="ca-pub-4321351170191904"
@@ -122,10 +126,9 @@
      data-ad-format="auto"
      data-full-width-responsive="true"></ins>
 <script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
+     (window.adsbygoogle = window.adsbygoogle || []).push({});
 </script>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    </div>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4321351170191904"
      crossorigin="anonymous"></script>
   </body>
