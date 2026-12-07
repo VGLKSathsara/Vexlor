@@ -2,7 +2,7 @@
 
 - Static prerendering uses React's server renderer at build time, then hydrates the same components in the browser. No server runtime is required.
 - Service structured data is generated from the existing service catalog.
-- Desktop particles batch canvas draws; touch and reduced-motion users receive a static SVG. Settled desktop particles redraw only for input or environmental changes.
+- The original particle density, rotation, easing and sequence run on desktop and touch devices. Particle vectors are precomputed and canvas draws are batched. The animation pauses off-screen and resumes where it stopped. Settled particles redraw only for input or environmental changes; reduced-motion preferences show the final frame, and the SVG is a no-canvas/no-JS fallback.
 - The existing ad publisher and slot are preserved below primary content; verify fill and revenue with the site's owner.
 - Header scrolling is coalesced into animation frames; theme choice is written only on explicit toggle. Stats display their final values rather than animating from zero.
 - Fonts load asynchronously with a no-script fallback; validate font-related layout shifts on real devices.
