@@ -27,3 +27,11 @@ test("built page uses bundled client assets", () => {
   assert.ok(!html.includes('src="/src/main.jsx"'));
   assert.match(html, /src="[^"]*\/assets\/[^"]+\.js"/);
 });
+
+
+test("AdSense authorization is published at the site root", async () => {
+  const source = await readFile(new URL("../public/ads.txt", import.meta.url), "utf8");
+  const published = await readFile(new URL("../dist/ads.txt", import.meta.url), "utf8");
+  assert.equal(published, source);
+  assert.equal(published.trim(), "google.com, pub-4321351170191904, DIRECT, f08c47fec0942fa0");
+});
