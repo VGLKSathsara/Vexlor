@@ -4,6 +4,9 @@ import App from "./App.jsx";
 import "./styles/global.css";
 
 const root = document.getElementById("root");
-const app = <React.StrictMode><App /></React.StrictMode>;
+// Reuse the prerendered offer snapshot for the first hydration render.
+const snapshot = root.querySelector('#prices')?.dataset.offerActive;
+const initialOfferActive = snapshot === undefined ? undefined : snapshot === 'true';
+const app = <React.StrictMode><App initialOfferActive={initialOfferActive} /></React.StrictMode>;
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);

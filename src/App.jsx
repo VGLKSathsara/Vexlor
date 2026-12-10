@@ -10,7 +10,7 @@ import useReveal from "./hooks/useReveal.js";
 import useOffscreenPause from "./hooks/useOffscreenPause.js";
 import { SECTION_IDS } from "./data/site.js";
 
-export default function App() {
+export default function App({ initialOfferActive } = {}) {
   const active = useActiveSection(SECTION_IDS);
   useReveal();
   useOffscreenPause();
@@ -23,7 +23,7 @@ export default function App() {
         <Hero />
         <About />
         <Services />
-        <Prices />
+        <Prices initialOfferActive={initialOfferActive} />
       </main>
       <Footer />
       <FloatingWhatsApp />

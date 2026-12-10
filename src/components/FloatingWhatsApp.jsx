@@ -13,7 +13,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-float"
-      aria-label={`Chat with us on WhatsApp: ${whatsapp.handle}`}
+      aria-label={`Chat with us on WhatsApp: ${whatsapp.handle} (opens in a new tab)`}
       title="Chat with us on WhatsApp"
     >
       <SocialIcon name="whatsapp" />

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { HERO } from "../data/site.js";
 
 const DURATION = 7.6;
+const PLAYBACK_SECONDS = 4.8; // Finish decorative motion within five seconds.
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const smooth = (n) => {
   const x = clamp(n);
@@ -72,7 +73,7 @@ function ParticleMark() {
       // Resume the sequence from where it paused instead of skipping frames
       // after a tab switch or a scroll off-screen.
       if (motion.matches) elapsed=DURATION;
-      else if (lastFrame!==null) elapsed=Math.min(DURATION,elapsed+Math.min(100,Math.max(0,t-lastFrame))/1000);
+      else if (lastFrame!==null) elapsed=Math.min(DURATION,elapsed+Math.min(100,Math.max(0,t-lastFrame))/1000 * DURATION / PLAYBACK_SECONDS);
       lastFrame=t;
       const seconds=elapsed;
       ctx.clearRect(0,0,w,h);
@@ -163,7 +164,7 @@ export default function Hero() {
         <p className="vex-eyebrow">VEXLOR / PRECISION IN MOTION</p>
         <h1>{HERO.titleTop}<br/><span>{HERO.titleBrand}</span></h1>
         <p className="vex-description">{HERO.text}</p>
-        <div className="hero__cta"><a className="btn btn--primary" href="#service">Explore services <span aria-hidden="true">↗</span></a><a className="btn btn--light" href="#prices">View pricing</a></div>
+        <div className="hero__cta"><a className="btn btn--primary" href="#service">Explore services <span aria-hidden="true">↓</span></a><a className="btn btn--light" href="#prices">View pricing</a></div>
       </div>
       <div className="vex-art" aria-hidden="true" style={{background:"var(--bg)",borderColor:"var(--line)"}}><div className="vex-grid"/><ParticleMark/><div className="vex-fallback"><img src="/vexlor-mark.svg" width="120" height="120" alt="" /><strong>VEXLOR</strong></div><span>01 / DESIGNED FOR PROGRESS</span></div>
     </div>

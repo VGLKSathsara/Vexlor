@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { isOfferActive, formatPrice } from "../data/pricing.js";
 import { PRICING, ABOUT } from "../data/site.js";
 import Reveal from "./Reveal.jsx";
 
@@ -17,26 +19,49 @@ function PriceIcon({ kind }) {
   return <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICON_PATHS[kind]}/></svg>;
 }
 
-const formatPrice = (amount) => `$${amount.toFixed(2)}`;
-
-export default function Prices() {
+export default function Prices({ initialOfferActive } = {}) {
   const { offer } = PRICING;
+  // Match prerendered HTML on hydration, then update expired offers in the browser.
+  const [offerActive, setOfferActive] = useState(() => initialOfferActive ?? isOfferActive());
+  useEffect(() => {
+    let timer;
+    const refresh = () => {
+      clearTimeout(timer);
+      const active = isOfferActive();
+      setOfferActive(active);
+      if (active) timer = setTimeout(refresh, Math.min(2147483647, Math.max(1, Date.parse(offer.endsAt) - Date.now())));
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [offer]);
 
   return (
-    <section id="prices" className="section pricing-section" aria-labelledby="pricing-title">
+    <section id="prices" className="section pricing-section" aria-labelledby="pricing-title" data-offer-active={offerActive}>
       <div className="container">
         <Reveal className="pricing-heading">
           <h2 id="pricing-title" className="section__title">{PRICING.title}</h2>
           <p className="section__text">{PRICING.description}</p>
+          <p className="pricing-purchase-info">{`All prices in ${PRICING.currency}. Choose a plan to contact us on WhatsApp and confirm payment, Chart Skin Pro access duration and any renewal terms before purchase.`}</p>
         </Reveal>
 
         <div className="pricing-grid" data-live data-count={PRICING.plans.length}>
           {PRICING.plans.map((plan, index) => {
-            const hasOffer = plan.featured && offer.active;
+            const hasOffer = plan.featured && offerActive;
             const price = hasOffer ? offer.promotionalPrice : plan.price;
             const whatsapp = ABOUT.socials.find(s => s.id === "whatsapp").url;
-            const message = `Hi Vexlor! I am interested in the ${plan.name} plan (${formatPrice(price)}). ${plan.period}.${plan.name === "Standard" ? " I would like to discuss my Forex or Crypto market choice." : ""} Please share purchase details.`;
-            const purchaseUrl = `${whatsapp}?text=${encodeURIComponent(message)}`;
+            const makePurchaseUrl = (active) => {
+              const quotedPrice = plan.featured && active ? offer.promotionalPrice : plan.price;
+              const period = plan.period.trim().replace(/[.]+$/, "");
+              const message = `Hi Vexlor! I am interested in the ${plan.name} plan (${formatPrice(quotedPrice)}). ${period}.${plan.name === "Standard" ? " I would like to discuss my Forex or Crypto market choice." : ""} Please confirm current pricing and purchase details.`;
+              return `${whatsapp}?text=${encodeURIComponent(message)}`;
+            };
+            const purchaseUrl = makePurchaseUrl(offerActive);
             const savings = hasOffer ? Math.round((1 - price / offer.regularPrice) * 100) : 0;
 
             return (
@@ -44,19 +69,19 @@ export default function Prices() {
                 <article className={`pricing-card${plan.featured ? " pricing-card--featured" : ""}`}>
                   <div className="pricing-card__top">
                     {plan.icon && <span className="pricing-card__icon" aria-hidden="true"><PriceIcon kind={plan.icon}/></span>}
-                    {plan.featured && <span className="pricing-card__badge">Most Popular</span>}
+                    {plan.featured && <span className="pricing-card__badge">{hasOffer ? "Best value" : "Lifetime bundle"}</span>}
                   </div>
                   <h3 className="pricing-card__name">{plan.name}</h3>
                   <p className="pricing-card__subtitle">{plan.subtitle}</p>
 
                   <div className="pricing-card__price-row">
-                    <span className="pricing-card__price">{formatPrice(price)}</span>
-                    {hasOffer && <span className="pricing-card__old-price">{formatPrice(offer.regularPrice)}</span>}
+                    <span className="pricing-card__price">{hasOffer && <span className="pricing-sr-only">Sale price: </span>}{formatPrice(price)}</span>
+                    {hasOffer && <del className="pricing-card__old-price"><span className="pricing-sr-only">Original price: </span>{formatPrice(offer.regularPrice)}</del>}
                   </div>
                   <p className="pricing-card__period">{plan.period}</p>
                   {hasOffer && (
                     <div className="pricing-card__offer">
-                      <span>{offer.label} · Save {savings}% for a limited time</span>
+                      <span>{offer.label} · Save {savings}% through {offer.deadlineLabel}. Confirm eligibility before payment.</span>
                       <span className="pricing-card__offer-sparkle" aria-hidden="true"><PriceIcon kind="sparkle"/></span>
                     </div>
                   )}
@@ -70,8 +95,10 @@ export default function Prices() {
                     ))}
                   </ul>
 
-                  <a className={`btn btn--block pricing-card__cta${plan.featured ? " pricing-card__cta--featured" : ""}`} href={purchaseUrl} target="_blank" rel="noopener noreferrer">
-                    {plan.cta}
+                  <a className={`btn btn--block pricing-card__cta${plan.featured ? " pricing-card__cta--featured" : ""}`} href={purchaseUrl} target="_blank" rel="noopener noreferrer" aria-label={`${plan.cta} via WhatsApp (opens in a new tab)`} onClick={(event) => {
+                    event.currentTarget.href = makePurchaseUrl(isOfferActive());
+                  }}>
+                    {plan.cta} via WhatsApp
                     {plan.featured && <span className="pricing-cta-arrow" aria-hidden="true"><PriceIcon kind="arrow"/></span>}
                   </a>
                   <p className="pricing-card__footnote">{plan.footnote}</p>

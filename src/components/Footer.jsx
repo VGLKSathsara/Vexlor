@@ -30,7 +30,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`social-btn social-btn--sm social-btn--${s.id}`}
-                aria-label={`${s.label}: ${s.handle}`}
+                aria-label={`${s.label}: ${s.handle} (opens in a new tab)`}
                 title={`${s.label} – ${s.handle}`}
               >
                 <SocialIcon name={s.id} />

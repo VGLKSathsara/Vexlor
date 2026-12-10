@@ -10,18 +10,31 @@ export default function Header({ active }) {
   // Match the static HTML on the first render; the head bootstrap already
   // applies the saved or system theme before paint.
   const [dark, setDark] = useState(false);
+  const manualTheme = useRef(false);
   useBrowserLayoutEffect(() => {
     setDark(document.documentElement.dataset.theme === "dark");
+    try { manualTheme.current = ["dark", "light"].includes(localStorage.getItem(THEME_KEY)); } catch {}
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => {
+      if (!manualTheme.current) applyTheme(media.matches);
+    };
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
   }, []);
+
+  function applyTheme(next) {
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next ? "#0A0A0A" : "#F9FAFB");
+    setDark(next);
+  }
 
   function toggleTheme() {
     const next = document.documentElement.dataset.theme !== "dark";
     const theme = next ? "dark" : "light";
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", next ? "#0A0A0A" : "#F9FAFB");
+    manualTheme.current = true;
+    applyTheme(next);
     try { localStorage.setItem(THEME_KEY, theme); } catch {}
-    setDark(next);
   }
   const [scrolled, setScrolled] = useState(false);
   const [pill, setPill] = useState(null);
@@ -85,6 +98,11 @@ export default function Header({ active }) {
     };
   }, [measure]);
 
+  // The disclosure follows the nav in DOM order; move focus into it on open.
+  useBrowserLayoutEffect(() => {
+    if (open) navRef.current?.querySelector("a")?.focus();
+  }, [open]);
+
   // close mobile menu with Escape
   useEffect(() => {
     const onKey = (e) => {
@@ -114,13 +132,26 @@ export default function Header({ active }) {
   }, [open]);
 
   const go = () => setOpen(false);
+  const navigate = (event, id) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (open) {
+      const section = document.getElementById(id);
+      if (section) {
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+      }
+    }
+    go();
+  };
 
   const pillStyle = pill
     ? { opacity: 1, width: pill.width, height: pill.height, transform: `translate(${pill.left}px, ${pill.top}px)` }
     : undefined;
 
   return (
-    <header ref={headerRef} className={`header ${scrolled ? "is-scrolled" : ""}`}>
+    <header ref={headerRef} className={`header ${scrolled ? "is-scrolled" : ""}`} onBlur={(event) => {
+      if (open && event.relatedTarget && !headerRef.current?.contains(event.relatedTarget)) setOpen(false);
+    }}>
       <div className="progress" ref={barRef} aria-hidden="true" />
       <div className="header__bar">
         <a href="#home" className="brand" onClick={go} aria-label="Vexlor home">
@@ -130,13 +161,13 @@ export default function Header({ active }) {
           </span>
         </a>
 
-        <nav id="main-navigation" ref={navRef} className={`nav ${open ? "is-open" : ""}`} aria-label="Main">
+        <nav id="main-navigation" ref={navRef} className={`nav ${open ? "is-open" : ""}${pill ? " has-pill" : ""}`} aria-label="Main">
           <span className={`nav__pill ${anim ? "is-anim" : ""}`} style={pillStyle} aria-hidden="true" />
           {NAV.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              onClick={go}
+              onClick={(event) => navigate(event, item.id)}
               className={`nav__link ${active === item.id ? "is-active" : ""}`}
               aria-current={active === item.id ? "location" : undefined}
             >
@@ -147,7 +178,7 @@ export default function Header({ active }) {
 
         <div className="header__actions">
           <a href="#prices" className="btn btn--dark" onClick={go}>
-            Get Started
+            View plans
           </a>
         </div>
 
