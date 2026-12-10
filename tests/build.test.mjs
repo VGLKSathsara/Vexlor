@@ -10,7 +10,11 @@ test("production HTML contains navigable content without JavaScript", () => {
   for (const { id } of NAV) assert.ok(html.includes('id="' + id + '"'), id);
   for (const { title } of SERVICES) assert.ok(html.includes(title), title);
   for (const plan of PRICING.plans) assert.ok(html.includes(plan.name), plan.name);
-  assert.ok(html.includes(formatPrice(PRICING.offer.promotionalPrice).replace(/ /g, "\\u00a0")) || html.includes(formatPrice(PRICING.offer.promotionalPrice)) || html.includes(formatPrice(PRICING.offer.promotionalPrice).replace(/\u00a0/g, " ")));
+  const snapshot = html.match(/data-offer-active="(true|false)"/);
+  assert.ok(snapshot, "prerendered offer snapshot");
+  const featured = PRICING.plans.find(plan => plan.featured);
+  const expected = snapshot[1] === "true" ? PRICING.offer.promotionalPrice : featured.price;
+  assert.ok(html.includes(formatPrice(expected)), "featured price matches offer snapshot");
   assert.ok(html.includes('class="vex-fallback"'));
   assert.ok(html.includes('href="#main-content"'));
 });

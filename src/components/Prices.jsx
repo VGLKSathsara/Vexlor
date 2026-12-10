@@ -19,10 +19,10 @@ function PriceIcon({ kind }) {
   return <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICON_PATHS[kind]}/></svg>;
 }
 
-export default function Prices() {
+export default function Prices({ initialOfferActive } = {}) {
   const { offer } = PRICING;
   // Match prerendered HTML on hydration, then update expired offers in the browser.
-  const [offerActive, setOfferActive] = useState(offer.active);
+  const [offerActive, setOfferActive] = useState(() => initialOfferActive ?? isOfferActive());
   useEffect(() => {
     let timer;
     const refresh = () => {
@@ -42,7 +42,7 @@ export default function Prices() {
   }, [offer]);
 
   return (
-    <section id="prices" className="section pricing-section" aria-labelledby="pricing-title">
+    <section id="prices" className="section pricing-section" aria-labelledby="pricing-title" data-offer-active={offerActive}>
       <div className="container">
         <Reveal className="pricing-heading">
           <h2 id="pricing-title" className="section__title">{PRICING.title}</h2>
