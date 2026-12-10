@@ -1,25 +1,38 @@
 import { useEffect, useState } from "react";
 
-// Highlights the nav item for whichever section is currently on screen.
+// Use a consistent viewport marker, not only the changed observer entries.
 export default function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0]);
 
   useEffect(() => {
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!els.length || !("IntersectionObserver" in window)) return;
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 1] }
-    );
-
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    const els = ids.map(id => document.getElementById(id)).filter(Boolean);
+    if (!els.length) return;
+    let frame = 0;
+    let mounted = true;
+    const update = () => {
+      frame = 0;
+      const marker = Math.max(100, window.innerHeight * 0.4);
+      let current = els[0].id;
+      for (const el of els) {
+        if (el.getBoundingClientRect().top <= marker) current = el.id;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (mounted && !frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    document.fonts?.ready.then(schedule);
+    return () => {
+      mounted = false;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
+    };
   }, [ids]);
 
   return active;

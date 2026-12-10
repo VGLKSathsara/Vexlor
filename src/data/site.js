@@ -20,17 +20,14 @@ export const HERO = {
 export const ABOUT = {
   title: "About Vexlor",
   text: "Vexlor is a digital brand in Sri Lanka, bringing together tools and online services designed around speed, clarity and quality.",
-  stats: [
-    { value: "100+", label: "Projects" },
-    { value: "50+", label: "Clients" },
-    { value: "24/7", label: "Support" },
-  ],
+  // Publish only verified business figures.
+  stats: [],
   // Shown as "Connect with us" in the About section.
   socials: [
-    { id: "telegram", label: "Telegram", handle: "@Vexlorlk", url: "https://t.me/vexlor_lk" },
+    { id: "telegram", label: "Telegram", handle: "@vexlor_lk", url: "https://t.me/vexlor_lk" },
     { id: "whatsapp", label: "WhatsApp", handle: "+94 70 371 4386", url: "https://wa.me/94703714386" },
     { id: "tiktok", label: "TikTok", handle: "@excellentlk", url: "https://www.tiktok.com/@excellentlk" },
-    { id: "facebook", label: "Facebook", handle: "Follow our page", url: "https://www.facebook.com/share/1ECv43UeP1/" },
+    { id: "facebook", label: "Facebook", handle: "Vexlor page", url: "https://www.facebook.com/share/1ECv43UeP1/" },
   ],
 };
 
@@ -61,14 +58,17 @@ export const SERVICES = [
 ];
 
 // Pricing is intentionally centralized here so promotions can be switched off
-// without changing the layout. Set offer.active to false when the offer ends.
+// without changing the layout. Set offer.active to false to end it early.
 // Access durations apply to Premium Lot Calculator, not Chart Skin Pro.
 export const PRICING = {
   eyebrow: "Simple, transparent pricing",
   title: "The right tools. Your trading edge.",
   description: "Start with a better-looking chart or unlock precision position sizing for your market.",
+  currency: "USD", // Confirm the advertised dollar currency before release.
   offer: {
     active: true,
+    endsAt: "2027-01-01T00:00:00+05:30", // Assumed year-end cutoff in Sri Lanka.
+    deadlineLabel: "31 Dec 2026 (Sri Lanka time)",
     label: "YEAR END OFFER",
     regularPrice: 14.99,
     promotionalPrice: 9.99,
@@ -85,7 +85,7 @@ export const PRICING = {
         { label: "Premium Lot Calculator", included: false },
       ],
       cta: "Get Starter",
-      footnote: "Chart Skin Pro only",
+      footnote: "Confirm Chart Skin Pro access duration before purchase",
     },
     {
       name: "Standard",
@@ -102,7 +102,7 @@ export const PRICING = {
       footnote: "Select Forex or Crypto when contacting us",
     },
     {
-      name: "Popular",
+      name: "Monthly",
       icon: "star",
       subtitle: "Trade both markets at once.",
       price: 9.99,
@@ -111,8 +111,8 @@ export const PRICING = {
         { label: "Forex AND Crypto calculator", included: true, note: "Both markets" },
         { label: "Chart Skin Pro", included: true, note: "FREE" },
       ],
-      cta: "Get Popular",
-      footnote: "Access renews every 30 days",
+      cta: "Get Monthly",
+      footnote: "Ask about renewal terms before purchase",
     },
     {
       name: "Pro Bundle",

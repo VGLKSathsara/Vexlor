@@ -300,7 +300,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .whatsapp-float svg { width: 28px; height: 28px; }
 .whatsapp-float::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366;
-  animation: ping 2.6s ease-out infinite; pointer-events: none;
+  animation: ping 2.4s ease-out 2; pointer-events: none;
 }
 .whatsapp-float:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 14px 32px rgba(37, 211, 102, .5); }
 .whatsapp-float:active { transform: scale(.94); }
@@ -725,4 +725,41 @@ h1,h2,h3{font-family:var(--font-brand);font-weight:600}
   .vex-copy h1 { font-size:clamp(32px,10vw,46px); overflow-wrap:anywhere; }
   .hero__cta .btn { max-width:100%; }
   .pricing-card__cta { white-space:normal; text-align:center; }
+}
+
+/* UI audit fixes: preserve the current theme, grid and component structure. */
+html { scroll-padding-top: 100px; scroll-padding-bottom: 80px; }
+#main-content, #connect { scroll-margin-top: 0; }
+.nav__link.is-active { background: #1C2B2A; color: #fff; }
+@media (min-width: 821px) {
+  .nav.has-pill .nav__link.is-active { background: transparent; }
+}
+@media (max-width: 820px) {
+  :root[data-theme="dark"] .nav__link.is-active { background: #82D7D0; color: #1C2B2A; }
+  .nav__link:focus-visible { outline-offset: -3px; }
+}
+.reveal-ready [data-reveal]:focus-within { transition-delay: 0ms; transition-duration: 0ms; }
+.service-row__stretch { position: static; z-index: auto; min-height: 44px; }
+.service-row__stretch::after { z-index: 1; border-radius: inherit; }
+.service-row__telegram { width: 44px; height: 44px; z-index: 2; }
+.service-row__stretch:focus-visible::after { outline: 3px solid var(--orange-600); outline-offset: 3px; }
+.social-btn--sm { width: 44px; height: 44px; }
+.social-btn--telegram, .service-row__telegram { background: #0878A8; }
+.social-btn--whatsapp, .whatsapp-float { background: #137A43; }
+.footer__link:hover, .footer__top:hover { color: var(--accent-ink); }
+.footer__link, .footer__top { min-height: 44px; display: inline-flex; align-items: center; }
+.footer { padding-bottom: max(76px, calc(64px + env(safe-area-inset-bottom, 0px))); }
+.whatsapp-float { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); right: calc(20px + env(safe-area-inset-right, 0px)); }
+.pricing-feature--excluded .pricing-feature__icon { color: var(--muted); background: var(--paper-deep); }
+.pricing-purchase-info { margin: 14px auto 0; max-width: 600px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.pricing-card__cta { white-space: normal; text-align: center; }
+.pricing-card__price { overflow-wrap: anywhere; }
+.pricing-card__badge { white-space: normal; text-align: center; }
+.pricing-card--featured :focus-visible { outline-color: #82D7D0; }
+.vex-particles { touch-action: pan-y pinch-zoom; }
+@media (max-width: 560px) {
+  .pricing-card__icon { flex: 0 0 40px; }
+}
+@media (max-width: 480px) {
+  .whatsapp-float { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); }
 }

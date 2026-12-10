@@ -23,7 +23,7 @@ export default function About() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`social-btn social-btn--${s.id}`}
-                  aria-label={`${s.label}: ${s.handle}`}
+                  aria-label={`${s.label}: ${s.handle} (opens in a new tab)`}
                   title={`${s.label} – ${s.handle}`}
                 >
                   <SocialIcon name={s.id} />
@@ -33,14 +33,14 @@ export default function About() {
           </ul>
         </div>
 
-        <Reveal as="ul" delay={120} className="stats">
+        {ABOUT.stats.length > 0 && <Reveal as="ul" delay={120} className="stats">
           {ABOUT.stats.map((s) => (
             <li key={s.label} className="stat">
               <strong>{s.value}</strong>
               <span>{s.label}</span>
             </li>
           ))}
-        </Reveal>
+        </Reveal>}
       </div>
     </section>
   );

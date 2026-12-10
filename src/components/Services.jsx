@@ -75,13 +75,13 @@ export default function Services() {
             <Reveal key={s.title} delay={i * 110} className="service-row">
               <span className="service-row__motif">{MOTIFS[s.icon]}</span>
 
-              <span className="service-row__body">
+              <div className="service-row__body">
                 <h3 className="service-row__title">{s.title}</h3>
                 <p className="service-row__text">{s.text}</p>
-              </span>
+              </div>
 
               {/* Whole row is clickable via this link (stretched with CSS) */}
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="service-row__cta service-row__stretch" aria-label={`${s.cta}: ${s.title}`}>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="service-row__cta service-row__stretch" aria-label={`${s.cta}: ${s.title} (opens in a new tab)`}>
                 {s.cta} <span aria-hidden="true">↗</span>
               </a>
 
@@ -91,7 +91,7 @@ export default function Services() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="service-row__telegram"
-                  aria-label={`${s.title} on Telegram`}
+                  aria-label={`${s.title} on Telegram (opens in a new tab)`}
                   title="Join on Telegram"
                 >
                   <TelegramIcon />
