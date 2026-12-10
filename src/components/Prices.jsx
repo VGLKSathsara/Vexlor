@@ -47,7 +47,7 @@ export default function Prices({ initialOfferActive } = {}) {
         <Reveal className="pricing-heading">
           <h2 id="pricing-title" className="section__title">{PRICING.title}</h2>
           <p className="section__text">{PRICING.description}</p>
-          <p className="pricing-purchase-info">All prices in {PRICING.currency}. Choose a plan to contact us on WhatsApp and confirm payment, Chart Skin Pro access duration and any renewal terms before purchase.</p>
+          <p className="pricing-purchase-info">{`All prices in ${PRICING.currency}. Choose a plan to contact us on WhatsApp and confirm payment, Chart Skin Pro access duration and any renewal terms before purchase.`}</p>
         </Reveal>
 
         <div className="pricing-grid" data-live data-count={PRICING.plans.length}>
