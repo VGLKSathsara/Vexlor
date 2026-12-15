@@ -1,4 +1,5 @@
 import { SERVICES } from "../data/site.js";
+import Icon from "./Icon.jsx";
 import Reveal from "./Reveal.jsx";
 
 // Each venture gets its own small motif tied to what it actually is, instead of
@@ -23,8 +24,8 @@ const MOTIFS = {
         <path d="M70 30v20" />
         <path d="M86 34v10" />
       </g>
-      <path d="M16 52 L34 34 L50 40 L66 18 L82 30 L100 14" stroke="var(--orange)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="100" cy="14" r="3.5" fill="var(--orange)" />
+      <path d="M16 52 L34 34 L50 40 L66 18 L82 30 L100 14" stroke="var(--color-accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="100" cy="14" r="3.5" fill="var(--color-accent)" />
     </svg>
   ),
   gift: (
@@ -35,7 +36,7 @@ const MOTIFS = {
         <circle cx="60" cy="34" r="15" />
         <circle cx="91" cy="44" r="11" />
       </g>
-      <g fill="var(--orange)">
+      <g fill="var(--color-accent)">
         <circle cx="30" cy="42" r="3" />
         <circle cx="60" cy="34" r="3.4" />
         <circle cx="91" cy="44" r="2.8" />
@@ -47,9 +48,9 @@ const MOTIFS = {
     <svg viewBox="0 0 120 80" fill="none" aria-hidden="true">
       <path d="M10 64h100" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.5" strokeLinecap="round" />
       <path d="M38 64V38c0-12.15 9.85-22 22-22s22 9.85 22 22v26" stroke="currentColor" strokeWidth="2" />
-      <path d="M54 64V48a6 6 0 0 1 12 0v16" stroke="var(--orange)" strokeWidth="2.5" />
+      <path d="M54 64V48a6 6 0 0 1 12 0v16" stroke="var(--color-accent)" strokeWidth="2.5" />
       <path d="M30 64V46M90 64V46" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M60 16v-8M56 10h8" stroke="var(--orange)" strokeWidth="2" strokeLinecap="round" />
+      <path d="M60 16v-8M56 10h8" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
     </svg>
   ),
 };
@@ -64,10 +65,11 @@ function TelegramIcon() {
 
 export default function Services() {
   return (
-    <section id="service" className="section services">
+    <section id="service" className="section services" aria-labelledby="services-title">
       <div className="container">
         <Reveal>
-          <h2 className="section__title services__title">Explore our services</h2>
+          <p className="eyebrow">Three focused ventures</p>
+          <h2 id="services-title" className="section__title services__title">Explore our services</h2>
         </Reveal>
 
         <div className="service-list" data-live>
@@ -82,7 +84,7 @@ export default function Services() {
 
               {/* Whole row is clickable via this link (stretched with CSS) */}
               <a href={s.url} target="_blank" rel="noopener noreferrer" className="service-row__cta service-row__stretch" aria-label={`${s.cta}: ${s.title} (opens in a new tab)`}>
-                {s.cta} <span aria-hidden="true">↗</span>
+                {s.cta} <Icon name="external" />
               </a>
 
               {s.telegram && (

@@ -119,11 +119,11 @@ src/
   data/site.js             ALL content (see above)
   components/
     Header.jsx             nav, sliding pill, progress bar, mobile menu
-    Hero.jsx               hero + mouse parallax loop
-    PaperWave.jsx          orange layered wave (3 stacked SVGs)
-    About.jsx              text, count-up stats, Connect with us
-    Services.jsx           service cards
-    Prices.jsx             plan cards
+    Hero.jsx               responsive hero + static precision motif
+    About.jsx              brand principles + grouped social links
+    Services.jsx           venture rows with custom service motifs
+    Prices.jsx             responsive plan cards
+    Icon.jsx               shared interface icon language
     Footer.jsx             brand, quick links, socials, back-to-top
     FloatingWhatsApp.jsx   persistent WhatsApp contact button
     Reveal.jsx             wrapper that fades children in on scroll
@@ -132,7 +132,8 @@ src/
     useActiveSection.js    which section is on screen (nav highlight)
     useReveal.js           scroll-reveal observer
     useOffscreenPause.js   pauses endless animations when off screen
-  styles/global.css        all styling
+  styles/tokens.css        semantic type, spacing, color and motion tokens
+  styles/global.css        component and responsive styling
 ```
 
 ---

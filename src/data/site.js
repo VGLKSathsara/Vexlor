@@ -1,10 +1,10 @@
 // Single source of truth for content. Edit text here as the site grows.
 
 export const NAV = [
-  { id: "home", label: "HOME" },
-  { id: "about", label: "ABOUT" },
-  { id: "service", label: "SERVICES" },
-  { id: "prices", label: "PRICES" },
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "service", label: "Services" },
+  { id: "prices", label: "Prices" },
 ];
 
 export const SECTION_IDS = NAV.map((n) => n.id);

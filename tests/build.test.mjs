@@ -15,7 +15,7 @@ test("production HTML contains navigable content without JavaScript", () => {
   const featured = PRICING.plans.find(plan => plan.featured);
   const expected = snapshot[1] === "true" ? PRICING.offer.promotionalPrice : featured.price;
   assert.ok(html.includes(formatPrice(expected)), "featured price matches offer snapshot");
-  assert.ok(html.includes('class="vex-fallback"'));
+  assert.ok(html.includes('class="hero__visual"'));
   assert.ok(html.includes('href="#main-content"'));
 });
 test("static service structured data matches source data", () => {
@@ -31,6 +31,11 @@ test("existing advertising unit remains below main content", () => {
 test("built page uses bundled client assets", () => {
   assert.ok(!html.includes('src="/src/main.jsx"'));
   assert.match(html, /src="[^"]*\/assets\/[^"]+\.js"/);
+});
+
+test("built page uses the local system font stack without remote font delivery", () => {
+  assert.ok(!html.includes("fonts.googleapis.com"));
+  assert.ok(!html.includes("fonts.gstatic.com"));
 });
 
 

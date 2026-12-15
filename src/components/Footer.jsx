@@ -1,4 +1,5 @@
 import { NAV, ABOUT } from "../data/site.js";
+import Icon from "./Icon.jsx";
 import SocialIcon from "./SocialIcons.jsx";
 
 export default function Footer() {
@@ -7,9 +8,8 @@ export default function Footer() {
       <div className="container footer__inner">
         <div className="footer__brand">
           <a href="#home" className="brand" aria-label="Vexlor home">
-            <img src="/vexlor-mark.svg" width="30" height="30" alt="" className="brand__mark" /><span className="brand__text">
-              vexlor
-            </span>
+            <img src="/vexlor-mark.svg" width="30" height="30" alt="" className="brand__mark" />
+            <span className="brand__text">vexlor</span>
           </a>
           <p className="footer__tagline">Precision in Motion. · Sri Lanka</p>
         </div>
@@ -23,17 +23,17 @@ export default function Footer() {
         </nav>
 
         <ul className="footer__socials">
-          {ABOUT.socials.map((s) => (
-            <li key={s.id}>
+          {ABOUT.socials.map((social) => (
+            <li key={social.id}>
               <a
-                href={s.url}
+                href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`social-btn social-btn--sm social-btn--${s.id}`}
-                aria-label={`${s.label}: ${s.handle} (opens in a new tab)`}
-                title={`${s.label} – ${s.handle}`}
+                className="social-btn social-btn--sm"
+                aria-label={`${social.label}: ${social.handle} (opens in a new tab)`}
+                title={`${social.label} – ${social.handle}`}
               >
-                <SocialIcon name={s.id} />
+                <SocialIcon name={social.id} />
               </a>
             </li>
           ))}
@@ -43,7 +43,7 @@ export default function Footer() {
       <div className="container footer__bottom">
         <small suppressHydrationWarning>© {new Date().getFullYear()} Vexlor. All rights reserved.</small>
         <a href="#home" className="footer__top">
-          Back to top <span aria-hidden="true">↑</span>
+          Back to top <Icon name="arrowUp" />
         </a>
       </div>
     </footer>
