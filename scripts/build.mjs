@@ -19,15 +19,15 @@ try {
     },
   });
   const { render } = await import(new URL("entry-server.mjs", temp).href);
-  const { html, services } = render();
+  const { html, structuredData } = render();
   const template = await readFile(page, "utf8");
   if (!template.includes('<div id="root"></div>') || !template.includes("</head>")) {
     throw new Error("Prerender template anchors missing");
   }
-  const json = JSON.stringify(services).replace(/</g, "\\u003c");
+  const json = JSON.stringify(structuredData).replace(/</g, "\\u003c");
   const output = template
     .replace('<div id="root"></div>', () => '<div id="root">' + html + '</div>')
-    .replace("</head>", () => '<script id="ld-services" type="application/ld+json">' + json + '</script>\n</head>');
+    .replace("</head>", () => '<script id="ld-site" type="application/ld+json">' + json + '</script>\n</head>');
   await writeFile(page, output);
 } finally {
   await rm(temp, { recursive: true, force: true });

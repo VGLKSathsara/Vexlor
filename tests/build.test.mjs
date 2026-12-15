@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { NAV, SERVICES, PRICING } from "../src/data/site.js";
 import { isOfferActive, formatPrice } from "../src/data/pricing.js";
-import { serviceStructuredData } from "../src/data/seo.js";
+import { siteStructuredData, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_TITLE } from "../src/data/seo.js";
 
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 test("production HTML contains navigable content without JavaScript", () => {
@@ -18,14 +18,21 @@ test("production HTML contains navigable content without JavaScript", () => {
   assert.ok(html.includes('class="hero__visual"'));
   assert.ok(html.includes('href="#main-content"'));
 });
-test("static service structured data matches source data", () => {
-  const match = html.match(/<script id="ld-services" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+test("static structured data matches source data and describes the page graph", () => {
+  const match = html.match(/<script id="ld-site" type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(match);
-  assert.deepEqual(JSON.parse(match[1]), serviceStructuredData());
+  const data = JSON.parse(match[1]);
+  assert.deepEqual(data, siteStructuredData());
+  const types = data["@graph"].map((item) => item["@type"]);
+  for (const type of ["Organization", "WebSite", "WebPage", "ImageObject", "ItemList"]) {
+    assert.ok(types.includes(type), type);
+  }
 });
 test("existing advertising unit remains below main content", () => {
   assert.ok(html.indexOf('id="root"') < html.indexOf('class="site-ad"'));
   assert.ok(html.includes('data-ad-slot="9991450679"'));
+  assert.ok(html.includes('content="ca-pub-4321351170191904"'));
+  assert.ok(html.includes(">Advertisements</span>"));
   assert.equal((html.match(/data-ad-slot=/g) || []).length, 1);
 });
 test("built page uses bundled client assets", () => {
@@ -36,6 +43,23 @@ test("built page uses bundled client assets", () => {
 test("built page uses the local system font stack without remote font delivery", () => {
   assert.ok(!html.includes("fonts.googleapis.com"));
   assert.ok(!html.includes("fonts.gstatic.com"));
+});
+
+test("SEO metadata is canonical, consistent and free of obsolete keywords", () => {
+  assert.ok(html.includes(`<html lang="${SITE_LANGUAGE}">`));
+  assert.ok(html.includes(`<title>${SITE_TITLE}</title>`));
+  assert.ok(html.includes(`name="description" content="${SITE_DESCRIPTION}"`));
+  assert.ok(html.includes('rel="canonical" href="https://vexlorlk.vercel.app/"'));
+  assert.ok(!html.includes('name="keywords"'));
+});
+
+test("privacy and sitemap files are published and linked", async () => {
+  const privacy = await readFile(new URL("../dist/privacy.html", import.meta.url), "utf8");
+  const sitemap = await readFile(new URL("../dist/sitemap.xml", import.meta.url), "utf8");
+  assert.ok(html.includes('href="/privacy.html"'));
+  assert.ok(privacy.includes("Google AdSense"));
+  assert.ok(privacy.includes("policies.google.com/technologies/partner-sites"));
+  assert.ok(sitemap.includes("https://vexlorlk.vercel.app/privacy.html"));
 });
 
 

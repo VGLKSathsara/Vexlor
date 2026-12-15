@@ -1,18 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-LK">
   <head>
-    <meta name="google-adsense-account" content="ca-pub-4321351170191904">
+    <meta name="google-adsense-account" content="ca-pub-4321351170191904" />
     
     <meta charset="UTF-8" />
     <meta name="theme-color" content="#f5f5f7" />
-    <!--
-      Theme bootstrap: runs synchronously, before any CSS paints, so the
-      correct background (light #F9FAFB / dark #0A0A0A, see
-      src/styles/global.css) is applied on first frame — no flash of the
-      wrong theme. Priority: a previously saved choice, then the OS
-      preference, then light. Keep this logic in sync with the fallback
-      read in src/components/Header.jsx.
-    -->
+    <!-- Theme bootstrap runs before CSS paints; Header syncs theme-color from the canvas token. -->
     <script>
       (function () {
         try {
@@ -32,21 +25,19 @@
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Discover Vexlor's Premium Lot Calculator, Chart Skin Pro, Forex and crypto trading tools, online shopping and local stays in Sri Lanka." />
-    <meta name="keywords" content="Vexlor, Premium Lot Calculator, Chart Skin Pro, forex position size calculator, crypto lot calculator, trading tools Sri Lanka, Kataragama shop, Kataragama guesthouse" />
+    <meta name="description" content="Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka, built around clarity, quality and progress." />
     <meta name="author" content="Vexlor" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://vexlorlk.vercel.app/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:site_name" content="Vexlor" />
     <meta property="og:url" content="https://vexlorlk.vercel.app/" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="en_LK" />
     <meta property="og:title" content="Vexlor | Trading Tools & Digital Services in Sri Lanka" />
-    <meta property="og:description" content="Explore Premium Lot Calculator, Chart Skin Pro and digital services from Vexlor in Sri Lanka." />
+    <meta property="og:description" content="Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://vexlorlk.vercel.app/social-share.png" />
     <meta property="og:image:type" content="image/png" />
@@ -58,7 +49,7 @@
     <meta name="twitter:image:alt" content="Vexlor digital services" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Vexlor | Trading Tools & Digital Services in Sri Lanka" />
-    <meta name="twitter:description" content="Explore Premium Lot Calculator, Chart Skin Pro and digital services from Vexlor in Sri Lanka." />
+    <meta name="twitter:description" content="Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka." />
 
     <title>Vexlor | Trading Tools & Digital Services in Sri Lanka</title>
 
@@ -81,37 +72,7 @@
       }
     </style></noscript>
 
-    <!-- Structured data: lets Google understand the brand, its site and its social profiles -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://vexlorlk.vercel.app/#organization",
-            "name": "Vexlor",
-            "url": "https://vexlorlk.vercel.app/",
-            "logo": "https://vexlorlk.vercel.app/icon-512.png",
-            "image": "https://vexlorlk.vercel.app/social-share.png",
-            "description": "Vexlor is a digital brand in Sri Lanka, bringing together tools and online services designed around speed, clarity and quality.",
-            "areaServed": "LK",
-            "sameAs": [
-              "https://t.me/vexlor_lk",
-              "https://www.tiktok.com/@excellentlk",
-              "https://www.facebook.com/share/1ECv43UeP1/"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://vexlorlk.vercel.app/#website",
-            "name": "Vexlor",
-            "url": "https://vexlorlk.vercel.app/",
-            "inLanguage": "en",
-            "publisher": { "@id": "https://vexlorlk.vercel.app/#organization" }
-          }
-        ]
-      }
-    </script>
+    <!-- Production structured data is generated from src/data/seo.js during prerendering. -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4321351170191904"
      crossorigin="anonymous"></script>
   </head>
@@ -119,18 +80,18 @@
     
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <div class="site-ad" aria-label="Advertisement">
-<!-- Existing responsive ad unit, below primary content. -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-4321351170191904"
-     data-ad-slot="9991450679"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (window.adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-    </div>
+    <aside class="site-ad" aria-label="Advertisements">
+      <span class="site-ad__label">Advertisements</span>
+      <ins class="adsbygoogle"
+        style="display:block"
+        data-ad-client="ca-pub-4321351170191904"
+        data-ad-slot="9991450679"
+        data-ad-format="auto"
+        data-full-width-responsive="true"></ins>
+      <script>
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </aside>
     
   </body>
 </html>

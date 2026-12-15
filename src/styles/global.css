@@ -1088,9 +1088,24 @@ ul {
 
 .site-ad {
   width: min(var(--container), calc(100% - 2rem));
-  min-height: 1px;
+  min-height: 9rem;
   margin-inline: auto;
+  padding-block: var(--space-6);
   background: var(--color-canvas);
+}
+
+.site-ad__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-tertiary);
+  font-size: var(--type-caption);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.site-ad .adsbygoogle {
+  min-height: 5.625rem;
 }
 
 /* Reveals are progressive enhancement: content starts visible without JS. */

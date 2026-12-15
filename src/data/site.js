@@ -11,8 +11,8 @@ export const SECTION_IDS = NAV.map((n) => n.id);
 
 export const HERO = {
   badgeWords: ["Fast", "Smart", "Reliable"],
-  titleTop: "Move forward.",
-  titleBrand: "Stay precise.",
+  titleTop: "Trading tools.",
+  titleBrand: "Local services.",
   titleExt: "",
   text: "Discover digital tools, online shopping and local stays. Built around clarity, quality and progress.",
 };

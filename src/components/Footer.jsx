@@ -20,6 +20,7 @@ export default function Footer() {
               {item.label}
             </a>
           ))}
+          <a href="/privacy.html" className="footer__link">Privacy</a>
         </nav>
 
         <ul className="footer__socials">
