@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="footer__intro">
           <a className="brand footer__brand" href="#home" aria-label="Vexlor home">
             <img src="/vexlor-mark.svg" width="30" height="30" alt="" className="brand__mark" />
-            <span className="brand__text">vexlor</span>
+            <span className="brand__text">Vexlor</span>
           </a>
           <p className="footer__eyebrow">Independent digital studio · Sri Lanka</p>
           <h2 className="footer__title">Useful things.<br />Thoughtfully made.</h2>

@@ -195,13 +195,26 @@ try {
       return { bottom: rect.bottom, viewport: innerHeight, backdrop: getComputedStyle(menu).backdropFilter };
     })()`);
     assert.ok(menuAt320.bottom <= menuAt320.viewport + 1, "Mobile menu stays inside the viewport");
-    const wordmark = await evaluate(`({ text: document.querySelector('.hero__wordmark').textContent, letters: document.querySelectorAll('.hero__wordmark-letter').length })`);
-    assert.equal(wordmark.text, 'VEXLOR');
-    assert.equal(wordmark.letters, 6);
+    const brand = await evaluate(`({ text: document.querySelector('.hero__wordmark').textContent, count: document.querySelectorAll('.hero__mark img').length, loaded: document.querySelector('.hero__mark img').complete && document.querySelector('.hero__mark img').naturalWidth > 0, opacity: getComputedStyle(document.querySelector('.hero__mark img')).opacity })`);
+    assert.deepEqual(brand, { text: "Vexlor", count: 1, loaded: true, opacity: "1" });
     await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape" });
     await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape" });
     await settle();
     assert.equal(await evaluate("document.querySelector('.burger').getAttribute('aria-expanded')"), "false");
+    for (const [id, invalid, valid] of [["example-balance", "0.5", "2000"], ["example-risk", "0.01", "1"]]) {
+      const setInput = async value => evaluate(`(() => {
+        const el = document.getElementById('${id}');
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, ${JSON.stringify(value)});
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      })()`);
+      await setInput(invalid);
+      await settle();
+      assert.equal(await evaluate(`document.getElementById('${id}').getAttribute('aria-invalid')`), "true");
+      assert.equal(await evaluate("document.querySelector('output').textContent"), "—");
+      await setInput(valid);
+      await settle();
+      assert.equal(await evaluate(`document.getElementById('${id}').getAttribute('aria-invalid')`), "false");
+    }
 
     await send("Emulation.setDeviceMetricsOverride", { width: 667, height: 375, deviceScaleFactor: 1, mobile: true });
     await evaluate("document.documentElement.style.fontSize='200%'; window.scrollTo({top:0,behavior:'instant'}); document.querySelector('.burger').click()");
@@ -241,7 +254,7 @@ try {
     assert.equal(reduced.backdrop, "none");
     assert.equal(reduced.control, null);
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__wordmark')).animationName"), 'none');
-    assert.ok(await evaluate("[...document.querySelectorAll('.hero__wordmark-letter')].every(e => getComputedStyle(e).animationName === 'none')"));
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__visual')).animationName"), 'none');
 
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-contrast", value: "more" }] });
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.header__bar')).backdropFilter"), "none");

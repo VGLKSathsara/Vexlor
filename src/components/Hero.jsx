@@ -14,29 +14,17 @@ export default function Hero() {
           <p className="hero__description">{HERO.text}</p>
           <div className="hero__actions">
             <a className="button button--primary" href="#projects">
-              Explore the work
-              <Icon name="arrowDown" />
+              Explore the work <Icon name="arrowDown" />
             </a>
           </div>
         </div>
-
-        <div className="hero__art" data-live>
-        <div className="hero__visual" aria-hidden="true">
-          <div className="hero__visual-glow" />
-          <span className="hero__wordmark">{Array.from("VEXLOR").map((letter, index) => <span className="hero__wordmark-letter" key={index}>{letter}</span>)}</span>
-          <div className="hero__scene">
-            <div className="hero__glass-pane hero__glass-pane--back" />
-            <div className="hero__glass-pane hero__glass-pane--front" />
+        <div className="hero__art" aria-hidden="true">
+          <div className="hero__visual">
             <div className="hero__mark">
-              <div className="hero__mark-depth"><img src="/vexlor-mark.svg" width="176" height="176" alt="" /></div>
-              <img className="hero__mark-face" src="/vexlor-mark.svg" width="176" height="176" alt="" />
-              <div className="hero__mark-dots" />
-              <div className="hero__mark-light" />
+              <img className="hero__mark-face" src="/vexlor-mark.svg" width="360" height="360" alt="" fetchPriority="high" />
             </div>
+            <span className="hero__wordmark">Vexlor</span>
           </div>
-          <span className="hero__scene-caption">Made with intention</span>
-        </div>
-        <div className="hero__art-footer"><span>Precision in motion.</span></div>
         </div>
       </div>
     </section>

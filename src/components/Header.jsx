@@ -164,7 +164,7 @@ export default function Header({ active }) {
         <a href="#home" className="brand" onClick={go} aria-label="Vexlor home">
           <img src="/vexlor-mark.svg" width="30" height="30" alt="" className="brand__mark" />
           <span className="brand__text">
-            vexlor
+            Vexlor
           </span>
         </a>
 
