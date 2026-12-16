@@ -1,0 +1,5 @@
+# Hero logo motion
+
+The approved SVG and all exported brand assets are unchanged. The hero mark alone lifts, scales and tilts slightly before settling at its original position. On fine-pointer desktop screens a single restrained highlight sweeps over the icon. The desktop lift lasts 840 ms; touch and narrow screens use 560 ms with no highlight. The mark remains visible throughout. There are no loops, animated filters, extra logo images, animation libraries, or JavaScript motion listeners. Reduced-motion users see the static mark; increased contrast/reduced transparency also suppress the highlight.
+
+The parent visual no longer has a separate entrance animation, avoiding double motion. Build assertions and the production-preview browser audit cover finite playback, settled transforms, mobile timing and reduced motion. Runtime CI and actual device performance are not verified locally.
