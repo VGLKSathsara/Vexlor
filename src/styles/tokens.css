@@ -39,9 +39,9 @@
   --layer-header: 50;
   --layer-float: 60;
 
-  --duration-fast: 150ms;
-  --duration-base: 250ms;
-  --duration-slow: 350ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 240ms;
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* The only four opaque UI colors. Translucency below derives from these. */

@@ -167,6 +167,16 @@ try {
       console.log(JSON.stringify(result));
       assert.ok(result.documentWidth <= result.width, `No overflow at ${width}px`);
       assert.equal(result.smallControls.length, 0, "Visible controls meet the touch target height");
+      const motion = await evaluate(`(() => {
+        const css = selector => getComputedStyle(document.querySelector(selector));
+        return { headerBlur: css('.header__bar').backdropFilter, galleryBlur: css('.project-card').backdropFilter, heroAnimation: css('.hero__visual').animationName, pill: css('.nav__pill').transitionProperty };
+      })()`);
+      assert.equal(motion.galleryBlur, "none", "Project cards have no backdrop blur");
+      if (width <= 820) {
+        assert.equal(motion.headerBlur, "none", "Mobile header has no backdrop blur");
+        assert.equal(motion.heroAnimation, "none", "Mobile hero is immediately visible");
+      }
+      assert.ok(!/width|height/.test(motion.pill) || motion.pill === "all", "Pill does not animate layout dimensions");
       if (width === 1440 || width === 390) await capture(`vexlor-${width}-${theme}`);
     }
 
@@ -188,6 +198,7 @@ try {
     assert.equal(state.motionControl, null);
     assert.equal(state.menu, "true");
     assert.equal(state.focusInMenu, true);
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.nav')).backdropFilter"), "none");
     await capture("vexlor-mobile-menu");
     const menuAt320 = await evaluate(`(() => {
       const menu = document.querySelector('#main-navigation');
@@ -255,6 +266,9 @@ try {
     assert.equal(reduced.control, null);
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__wordmark')).animationName"), 'none');
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__visual')).animationName"), 'none');
+    await evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})");
+    await settle();
+    assert.equal(await evaluate("document.querySelector('.nav__link[aria-current=location]').getAttribute('href')"), "#prices", "Cached scroll navigation reaches final section");
 
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-contrast", value: "more" }] });
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.header__bar')).backdropFilter"), "none");

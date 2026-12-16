@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { NAV } from "../data/site.js";
+import { NAV, SECTION_IDS } from "../data/site.js";
+import useActiveSection from "../hooks/useActiveSection.js";
 
 const THEME_KEY = "vexlor-theme";
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export default function Header({ active }) {
+export default function Header() {
+  const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
 
   // Match the static HTML on the first render; the head bootstrap already
@@ -24,12 +26,7 @@ export default function Header({ active }) {
 
   function applyTheme(next) {
     document.documentElement.dataset.theme = next ? "dark" : "light";
-    requestAnimationFrame(() => {
-      const canvas = getComputedStyle(document.documentElement)
-        .getPropertyValue("--color-canvas")
-        .trim();
-      if (canvas) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", canvas);
-    });
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next ? "#000000" : "#F5F5F5");
     setDark(next);
   }
 
@@ -52,38 +49,49 @@ export default function Header({ active }) {
   useEffect(() => {
     let frame = 0;
     let previousScrolled;
+    let previousProgress = -1;
+    let max = 0;
     const update = () => {
       frame = 0;
       const y = Math.max(0, window.scrollY);
       const nextScrolled = y > 8;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
       if (previousScrolled !== nextScrolled) {
         previousScrolled = nextScrolled;
         setScrolled(nextScrolled);
       }
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      const progress = max > 0 ? Math.min(1, y / max) : 0;
+      if (barRef.current && progress !== previousProgress) {
+        previousProgress = progress;
+        barRef.current.style.transform = `scaleX(${progress})`;
       }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    onScroll();
+    const onResize = () => {
+      max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      onScroll();
+    };
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(onResize) : null;
+    observer?.observe(document.body);
+    onResize();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      observer?.disconnect();
     };
   }, []);
 
   // sliding "active" pill behind the nav links
   const measure = useCallback(() => {
-    const nav = navRef.current;
-    const link = nav?.querySelector(".nav__link.is-active");
+    if (window.matchMedia("(max-width: 51.25rem)").matches) return setPill(null);
+    const link = navRef.current?.querySelector(".nav__link.is-active");
     if (!link) return setPill(null);
-    setPill({ left: link.offsetLeft, top: link.offsetTop, width: link.offsetWidth, height: link.offsetHeight });
+    const next = { left: link.offsetLeft, top: link.offsetTop, width: link.offsetWidth, height: link.offsetHeight };
+    setPill(previous => previous && Object.keys(next).every(key => previous[key] === next[key]) ? previous : next);
   }, []);
 
   useBrowserLayoutEffect(() => {
