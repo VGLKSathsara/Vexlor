@@ -2,39 +2,40 @@
 
 export const NAV = [
   { id: "home", label: "Home" },
+  { id: "projects", label: "Work" },
+  { id: "tools", label: "Tools" },
   { id: "about", label: "About" },
-  { id: "service", label: "Services" },
-  { id: "prices", label: "Prices" },
+  { id: "prices", label: "Pricing" },
 ];
 
 export const SECTION_IDS = NAV.map((n) => n.id);
 
 export const HERO = {
-  badgeWords: ["Fast", "Smart", "Reliable"],
   titleTop: "Trading tools.",
   titleBrand: "Local services.",
-  titleExt: "",
-  text: "Discover digital tools, online shopping and local stays. Built around clarity, quality and progress.",
+  text: "Useful digital products and thoughtful local experiences, created in Sri Lanka. Explore the work behind Vexlor.",
 };
 
 export const ABOUT = {
-  title: "About Vexlor",
-  text: "Vexlor is a digital brand in Sri Lanka, bringing together tools and online services designed around speed, clarity and quality.",
+  title: "Digital ambition. Local roots.",
+  text: "From trading software to local hospitality and commerce, we make it easier to find what you need and take the next step with confidence.",
   // Publish only verified business figures.
   stats: [],
   // Shown as "Connect with us" in the About section.
   socials: [
     { id: "telegram", label: "Telegram", handle: "@vexlor_lk", url: "https://t.me/vexlor_lk" },
     { id: "whatsapp", label: "WhatsApp", handle: "+94 70 371 4386", url: "https://wa.me/94703714386" },
-    { id: "tiktok", label: "TikTok", handle: "@excellentlk", url: "https://www.tiktok.com/@excellentlk" },
+    { id: "tiktok", label: "TikTok", handle: "@Vexlorlk", url: "https://www.tiktok.com/@Vexlorlk" },
     { id: "facebook", label: "Facebook", handle: "Vexlor page", url: "https://www.facebook.com/share/1ECv43UeP1/" },
   ],
 };
 
-// Add new services here – each one becomes a clickable card in the SERVICE section.
+// Projects are the single source of truth for the work section.
 export const SERVICES = [
   {
     icon: "calculator",
+    category: "Trading & analytics",
+    details: ["Forex & crypto position sizing", "Trade journaling", "Wallet & progress tracking"],
     title: "Premium Lot Calculator",
     text: "A trading workspace to size positions from your risk, journal trades, track wallet changes and review your progress.",
     url: "https://lost-size-calculator-frontend.vercel.app",
@@ -43,6 +44,8 @@ export const SERVICES = [
   },
   {
     icon: "gift",
+    category: "Shopping & gifting",
+    details: ["Traditional sweets & pooja items", "Toys, gifts & everyday finds", "WhatsApp ordering"],
     title: "LY Sweet & Fancy House",
     text: "Online shop in Kataragama for traditional sweets, pooja items, toys and gifts. Order easily through WhatsApp.",
     url: "https://l-y-sweet-house.vercel.app/",
@@ -50,6 +53,8 @@ export const SERVICES = [
   },
   {
     icon: "stay",
+    category: "Stays & experiences",
+    details: ["AC & non-AC rooms", "Group halls & events", "Yala jeep safari enquiries"],
     title: "Kadadev Sadaluva",
     text: "Guesthouse and event venue in Kataragama New Town, near the Devalaya. AC and non-AC rooms, halls for groups and jeep safaris to Yala.",
     url: "https://kadadev-sadaluva.vercel.app/",
@@ -62,7 +67,8 @@ export const SERVICES = [
 // Access durations apply to Premium Lot Calculator, not Chart Skin Pro.
 export const PRICING = {
   eyebrow: "Simple, transparent pricing",
-  title: "The right tools. Your trading edge.",
+  title: "The right tools.",
+  titleAccent: "Your trading edge.",
   description: "Start with a better-looking chart or unlock precision position sizing for your market.",
   currency: "USD", // Confirm the advertised dollar currency before release.
   offer: {
@@ -102,19 +108,6 @@ export const PRICING = {
       footnote: "Select Forex or Crypto when contacting us",
     },
     {
-      name: "Monthly",
-      icon: "star",
-      subtitle: "Trade both markets at once.",
-      price: 9.99,
-      period: "30 days of calculator access",
-      features: [
-        { label: "Forex AND Crypto calculator", included: true, note: "Both markets" },
-        { label: "Chart Skin Pro", included: true, note: "FREE" },
-      ],
-      cta: "Get Monthly",
-      footnote: "Ask about renewal terms before purchase",
-    },
-    {
       name: "Pro Bundle",
       icon: "bolt",
       subtitle: "Everything you need. One price.",
@@ -128,6 +121,19 @@ export const PRICING = {
       ],
       cta: "Unlock Pro Bundle",
       footnote: "Forex + Crypto · Lifetime access",
+    },
+    {
+      name: "Monthly",
+      icon: "star",
+      subtitle: "Trade both markets at once.",
+      price: 9.99,
+      period: "30 days of calculator access",
+      features: [
+        { label: "Forex AND Crypto calculator", included: true, note: "Both markets" },
+        { label: "Chart Skin Pro", included: true, note: "FREE" },
+      ],
+      cta: "Get Monthly",
+      footnote: "Ask about renewal terms before purchase",
     },
   ],
 };

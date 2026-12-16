@@ -18,6 +18,26 @@ test("production HTML contains navigable content without JavaScript", () => {
   assert.ok(html.includes('class="hero__visual"'));
   assert.ok(html.includes('href="#main-content"'));
 });
+test("project showcase keeps the supplied preview order and hero has no motion control", async () => {
+  const projects = [
+    ["Kadadev Sadaluva", "project-kadadev.png"],
+    ["Premium Lot Calculator", "project-calculator.png"],
+    ["LY Sweet &amp; Fancy House", "project-sweet-house.png"],
+  ];
+  let previous = -1;
+  for (const [title, asset] of projects) {
+    const position = html.indexOf(title, previous + 1);
+    assert.ok(position > previous, `${title} project order`);
+    assert.ok(html.includes(`src="/${asset}"`), asset);
+    const bytes = await readFile(new URL(`../public/${asset}`, import.meta.url));
+    assert.ok(bytes.length > 10_000, `${asset} contains a real preview`);
+    previous = position;
+  }
+  assert.ok(html.includes('id="projects"'));
+  assert.ok(!html.includes("motion-toggle"));
+  assert.ok(!html.includes("Pause motion"));
+  assert.ok(!html.includes("Resume motion"));
+});
 test("static structured data matches source data and describes the page graph", () => {
   const match = html.match(/<script id="ld-site" type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(match);
@@ -28,12 +48,10 @@ test("static structured data matches source data and describes the page graph", 
     assert.ok(types.includes(type), type);
   }
 });
-test("existing advertising unit remains below main content", () => {
-  assert.ok(html.indexOf('id="root"') < html.indexOf('class="site-ad"'));
-  assert.ok(html.includes('data-ad-slot="9991450679"'));
+test("removed advertisement area is absent from the built page", () => {
+  assert.ok(!html.includes('class="site-ad"'));
+  assert.ok(!html.includes('data-ad-slot='));
   assert.ok(html.includes('content="ca-pub-4321351170191904"'));
-  assert.ok(html.includes(">Advertisements</span>"));
-  assert.equal((html.match(/data-ad-slot=/g) || []).length, 1);
 });
 test("built page uses bundled client assets", () => {
   assert.ok(!html.includes('src="/src/main.jsx"'));
@@ -59,6 +77,8 @@ test("privacy and sitemap files are published and linked", async () => {
   assert.ok(html.includes('href="/privacy.html"'));
   assert.ok(privacy.includes("Google AdSense"));
   assert.ok(privacy.includes("policies.google.com/technologies/partner-sites"));
+  assert.equal((privacy.match(/href="\/"/g) ?? []).length, 1, "one route back to the home page");
+  assert.ok(privacy.includes('localStorage.getItem("vexlor-theme")'));
   assert.ok(sitemap.includes("https://vexlorlk.vercel.app/privacy.html"));
 });
 
@@ -86,7 +106,102 @@ test("static purchase CTAs disclose WhatsApp and the currency", () => {
   assert.ok(html.includes('href="https://wa.me/'));
   assert.ok(!html.includes("100+"));
 });
-test("service rows use block containers and mobile no-script navigation is present", () => {
-  assert.ok(html.includes('<div class="service-row__body">'));
+
+test("pricing comparison preserves each plan, duration and quoted purchase price", () => {
+  const cards = [...html.matchAll(/<article class="pricing-card[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
+  assert.equal(cards.length, PRICING.plans.length);
+  assert.equal(new Set(PRICING.plans.map(plan => plan.name)).size, PRICING.plans.length, "no duplicate plan options");
+  assert.equal(PRICING.plans.filter(plan => plan.featured).length, 1, "one featured plan");
+  const active = html.includes('data-offer-active="true"');
+  PRICING.plans.forEach((plan, index) => {
+    const card = cards[index];
+    const amount = plan.featured && active ? PRICING.offer.promotionalPrice : plan.price;
+    assert.ok(card.includes(plan.name));
+    assert.ok(card.includes(plan.period));
+    assert.ok(card.includes(formatPrice(amount)), 'accessible displayed amount');
+    const purchase = card.match(/href="(https:\/\/wa.me\/[^\"]+)"/);
+    assert.ok(purchase);
+    const message = new URL(purchase[1].replaceAll('&amp;', '&')).searchParams.get('text');
+    assert.ok(message.includes(plan.name));
+    assert.ok(message.includes(formatPrice(amount)));
+  });
+});
+test("work is shown once and mobile no-script navigation is present", () => {
+  assert.ok(!html.includes('id="service"'));
+  assert.ok(!html.includes('class="service-row__body"'));
+  assert.ok(!html.includes('class="whatsapp-float"'));
+  assert.equal((html.match(/class="project-card__link"/g) ?? []).length, SERVICES.length);
   assert.ok(html.includes(".nav { position: static !important"));
+});
+
+test("interface styles and metadata use only the four brand colors", async () => {
+  const files = [
+    "../src/styles/tokens.css",
+    "../src/styles/global.css",
+    "../src/styles/motion.css",
+    "../src/styles/showcase.css",
+    "../public/legal.css",
+    "../public/vexlor-mark.svg",
+    "../public/site.webmanifest",
+    "../public/privacy.html",
+    "../index.html",
+  ];
+  const allowed = new Set(["#4AB5B5", "#0A63E5", "#F5F5F5", "#000000"]);
+  for (const file of files) {
+    const source = await readFile(new URL(file, import.meta.url), "utf8");
+    for (const color of source.match(/#[\da-fA-F]{3,8}\b/g) ?? []) {
+      assert.ok(allowed.has(color.toUpperCase()), `${file} contains ${color}`);
+    }
+  }
+});
+
+test("new blue branding is consistent across the active logo and exported assets", async () => {
+  const mark = await readFile(new URL("../public/vexlor-mark.svg", import.meta.url), "utf8");
+  const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
+  assert.ok(mark.includes('#0A63E5'));
+  assert.ok(!mark.includes('#525AFF'));
+  assert.ok(tokens.includes('--color-featured: var(--palette-secondary)'));
+  for (const [file, width, height] of [
+    ["icon-192.png", 192, 192],
+    ["icon-512.png", 512, 512],
+    ["apple-touch-icon.png", 180, 180],
+    ["social-share.png", 1200, 630],
+  ]) {
+    const bytes = await readFile(new URL(`../public/${file}`, import.meta.url));
+    assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${file} is PNG`);
+    assert.equal(bytes.readUInt32BE(16), width, `${file} width`);
+    assert.equal(bytes.readUInt32BE(20), height, `${file} height`);
+  }
+  for (const file of ["logo.png", "logo-mark.png", "favicon.ico"]) {
+    await assert.rejects(readFile(new URL(`../public/${file}`, import.meta.url)), { code: "ENOENT" });
+  }
+  assert.ok(html.includes('href="/vexlor-mark.svg" type="image/svg+xml"'));
+  assert.ok(html.includes('content="https://vexlorlk.vercel.app/social-share.png"'));
+});
+
+test("navigation has glass styling, solid accessibility fallback and a scrollable mobile menu", async () => {
+  const css = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
+  assert.ok(css.includes("--color-nav-glass-top"));
+  assert.ok(css.includes("backdrop-filter: blur(20px)"));
+  assert.ok(css.includes("max-height: calc(100dvh"));
+  assert.ok(css.includes("overflow-y: auto"));
+  assert.ok(css.includes("(prefers-reduced-transparency: reduce), (prefers-contrast: more)"));
+  assert.ok(html.includes('aria-label="Dark appearance"'));
+  assert.ok(html.includes('aria-pressed="false"'));
+});
+
+test("blue and featured surfaces retain visible focus and text contrast rules", async () => {
+  const globalCss = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
+  const showcaseCss = await readFile(new URL("../src/styles/showcase.css", import.meta.url), "utf8");
+  const legalCss = await readFile(new URL("../public/legal.css", import.meta.url), "utf8");
+  assert.ok(globalCss.includes(".pricing-card--featured .pricing-card__cta:focus-visible { outline-color: var(--palette-paper); }"));
+  assert.ok(showcaseCss.includes("--color-focus: var(--portfolio-secondary)"));
+  assert.match(legalCss, /\.legal-eyebrow\s*\{[^}]*color:\s*var\(--legal-link\)/);
+});
+
+test("prices and invalid calculator inputs have accessible text feedback", () => {
+  assert.ok(html.includes('class="pricing-card__price"><span class="pricing-sr-only">'));
+  assert.ok(!html.includes('class="pricing-card__price" aria-label='));
+  assert.ok(html.includes('id="risk-feedback"'));
+  assert.ok(html.includes('aria-invalid="false"'));
 });

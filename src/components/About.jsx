@@ -4,10 +4,10 @@ import Reveal from "./Reveal.jsx";
 
 export default function About() {
   return (
-    <section id="about" className="section" aria-labelledby="about-title">
+    <section id="about" className="section about-section" aria-labelledby="about-title">
       <div className="container about">
         <Reveal className="about__intro">
-          <p className="eyebrow">Designed around clarity</p>
+          <p className="eyebrow">The Vexlor perspective</p>
           <h2 id="about-title" className="section__title">{ABOUT.title}</h2>
           <p className="section__text">{ABOUT.text}</p>
           <ul className="about__principles" aria-label="Vexlor principles">
@@ -19,7 +19,9 @@ export default function About() {
 
         <div id="connect" className="connect">
           <Reveal delay={90}>
-            <h3 className="connect__title">Connect with us</h3>
+            <p className="eyebrow">Connect with Vexlor</p>
+            <h3 className="connect__title">A direct line to Vexlor.</h3>
+            <p className="connect__description">Questions, enquiries or a simple hello. Find us where you feel at home.</p>
           </Reveal>
           <ul className="connect__list">
             {ABOUT.socials.map((s, i) => (

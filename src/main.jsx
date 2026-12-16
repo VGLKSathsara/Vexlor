@@ -2,6 +2,8 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./styles/global.css";
+import "./styles/motion.css";
+import "./styles/showcase.css";
 
 const root = document.getElementById("root");
 // Reuse the prerendered offer snapshot for the first hydration render.

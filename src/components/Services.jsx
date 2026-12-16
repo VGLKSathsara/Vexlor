@@ -67,19 +67,24 @@ export default function Services() {
   return (
     <section id="service" className="section services" aria-labelledby="services-title">
       <div className="container">
-        <Reveal>
+        <Reveal className="section-heading section-heading--split">
+          <div>
           <p className="eyebrow">Three focused ventures</p>
-          <h2 id="services-title" className="section__title services__title">Explore our services</h2>
+          <h2 id="services-title" className="section__title services__title">Different worlds.<br /><span className="text-secondary">One Vexlor.</span></h2>
+          </div>
+          <p className="section__text">From a clearer trading workflow to a thoughtful gift or a stay in Kataragama. Find the service that meets you where you are.</p>
         </Reveal>
 
         <div className="service-list" data-live>
           {SERVICES.map((s, i) => (
             <Reveal key={s.title} delay={i * 110} className="service-row">
-              <span className="service-row__motif">{MOTIFS[s.icon]}</span>
+              <div className={`service-card__visual service-card__visual--${s.icon}`} aria-hidden="true"><span className="service-card__halo" /><span className="service-row__motif">{MOTIFS[s.icon]}</span></div>
 
               <div className="service-row__body">
+                <p className="service-row__category">{s.category}</p>
                 <h3 className="service-row__title">{s.title}</h3>
                 <p className="service-row__text">{s.text}</p>
+                <ul className="service-row__details">{s.details.map(detail => <li key={detail}><Icon name="check" />{detail}</li>)}</ul>
               </div>
 
               {/* Whole row is clickable via this link (stretched with CSS) */}

@@ -4,8 +4,8 @@
     <meta name="google-adsense-account" content="ca-pub-4321351170191904" />
     
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#f5f5f7" />
-    <!-- Theme bootstrap runs before CSS paints; Header syncs theme-color from the canvas token. -->
+    <meta name="theme-color" content="#F5F5F5" />
+    <!-- Theme bootstrap runs before CSS paints; Header keeps theme-color in sync. -->
     <script>
       (function () {
         try {
@@ -19,6 +19,7 @@
                 ? "dark"
                 : "light";
           document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#000000" : "#F5F5F5";
         } catch (e) {
           document.documentElement.dataset.theme = "light";
         }
@@ -54,8 +55,7 @@
     <title>Vexlor | Trading Tools & Digital Services in Sri Lanka</title>
 
     <!-- Icons / PWA -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" href="/vexlor-mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -80,18 +80,6 @@
     
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <aside class="site-ad" aria-label="Advertisements">
-      <span class="site-ad__label">Advertisements</span>
-      <ins class="adsbygoogle"
-        style="display:block"
-        data-ad-client="ca-pub-4321351170191904"
-        data-ad-slot="9991450679"
-        data-ad-format="auto"
-        data-full-width-responsive="true"></ins>
-      <script>
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </aside>
     
   </body>
 </html>

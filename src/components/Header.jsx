@@ -12,7 +12,7 @@ export default function Header({ active }) {
   const [dark, setDark] = useState(false);
   const manualTheme = useRef(false);
   useBrowserLayoutEffect(() => {
-    setDark(document.documentElement.dataset.theme === "dark");
+    applyTheme(document.documentElement.dataset.theme === "dark");
     try { manualTheme.current = ["dark", "light"].includes(localStorage.getItem(THEME_KEY)); } catch {}
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const sync = () => {
@@ -104,7 +104,10 @@ export default function Header({ active }) {
 
   // The disclosure follows the nav in DOM order; move focus into it on open.
   useBrowserLayoutEffect(() => {
-    if (open) navRef.current?.querySelector("a")?.focus();
+    if (!open) return;
+    // Wait for the disclosure's visibility change before focusing its first link.
+    const frame = requestAnimationFrame(() => navRef.current?.querySelector("a")?.focus());
+    return () => cancelAnimationFrame(frame);
   }, [open]);
 
   // close mobile menu with Escape
@@ -165,6 +168,18 @@ export default function Header({ active }) {
           </span>
         </a>
 
+        <button className="theme-toggle" type="button" aria-label="Dark appearance" aria-pressed={dark} onClick={toggleTheme} title="Dark appearance"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></> : <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>}</svg></button>
+        <button
+          className={`burger ${open ? "is-open" : ""}`}
+          onClick={() => setOpen((v) => !v)}
+          ref={menuButtonRef}
+          type="button"
+          aria-controls="main-navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+        >
+          <span /><span /><span />
+        </button>
         <nav id="main-navigation" ref={navRef} className={`nav ${open ? "is-open" : ""}${pill ? " has-pill" : ""}`} aria-label="Main">
           <span className={`nav__pill ${anim ? "is-anim" : ""}`} style={pillStyle} aria-hidden="true" />
           {NAV.map((item) => (
@@ -179,25 +194,6 @@ export default function Header({ active }) {
             </a>
           ))}
         </nav>
-
-        <div className="header__actions">
-          <a href="#prices" className="button button--primary button--compact" onClick={go}>
-            View plans
-          </a>
-        </div>
-
-        <button className="theme-toggle" type="button" aria-label={dark ? "Use light appearance" : "Use dark appearance"} aria-pressed={dark} onClick={toggleTheme} title={dark ? "Use light appearance" : "Use dark appearance"}><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></> : <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>}</svg></button>
-        <button
-          className={`burger ${open ? "is-open" : ""}`}
-          onClick={() => setOpen((v) => !v)}
-          ref={menuButtonRef}
-          type="button"
-          aria-controls="main-navigation"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          <span /><span /><span />
-        </button>
       </div>
     </header>
   );

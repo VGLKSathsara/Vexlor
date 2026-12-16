@@ -1,4 +1,8 @@
 const PATHS = {
+  plus: "M12 5v14M5 12h14",
+  chart: "M4 4v16h16M8 15l4-5 4 2 4-7",
+  journal: "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Zm0 12h14M9 8h6M9 11h4",
+  wallet: "M20 8V5H6a3 3 0 0 0 0 6h14v9H6a3 3 0 0 1-3-3V8m17 5h-5v4h5m-3-2h.01",
   arrowDown: "M12 5v14m-6-6 6 6 6-6",
   arrowUp: "M12 19V5m-6 6 6-6 6 6",
   arrowRight: "M5 12h14m-6-6 6 6-6 6",

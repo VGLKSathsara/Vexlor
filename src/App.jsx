@@ -1,10 +1,11 @@
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
+import Projects from "./components/Projects.jsx";
 import About from "./components/About.jsx";
-import Services from "./components/Services.jsx";
 import Prices from "./components/Prices.jsx";
+import Tools from "./components/Tools.jsx";
+import Questions from "./components/Questions.jsx";
 import Footer from "./components/Footer.jsx";
-import FloatingWhatsApp from "./components/FloatingWhatsApp.jsx";
 import useActiveSection from "./hooks/useActiveSection.js";
 import useReveal from "./hooks/useReveal.js";
 import useOffscreenPause from "./hooks/useOffscreenPause.js";
@@ -21,12 +22,13 @@ export default function App({ initialOfferActive } = {}) {
       <Header active={active} />
       <main id="main-content" tabIndex={-1}>
         <Hero />
+        <Projects />
+        <Tools />
         <About />
-        <Services />
         <Prices initialOfferActive={initialOfferActive} />
+        <Questions />
       </main>
       <Footer />
-      <FloatingWhatsApp />
     </>
   );
 }

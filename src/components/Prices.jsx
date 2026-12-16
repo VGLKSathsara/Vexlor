@@ -30,12 +30,23 @@ export default function Prices({ initialOfferActive } = {}) {
     <section id="prices" className="section pricing-section" aria-labelledby="pricing-title" data-offer-active={offerActive}>
       <div className="container">
         <Reveal className="pricing-heading">
-          <p className="eyebrow">{PRICING.eyebrow}</p>
-          <h2 id="pricing-title" className="section__title">{PRICING.title}</h2>
-          <p className="section__text">{PRICING.description}</p>
-          <p className="pricing-purchase-info">{`All prices in ${PRICING.currency}. Choose a plan to contact us on WhatsApp and confirm payment, Chart Skin Pro access duration and any renewal terms before purchase.`}</p>
+          <div>
+            <p className="eyebrow">{PRICING.eyebrow}</p>
+            <h2 id="pricing-title" className="section__title">
+              <span>{PRICING.title}</span> <span className="pricing-heading__accent">{PRICING.titleAccent}</span>
+            </h2>
+          </div>
+          <div className="pricing-heading__aside">
+            <p className="section__text">{PRICING.description}</p>
+          </div>
         </Reveal>
 
+        {offerActive && (
+          <Reveal className="pricing-offer">
+            <span><Icon name="sparkle" /> {offer.label}</span>
+            <p>Save {Math.round((1 - offer.promotionalPrice / offer.regularPrice) * 100)}% on Pro Bundle through {offer.deadlineLabel}. Confirm eligibility before payment.</p>
+          </Reveal>
+        )}
         <div className="pricing-grid" data-live data-count={PRICING.plans.length}>
           {PRICING.plans.map((plan, index) => {
             const hasOffer = plan.featured && offerActive;
@@ -48,29 +59,21 @@ export default function Prices({ initialOfferActive } = {}) {
               return `${whatsapp}?text=${encodeURIComponent(message)}`;
             };
             const purchaseUrl = makePurchaseUrl(offerActive);
-            const savings = hasOffer ? Math.round((1 - price / offer.regularPrice) * 100) : 0;
 
             return (
-              <Reveal key={plan.name} delay={index * 100} className="pricing-cell">
-                <article className={`pricing-card${plan.featured ? " pricing-card--featured" : ""}`}>
+              <Reveal key={plan.name} delay={index * 50} className="pricing-cell">
+                <article className={`pricing-card${plan.featured ? " pricing-card--featured" : ""}`} aria-labelledby={`plan-${index}`}>
                   <div className="pricing-card__top">
-                    {plan.icon && <span className="pricing-card__icon" aria-hidden="true"><Icon name={plan.icon}/></span>}
+                    <span className="pricing-card__icon" aria-hidden="true"><Icon name={plan.icon} /></span>
                     {plan.featured && <span className="pricing-card__badge">{hasOffer ? "Best value" : "Lifetime bundle"}</span>}
                   </div>
-                  <h3 className="pricing-card__name">{plan.name}</h3>
+                  <h3 id={`plan-${index}`} className="pricing-card__name">{plan.name}</h3>
                   <p className="pricing-card__subtitle">{plan.subtitle}</p>
-
                   <div className="pricing-card__price-row">
-                    <span className="pricing-card__price">{hasOffer && <span className="pricing-sr-only">Sale price: </span>}{formatPrice(price)}</span>
+                    <span className="pricing-card__price"><span className="pricing-sr-only">{hasOffer ? "Sale price: " : ""}{formatPrice(price)}</span><span aria-hidden="true">${price.toFixed(2)}</span><small aria-hidden="true">{PRICING.currency}</small></span>
                     {hasOffer && <del className="pricing-card__old-price"><span className="pricing-sr-only">Original price: </span>{formatPrice(offer.regularPrice)}</del>}
                   </div>
                   <p className="pricing-card__period">{plan.period}</p>
-                  {hasOffer && (
-                    <div className="pricing-card__offer">
-                      <span>{offer.label} · Save {savings}% through {offer.deadlineLabel}. Confirm eligibility before payment.</span>
-                      <span className="pricing-card__offer-sparkle" aria-hidden="true"><Icon name="sparkle"/></span>
-                    </div>
-                  )}
 
                   <ul className="pricing-card__features">
                     {plan.features.map((feature) => (
@@ -94,8 +97,9 @@ export default function Prices({ initialOfferActive } = {}) {
           })}
         </div>
 
-        <Reveal className="pricing-trust">
-          <Icon name="sparkle" /> Clear plans. No confusing bundles. Choose what fits your trading.
+        <Reveal className="pricing-notes">
+          <div><Icon name="external" /><p><strong>Purchase with a conversation.</strong> Choose a plan to contact Vexlor on WhatsApp. We’ll confirm payment and access details before you buy.</p></div>
+          <p className="pricing-purchase-info">{`All prices in ${PRICING.currency}. Lifetime refers to calculator access only. Confirm Chart Skin Pro access duration and any renewal terms before purchase.`}</p>
         </Reveal>
       </div>
     </section>
