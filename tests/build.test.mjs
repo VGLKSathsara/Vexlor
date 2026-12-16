@@ -202,7 +202,8 @@ test("approved ribbon branding is consistent across the active logo and exported
 test("navigation has glass styling, solid accessibility fallback and a scrollable mobile menu", async () => {
   const css = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
   assert.ok(css.includes("--color-nav-glass-top"));
-  assert.ok(css.includes("backdrop-filter: blur(20px)"));
+  assert.ok(css.includes("backdrop-filter: blur(12px)"));
+  assert.ok(css.includes("(max-width: 51.25rem), (pointer: coarse)"));
   assert.ok(css.includes("max-height: calc(100dvh"));
   assert.ok(css.includes("overflow-y: auto"));
   assert.ok(css.includes("(prefers-reduced-transparency: reduce), (prefers-contrast: more)"));
@@ -226,4 +227,16 @@ test("prices and invalid calculator inputs have accessible text feedback", () =>
   assert.ok(html.includes('aria-invalid="false"'));
   assert.match(html, /id="example-balance"[^>]*min="1"[^>]*step="any"/);
   assert.match(html, /id="example-risk"[^>]*min="0.1"[^>]*step="any"/);
+});
+
+test("motion avoids expensive animated layout and nested backdrop filters", async () => {
+  const global = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
+  const showcase = await readFile(new URL("../src/styles/showcase.css", import.meta.url), "utf8");
+  const app = await readFile(new URL("../src/App.jsx", import.meta.url), "utf8");
+  const header = await readFile(new URL("../src/components/Header.jsx", import.meta.url), "utf8");
+  const pill = global.match(/\.nav__pill\.is-anim\s*\{([^}]+)\}/)[1];
+  assert.doesNotMatch(pill, /\b(width|height)\s+var\(/);
+  assert.doesNotMatch(showcase, /blur\(110px\)|blur\(26px\)/);
+  assert.ok(!app.includes("useActiveSection"));
+  assert.ok(header.includes("useActiveSection(SECTION_IDS)"));
 });

@@ -763,32 +763,10 @@
   overflow: hidden;
   padding: clamp(5rem, 9vw, 8.5rem) 0;
   color: var(--portfolio-white);
-  background: var(--portfolio-black);
-}
-
-.projects::before,
-.projects::after {
-  position: absolute;
-  z-index: -1;
-  width: 34rem;
-  height: 34rem;
-  content: "";
-  border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.22;
-  pointer-events: none;
-}
-
-.projects::before {
-  top: -18rem;
-  right: -10rem;
-  background: var(--portfolio-primary);
-}
-
-.projects::after {
-  bottom: -22rem;
-  left: -12rem;
-  background: var(--portfolio-secondary);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(74 181 181 / .14), transparent 32rem),
+    radial-gradient(ellipse at 0% 100%, rgb(10 99 229 / .12), transparent 32rem),
+    var(--portfolio-black);
 }
 
 .projects__inner {
@@ -857,9 +835,7 @@
   border: 1px solid rgb(245 245 245 / 0.22);
   border-radius: clamp(1.25rem, 2.2vw, 2rem);
   background: rgb(245 245 245 / 0.08);
-  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 0.3);
-  backdrop-filter: blur(26px) saturate(1.2);
-  -webkit-backdrop-filter: blur(26px) saturate(1.2);
+  box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / 0.2);
 }
 
 .project-card__preview {
@@ -878,7 +854,7 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 700ms var(--ease-fluid), opacity 250ms ease;
+  transition: transform var(--duration-slow) var(--ease-fluid);
 }
 
 .project-card__open {
@@ -893,8 +869,6 @@
   border: 1px solid rgb(245 245 245 / 0.28);
   border-radius: 50%;
   background: rgb(0 0 0 / 0.58);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   transition: transform 250ms var(--ease-fluid), background-color 250ms ease;
 }
 
@@ -958,7 +932,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .project-card__preview:hover img {
-    transform: scale(1.025);
+    transform: scale(1.015);
   }
 
   .project-card__preview:hover .project-card__open {
