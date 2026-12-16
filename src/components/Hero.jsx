@@ -1,7 +1,12 @@
+import { useRef } from "react";
+import useHeroLogoMotion from "../hooks/useHeroLogoMotion.js";
 import { HERO } from "../data/site.js";
 import Icon from "./Icon.jsx";
 
 export default function Hero() {
+  const markRef = useRef(null);
+  const imageRef = useRef(null);
+  useHeroLogoMotion(markRef, imageRef);
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
       <div className="container hero__layout">
@@ -20,8 +25,8 @@ export default function Hero() {
         </div>
         <div className="hero__art" aria-hidden="true">
           <div className="hero__visual">
-            <div className="hero__mark">
-              <img className="hero__mark-face" src="/vexlor-mark.svg" width="360" height="360" alt="" fetchPriority="high" />
+            <div className="hero__mark" ref={markRef}>
+              <img className="hero__mark-face" ref={imageRef} src="/vexlor-mark.svg" width="360" height="360" alt="" fetchPriority="high" />
             </div>
             <span className="hero__wordmark">Vexlor</span>
           </div>

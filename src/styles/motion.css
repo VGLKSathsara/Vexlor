@@ -102,37 +102,39 @@
   .hero__copy > *, .hero .hero__visual { animation: none; }
 }
 
-/* One brief lift and settle on the logo only. It starts fully visible,
-   uses transform/opacity exclusively, and releases animation resources at rest. */
-@keyframes ribbon-arrive {
-  0% { transform: translateY(6px) scale(.96) rotate(-3deg); }
-  65% { transform: translateY(-4px) scale(1.015) rotate(.65deg); }
-  100% { transform: none; }
+/* A single perspective swivel. No mirrored back face, continuous loop,
+   animated filter or layout property. The logo is visible before playback. */
+@keyframes ribbon-swivel {
+  0%, 100% { transform: perspective(900px) rotateY(0deg) rotateX(0deg); }
+  30% { transform: perspective(900px) rotateY(-32deg) rotateX(7deg); }
+  70% { transform: perspective(900px) rotateY(32deg) rotateX(-5deg); }
 }
 @keyframes ribbon-glint {
   0% { transform: translateX(-105%); opacity: 0; }
-  20% { opacity: .7; }
-  75% { opacity: .5; }
+  20% { opacity: .45; }
+  75% { opacity: .35; }
   100% { transform: translateX(105%); opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero__mark { animation: ribbon-arrive 840ms var(--ease-fluid) 1; }
+  .hero__mark[data-logo-motion="playing"] { animation: ribbon-swivel 1800ms ease-in-out 1; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 821px) and (hover: hover) and (pointer: fine) {
-  .hero__mark::after {
+  .hero__mark[data-logo-motion="playing"]::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: linear-gradient(115deg, transparent 35%, rgb(245 245 245 / .16) 50%, transparent 65%);
     opacity: 0;
-    animation: ribbon-glint 800ms ease-in-out 100ms 1;
+    animation: ribbon-glint 1200ms ease-in-out 160ms 1;
   }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 820px), (prefers-reduced-motion: no-preference) and (pointer: coarse) {
-  .hero__mark { animation-duration: 560ms; }
+  .hero__mark[data-logo-motion="playing"] { animation-duration: 1400ms; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero__mark, .hero__mark::after { animation: none; }
-  .hero__mark::after { display: none; }
+  .hero__mark[data-logo-motion="playing"], .hero__mark[data-logo-motion="playing"]::after { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .hero__mark[data-logo-motion="playing"]::after { display: none; }
 }

@@ -29,9 +29,11 @@ await new Promise((resolve, reject) => {
 let sequence = 0;
 const pending = new Map();
 const errors = [];
+const heldLogoRequests = [];
 socket.addEventListener("message", event => {
   const message = JSON.parse(event.data);
   if (message.method === "Runtime.exceptionThrown") errors.push(message.params.exceptionDetails.text);
+  if (message.method === "Fetch.requestPaused") heldLogoRequests.push(message.params.requestId);
   if (pending.has(message.id)) {
     const { resolve, reject, timer } = pending.get(message.id);
     clearTimeout(timer);
@@ -153,7 +155,64 @@ try {
     }
   } else {
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
-    await send("Page.navigate", { url: process.argv[2] || "http://127.0.0.1:5173/" });
+    const auditUrl = process.argv[2] || "http://127.0.0.1:5173/";
+    // Install before navigation so even the first animation frames are observed.
+    await send("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
+      const stats = window.__logoAudit = { starts: 0, ends: 0, decoded: false, min: 0, max: 0, duration: 0 };
+      document.addEventListener('animationstart', event => {
+        if (event.animationName !== 'ribbon-swivel') return;
+        const mark = event.target;
+        stats.starts++;
+        stats.decoded = mark.querySelector('img').complete && mark.querySelector('img').naturalWidth > 0;
+        stats.duration = parseFloat(getComputedStyle(mark).animationDuration) * 1000;
+        const sample = () => {
+          if (mark.dataset.logoMotion !== 'playing') return;
+          const matrix = new DOMMatrixReadOnly(getComputedStyle(mark).transform);
+          stats.min = Math.min(stats.min, matrix.m13);
+          stats.max = Math.max(stats.max, matrix.m13);
+          requestAnimationFrame(sample);
+        };
+        sample();
+      }, true);
+      document.addEventListener('animationend', event => {
+        if (event.animationName === 'ribbon-swivel') stats.ends++;
+      }, true);
+    })()` });
+    const checkRotation = async width => {
+      await waitFor("document.querySelector('.hero__mark')?.dataset.logoMotion === 'finished' && window.__logoAudit?.ends === 1");
+      const report = await evaluate("window.__logoAudit");
+      console.log(JSON.stringify({ width, rotation: report }));
+      assert.equal(report.starts, 1, "Only one rotation starts");
+      assert.equal(report.ends, 1);
+      assert.equal(report.decoded, true, "Image loaded before animation");
+      assert.equal(report.duration, width <= 820 || await evaluate("matchMedia('(pointer: coarse)').matches") ? 1400 : 1800);
+      assert.ok(report.min < -.2 && report.max > .2, "Both sides of the 3D rotation were rendered");
+      assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__mark')).transform"), "none");
+      assert.equal(await evaluate("document.querySelector('.hero__mark').getAnimations().length"), 0);
+    };
+    await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await send("Page.navigate", { url: auditUrl });
+    await checkRotation(1440);
+
+    // Hold the actual SVG request longer than the mobile rotation would normally
+    // take. The hero must not start while its image is still pending.
+    await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1000, deviceScaleFactor: 1, mobile: true });
+    await send("Network.setCacheDisabled", { cacheDisabled: true });
+    await send("Fetch.enable", { patterns: [{ urlPattern: "*/vexlor-mark.svg", requestStage: "Request" }] });
+    try {
+      await send("Page.navigate", { url: auditUrl });
+      await waitFor("Boolean(document.querySelector('.hero__mark img'))");
+      await new Promise(resolve => setTimeout(resolve, 1600));
+      assert.ok(heldLogoRequests.length > 0, "SVG request was intercepted");
+      const pendingLogo = await evaluate("({ loaded: document.querySelector('.hero__mark img').naturalWidth > 0, starts: window.__logoAudit.starts })");
+      assert.deepEqual(pendingLogo, { loaded: false, starts: 0 });
+      for (const requestId of heldLogoRequests.splice(0)) await send("Fetch.continueRequest", { requestId });
+    } finally {
+      await send("Fetch.disable");
+      heldLogoRequests.length = 0;
+      await send("Network.setCacheDisabled", { cacheDisabled: false });
+    }
+    await checkRotation(390);
     await waitFor("Boolean(document.getElementById('tools') && document.querySelector('.hero__art'))");
     await settle();
     for (const [width, theme] of [[1440, "dark"], [1440, "light"], [768, "dark"], [390, "dark"], [320, "light"]]) {
@@ -177,10 +236,9 @@ try {
         const css = getComputedStyle(mark);
         return { name: css.animationName, duration: css.animationDuration, iterations: css.animationIterationCount, settled: css.transform === 'none', active: mark.getAnimations().length };
       })()`);
-      assert.equal(logo.name, "ribbon-arrive");
-      assert.equal(logo.iterations, "1");
-      assert.equal(logo.duration, width <= 820 || await evaluate("matchMedia('(pointer: coarse)').matches") ? "0.56s" : "0.84s");
-      assert.ok(logo.settled && logo.active === 0, "Logo returns to rest with no running animations");
+      assert.equal(logo.name, "none");
+      assert.ok(logo.settled && logo.active === 0, "Logo remains at rest after resizing");
+      assert.equal(await evaluate("window.__logoAudit.starts"), 1, "Resizing or theme changes do not replay the logo");
       if (width <= 820) {
         assert.equal(motion.headerBlur, "none", "Mobile header has no backdrop blur");
         assert.equal(motion.heroAnimation, "none", "Mobile hero is immediately visible");
