@@ -152,7 +152,7 @@ try {
       await capture(`vexlor-reference-${name}`);
     }
   } else {
-    await send("Emulation.setEmulatedMedia", { features: [] });
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
     await send("Page.navigate", { url: process.argv[2] || "http://127.0.0.1:5173/" });
     await waitFor("Boolean(document.getElementById('tools') && document.querySelector('.hero__art'))");
     await settle();
@@ -172,6 +172,15 @@ try {
         return { headerBlur: css('.header__bar').backdropFilter, galleryBlur: css('.project-card').backdropFilter, heroAnimation: css('.hero__visual').animationName, pill: css('.nav__pill').transitionProperty };
       })()`);
       assert.equal(motion.galleryBlur, "none", "Project cards have no backdrop blur");
+      const logo = await evaluate(`(() => {
+        const mark = document.querySelector('.hero__mark');
+        const css = getComputedStyle(mark);
+        return { name: css.animationName, duration: css.animationDuration, iterations: css.animationIterationCount, settled: css.transform === 'none', active: mark.getAnimations().length };
+      })()`);
+      assert.equal(logo.name, "ribbon-arrive");
+      assert.equal(logo.iterations, "1");
+      assert.equal(logo.duration, width <= 820 || await evaluate("matchMedia('(pointer: coarse)').matches") ? "0.56s" : "0.84s");
+      assert.ok(logo.settled && logo.active === 0, "Logo returns to rest with no running animations");
       if (width <= 820) {
         assert.equal(motion.headerBlur, "none", "Mobile header has no backdrop blur");
         assert.equal(motion.heroAnimation, "none", "Mobile hero is immediately visible");
@@ -262,6 +271,7 @@ try {
     const reduced = await evaluate(`({ animation: getComputedStyle(document.querySelector('.hero__mark')).animationName, backdrop: getComputedStyle(document.querySelector('.header__bar')).backdropFilter, control: document.querySelector('.motion-toggle') })`);
     console.log(JSON.stringify({ reduced }));
     assert.equal(reduced.animation, "none");
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__mark'), '::after').animationName"), "none");
     assert.equal(reduced.backdrop, "none");
     assert.equal(reduced.control, null);
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__wordmark')).animationName"), 'none');

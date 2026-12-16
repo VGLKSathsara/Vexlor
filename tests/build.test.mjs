@@ -240,3 +240,15 @@ test("motion avoids expensive animated layout and nested backdrop filters", asyn
   assert.ok(!app.includes("useActiveSection"));
   assert.ok(header.includes("useActiveSection(SECTION_IDS)"));
 });
+
+test("hero logo motion is finite, transform-only and respects accessibility", async () => {
+  const css = await readFile(new URL("../src/styles/motion.css", import.meta.url), "utf8");
+  assert.ok(css.includes("animation: ribbon-arrive 840ms var(--ease-fluid) 1"));
+  assert.ok(css.includes("animation-duration: 560ms"));
+  assert.ok(css.includes(".hero__mark, .hero__mark::after { animation: none; }"));
+  assert.ok(!css.includes("infinite"));
+  const lift = css.slice(css.indexOf("@keyframes ribbon-arrive"), css.indexOf("@keyframes ribbon-glint"));
+  assert.doesNotMatch(lift, /(?:width|height|filter|box-shadow|opacity)\s*:/);
+  assert.ok(lift.includes("100% { transform: none; }"));
+  assert.equal((html.match(/class="hero__mark-face"/g) ?? []).length, 1);
+});
