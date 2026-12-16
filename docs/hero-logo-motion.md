@@ -1,5 +1,7 @@
-# Hero logo motion
+# Hero logo 3D rotation
 
-The approved SVG and all exported brand assets are unchanged. The hero mark alone lifts, scales and tilts slightly before settling at its original position. On fine-pointer desktop screens a single restrained highlight sweeps over the icon. The desktop lift lasts 840 ms; touch and narrow screens use 560 ms with no highlight. The mark remains visible throughout. There are no loops, animated filters, extra logo images, animation libraries, or JavaScript motion listeners. Reduced-motion users see the static mark; increased contrast/reduced transparency also suppress the highlight.
+The approved SVG and exported assets remain unchanged. A finite CSS perspective rotation swivels the original icon from the front to -32 degrees, across to +32 degrees and then back to front, with a small X-axis tilt. It uses eased transform keyframes, not a full 360-degree spin (which would expose a mirrored/edge-on logo). Desktop duration is 1800 ms; mobile duration is 1400 ms with no highlight sweep. The desktop highlight is optional for accessibility.
 
-The parent visual no longer has a separate entrance animation, avoiding double motion. Build assertions and the production-preview browser audit cover finite playback, settled transforms, mobile timing and reduced motion. Runtime CI and actual device performance are not verified locally.
+The shared SVG is preloaded. Playback starts only after the image loads and decodes, the icon is at least 25% visible, and the tab is visible. It runs once per page load, stops when leaving view or hiding the tab, and remains static for reduced-motion preferences. The mark is visible even before JS loads, and no perpetual frame loop or animation library is used.
+
+The production browser audit now samples the actual 3D transform during playback, asserts both rotation directions, intercepts and delays the actual SVG request on mobile, checks that playback waits for the image, verifies one run and a settled final state, and checks that resizing or changing the theme cannot replay it. This is CI coverage, not a measured guarantee of real-device frame rate or Safari performance.

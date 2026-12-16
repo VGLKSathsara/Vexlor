@@ -241,14 +241,20 @@ test("motion avoids expensive animated layout and nested backdrop filters", asyn
   assert.ok(header.includes("useActiveSection(SECTION_IDS)"));
 });
 
-test("hero logo motion is finite, transform-only and respects accessibility", async () => {
+test("hero logo motion is finite, perspective-based and image gated", async () => {
   const css = await readFile(new URL("../src/styles/motion.css", import.meta.url), "utf8");
-  assert.ok(css.includes("animation: ribbon-arrive 840ms var(--ease-fluid) 1"));
-  assert.ok(css.includes("animation-duration: 560ms"));
-  assert.ok(css.includes(".hero__mark, .hero__mark::after { animation: none; }"));
+  const hook = await readFile(new URL("../src/hooks/useHeroLogoMotion.js", import.meta.url), "utf8");
+  assert.ok(css.includes("animation: ribbon-swivel 1800ms ease-in-out 1"));
+  assert.ok(css.includes("animation-duration: 1400ms"));
+  assert.ok(css.includes('prefers-reduced-motion: reduce'));
   assert.ok(!css.includes("infinite"));
-  const lift = css.slice(css.indexOf("@keyframes ribbon-arrive"), css.indexOf("@keyframes ribbon-glint"));
-  assert.doesNotMatch(lift, /(?:width|height|filter|box-shadow|opacity)\s*:/);
-  assert.ok(lift.includes("100% { transform: none; }"));
+  const swivel = css.slice(css.indexOf("@keyframes ribbon-swivel"), css.indexOf("@keyframes ribbon-glint"));
+  assert.doesNotMatch(swivel, /(?:width|height|filter|box-shadow|opacity)\s*:/);
+  assert.match(swivel, /perspective\(900px\) rotateY\(-32deg\)/);
+  assert.match(swivel, /rotateY\(32deg\)/);
+  assert.ok(hook.includes("await image.decode()"));
+  assert.ok(hook.includes("!decoded || !visible || document.hidden"));
+  assert.ok(html.includes('rel="preload" href="/vexlor-mark.svg" as="image"'));
   assert.equal((html.match(/class="hero__mark-face"/g) ?? []).length, 1);
+  assert.ok(!html.includes('data-logo-motion="playing"'));
 });
