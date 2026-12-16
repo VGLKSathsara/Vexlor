@@ -16,6 +16,10 @@ export default function useActiveSection(ids) {
       for (const el of els) {
         if (el.getBoundingClientRect().top <= marker) current = el.id;
       }
+      // At the end of the document the final navigable section may never
+      // reach the marker (short pages or tall viewports).
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY >= max - 2) current = els[els.length - 1].id;
       setActive(current);
     };
     const schedule = () => {

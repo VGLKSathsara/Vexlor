@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { inflateSync } from "node:zlib";
+import { brandAssets } from "../scripts/generate-brand-assets.mjs";
 import { NAV, SERVICES, PRICING } from "../src/data/site.js";
 import { isOfferActive, formatPrice } from "../src/data/pricing.js";
 import { siteStructuredData, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_TITLE } from "../src/data/seo.js";
@@ -141,7 +143,6 @@ test("interface styles and metadata use only the four brand colors", async () =>
     "../src/styles/motion.css",
     "../src/styles/showcase.css",
     "../public/legal.css",
-    "../public/vexlor-mark.svg",
     "../public/site.webmanifest",
     "../public/privacy.html",
     "../index.html",
@@ -155,11 +156,19 @@ test("interface styles and metadata use only the four brand colors", async () =>
   }
 });
 
-test("new blue branding is consistent across the active logo and exported assets", async () => {
+test("approved ribbon branding is consistent across the active logo and exported assets", async () => {
   const mark = await readFile(new URL("../public/vexlor-mark.svg", import.meta.url), "utf8");
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
-  assert.ok(mark.includes('#0A63E5'));
-  assert.ok(!mark.includes('#525AFF'));
+  assert.ok(mark.includes('viewBox="0 0 1000 1000"'));
+  assert.ok(mark.includes('#86C8FF'));
+  assert.ok(mark.includes('#FFFFFF'));
+  assert.ok(mark.includes('#0E111A'));
+  const expected = brandAssets();
+  assert.equal(mark, expected["vexlor-mark.svg"], "canonical SVG matches generator");
+  assert.equal((html.match(/class="hero__mark-face"/g) ?? []).length, 1);
+  assert.ok(html.includes('class="hero__wordmark">Vexlor</span>'));
+  assert.ok(!html.includes("hero__mark-depth"));
+  assert.ok(!html.includes("hero__mark-dots"));
   assert.ok(tokens.includes('--color-featured: var(--palette-secondary)'));
   for (const [file, width, height] of [
     ["icon-192.png", 192, 192],
@@ -171,6 +180,17 @@ test("new blue branding is consistent across the active logo and exported assets
     assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${file} is PNG`);
     assert.equal(bytes.readUInt32BE(16), width, `${file} width`);
     assert.equal(bytes.readUInt32BE(20), height, `${file} height`);
+    assert.deepEqual(bytes, Buffer.from(expected[file]), `${file} matches approved generator`);
+    const chunks = [];
+    for (let offset = 8; offset < bytes.length;) {
+      const length = bytes.readUInt32BE(offset);
+      if (bytes.toString("ascii", offset + 4, offset + 8) === "IDAT")
+        chunks.push(bytes.subarray(offset + 8, offset + 8 + length));
+      offset += length + 12;
+    }
+    assert.equal(inflateSync(Buffer.concat(chunks)).length, height * (width * 3 + 1), `${file} decodes to RGB scanlines`);
+    const published = await readFile(new URL(`../dist/${file}`, import.meta.url));
+    assert.deepEqual(published, bytes, `${file} published unchanged`);
   }
   for (const file of ["logo.png", "logo-mark.png", "favicon.ico"]) {
     await assert.rejects(readFile(new URL(`../public/${file}`, import.meta.url)), { code: "ENOENT" });
@@ -204,4 +224,6 @@ test("prices and invalid calculator inputs have accessible text feedback", () =>
   assert.ok(!html.includes('class="pricing-card__price" aria-label='));
   assert.ok(html.includes('id="risk-feedback"'));
   assert.ok(html.includes('aria-invalid="false"'));
+  assert.match(html, /id="example-balance"[^>]*min="1"[^>]*step="any"/);
+  assert.match(html, /id="example-risk"[^>]*min="0.1"[^>]*step="any"/);
 });
