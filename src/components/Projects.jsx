@@ -43,14 +43,23 @@ export default function Projects() {
             <Reveal as="li" variant="zoom" delay={index * 90} key={project.service}>
               <article className="project-card">
                 <div className="project-card__preview">
-                  <img
-                    src={project.image}
-                    alt={`${project.service} website interface preview`}
-                    width="1440"
-                    height="1000"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <picture>
+                    {import.meta.env.PROD && (
+                      <source type="image/webp"
+                        srcSet={[480, 960, 1440].map(width => project.image.replace(".png", "-" + width + ".webp") + " " + width + "w").join(", ")}
+                        sizes={index === 0 ? "(max-width: 820px) 92vw, (max-width: 1280px) 94vw, 1200px" : "(max-width: 820px) 92vw, (max-width: 1280px) 46vw, 600px"}
+                      />
+                    )}
+                    <img
+                      src={project.image}
+                      alt={`${project.service} website interface preview`}
+                      width="1440"
+                      height="1000"
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
+                    />
+                  </picture>
                 </div>
                 <div className="project-card__body">
                   <div className="project-card__meta">

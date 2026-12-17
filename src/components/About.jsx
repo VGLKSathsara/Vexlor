@@ -7,7 +7,7 @@ export default function About() {
     <section id="about" className="section about-section" aria-labelledby="about-title">
       <div className="container about">
         <Reveal className="about__intro">
-          <p className="eyebrow">The Vexlor perspective</p>
+          <p className="eyebrow">About Vexlor</p>
           <h2 id="about-title" className="section__title">{ABOUT.title}</h2>
           <p className="section__text">{ABOUT.text}</p>
           <ul className="about__principles" aria-label="Vexlor principles">

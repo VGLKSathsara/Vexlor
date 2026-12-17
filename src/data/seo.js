@@ -6,6 +6,10 @@ export const SITE_LANGUAGE = "en-LK";
 export const SITE_TITLE = "Vexlor | Trading Tools & Digital Services in Sri Lanka";
 export const SITE_DESCRIPTION = "Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka, built around clarity, quality and progress.";
 
+export const BRAND_LOGO_URL = SITE_URL + "icon-512.png";
+export const BRAND_SOCIAL_URL = SITE_URL + "vexlor-ribbon-social.png";
+export const BRAND_SOCIAL_ALT = "Vexlor wordmark beneath a blue and white ribbon V on a dark rounded-square icon";
+
 const organizationId = `${SITE_URL}#organization`;
 const websiteId = `${SITE_URL}#website`;
 const webpageId = `${SITE_URL}#webpage`;
@@ -51,7 +55,11 @@ export function siteStructuredData() {
         description: ABOUT.text,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_URL}icon-512.png`,
+          "@id": SITE_URL + "#logo",
+          url: BRAND_LOGO_URL,
+          contentUrl: BRAND_LOGO_URL,
+          encodingFormat: "image/png",
+          caption: "Vexlor blue and white ribbon V logo",
           width: 512,
           height: 512,
         },
@@ -79,11 +87,12 @@ export function siteStructuredData() {
       {
         "@type": "ImageObject",
         "@id": primaryImageId,
-        url: `${SITE_URL}social-share.png`,
-        contentUrl: `${SITE_URL}social-share.png`,
+        url: BRAND_SOCIAL_URL,
+        contentUrl: BRAND_SOCIAL_URL,
+        encodingFormat: "image/png",
         width: 1200,
         height: 630,
-        caption: "Vexlor digital services",
+        caption: BRAND_SOCIAL_ALT,
       },
       {
         "@type": "WebPage",

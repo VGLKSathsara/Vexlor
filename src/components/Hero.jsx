@@ -21,6 +21,7 @@ export default function Hero() {
             <a className="button button--primary" href="#projects">
               Explore the work <Icon name="arrowDown" />
             </a>
+            <a className="button button--secondary" href="#prices">View pricing</a>
           </div>
         </div>
         <div className="hero__art" aria-hidden="true">
