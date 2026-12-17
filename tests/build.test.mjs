@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { inflateSync } from "node:zlib";
+import sharp from "sharp";
 import { brandAssets } from "../scripts/generate-brand-assets.mjs";
 import { NAV, SERVICES, PRICING } from "../src/data/site.js";
 import { isOfferActive, formatPrice } from "../src/data/pricing.js";
@@ -193,7 +194,7 @@ test("approved ribbon branding is consistent across the active logo and exported
     const published = await readFile(new URL(`../dist/${file}`, import.meta.url));
     assert.deepEqual(published, bytes, `${file} published unchanged`);
   }
-  for (const file of ["logo.png", "logo-mark.png", "favicon.ico"]) {
+  for (const file of ["logo.png", "logo-mark.png"]) {
     await assert.rejects(readFile(new URL(`../public/${file}`, import.meta.url)), { code: "ENOENT" });
   }
   assert.ok(html.includes('href="/vexlor-mark.svg" type="image/svg+xml"'));
@@ -313,4 +314,39 @@ test("ribbon SEO identity is consistent across homepage, schema, privacy and man
   assert.deepEqual(preview, await readFile(new URL("../dist/social-share.png", import.meta.url)));
   assert.equal(preview.readUInt32BE(16), primary.width);
   assert.equal(preview.readUInt32BE(20), primary.height);
+});
+
+test("search recovery preserves canonical metadata, brand copy and favicon compatibility", async () => {
+  assert.equal(SITE_TITLE, "Vexlor | Trading Tools & Digital Services in Sri Lanka");
+  assert.equal(SITE_DESCRIPTION, "Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka, built around clarity, quality and progress.");
+  assert.ok(html.includes("Vexlor is a digital brand in Sri Lanka"));
+  assert.ok(html.includes('href="#prices">View pricing'));
+  assert.ok(html.includes('href="/favicon.ico" sizes="48x48"'));
+  const ico = await readFile(new URL("../dist/favicon.ico", import.meta.url));
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.equal(ico.readUInt16LE(4), 1);
+  assert.equal(ico[6], 48);
+  assert.equal(ico[7], 48);
+  const image = await sharp(ico.subarray(22)).metadata();
+  assert.equal(image.width, 48);
+  assert.equal(image.height, 48);
+  assert.ok(html.includes('name="robots" content="index, follow, max-image-preview:large"'));
+  const robots = await readFile(new URL("../dist/robots.txt", import.meta.url), "utf8");
+  assert.ok(robots.includes("Allow: /"));
+  assert.ok(robots.includes("Sitemap: https://vexlorlk.vercel.app/sitemap.xml"));
+});
+test("responsive screenshots use generated WebP with PNG fallback", async () => {
+  for (const name of ["project-kadadev", "project-calculator", "project-sweet-house"]) {
+    const original = await readFile(new URL("../dist/" + name + ".png", import.meta.url));
+    for (const width of [480, 960, 1440]) {
+      const asset = name + "-" + width + ".webp";
+      const bytes = await readFile(new URL("../dist/" + asset, import.meta.url));
+      const image = await sharp(bytes).metadata();
+      assert.equal(image.format, "webp");
+      assert.equal(image.width, width);
+      assert.ok(html.includes("/" + asset + " " + width + "w"));
+      if (width === 480) assert.ok(bytes.length < original.length, asset + " should save mobile transfer bytes");
+    }
+    assert.ok(html.includes('src="/' + name + '.png"'));
+  }
 });

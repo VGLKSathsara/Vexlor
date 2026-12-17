@@ -4,7 +4,7 @@ export const SITE_URL = "https://vexlorlk.vercel.app/";
 export const SITE_NAME = "Vexlor";
 export const SITE_LANGUAGE = "en-LK";
 export const SITE_TITLE = "Vexlor | Trading Tools & Digital Services in Sri Lanka";
-export const SITE_DESCRIPTION = "Explore Vexlor's Forex and crypto lot calculator, trading journal, Chart Skin Pro, online shopping and local stays in Sri Lanka.";
+export const SITE_DESCRIPTION = "Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka, built around clarity, quality and progress.";
 
 export const BRAND_LOGO_URL = SITE_URL + "icon-512.png";
 export const BRAND_SOCIAL_URL = SITE_URL + "vexlor-ribbon-social.png";

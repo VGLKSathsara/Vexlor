@@ -35,3 +35,7 @@ The site includes canonical metadata, a sitemap, robots.txt, Search Console veri
 ## Ribbon SEO identity
 
 Homepage and privacy metadata declare the same stable SVG and 192px PNG favicons, Apple touch icon and manifest. Organization JSON-LD uses the approved 512px icon; social metadata uses `/vexlor-ribbon-social.png` (1200 × 630). The older `/social-share.png` path remains valid. After deployment, use Search Console URL Inspection to request indexing and refresh social link previews. External platforms control display and cache timing.
+
+## Search recovery and mobile images
+
+The original canonical URL, page title and description are preserved. Production generates responsive WebP screenshots (480, 960 and 1440px) from the unmodified source PNGs and recreates the legacy favicon.ico URL with the current ribbon artwork. Local Vite dev uses PNG fallback; production builds use WebP source selection. No third-party ad configuration was changed. Actual PageSpeed scores and search ranking require live verification.

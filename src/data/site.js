@@ -13,12 +13,12 @@ export const SECTION_IDS = NAV.map((n) => n.id);
 export const HERO = {
   titleTop: "Trading tools.",
   titleBrand: "Local services.",
-  text: "Useful digital products and thoughtful local experiences, created in Sri Lanka. Explore the work behind Vexlor.",
+  text: "Vexlor is a digital brand in Sri Lanka offering Forex and crypto trading tools, Chart Skin Pro, online shopping and local stays. Explore our projects and services.",
 };
 
 export const ABOUT = {
   title: "Digital ambition. Local roots.",
-  text: "From trading software to local hospitality and commerce, we make it easier to find what you need and take the next step with confidence.",
+  text: "Vexlor is a digital brand in Sri Lanka, bringing together tools and online services designed around speed, clarity and quality. Our projects include a Forex and crypto lot calculator and trading journal, chart customization, local shopping and hospitality.",
   // Publish only verified business figures.
   stats: [],
   // Shown as "Connect with us" in the About section.

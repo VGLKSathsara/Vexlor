@@ -1,6 +1,7 @@
 import { build } from "vite";
 import { readFile, writeFile, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { optimizePublicImages } from "./optimize-public-images.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const temp = new URL("../.vexlor-ssr/", import.meta.url);
@@ -8,6 +9,7 @@ const page = new URL("../dist/index.html", import.meta.url);
 
 try {
   await build({ root });
+  await optimizePublicImages(new URL('../dist/', import.meta.url));
   await build({
     root,
     build: {
