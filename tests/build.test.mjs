@@ -5,7 +5,7 @@ import { inflateSync } from "node:zlib";
 import { brandAssets } from "../scripts/generate-brand-assets.mjs";
 import { NAV, SERVICES, PRICING } from "../src/data/site.js";
 import { isOfferActive, formatPrice } from "../src/data/pricing.js";
-import { siteStructuredData, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_TITLE } from "../src/data/seo.js";
+import { siteStructuredData, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_TITLE, SITE_URL, SITE_NAME, BRAND_LOGO_URL, BRAND_SOCIAL_URL, BRAND_SOCIAL_ALT } from "../src/data/seo.js";
 
 const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 test("production HTML contains navigable content without JavaScript", () => {
@@ -175,6 +175,7 @@ test("approved ribbon branding is consistent across the active logo and exported
     ["icon-512.png", 512, 512],
     ["apple-touch-icon.png", 180, 180],
     ["social-share.png", 1200, 630],
+    ["vexlor-ribbon-social.png", 1200, 630],
   ]) {
     const bytes = await readFile(new URL(`../public/${file}`, import.meta.url));
     assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `${file} is PNG`);
@@ -196,7 +197,7 @@ test("approved ribbon branding is consistent across the active logo and exported
     await assert.rejects(readFile(new URL(`../public/${file}`, import.meta.url)), { code: "ENOENT" });
   }
   assert.ok(html.includes('href="/vexlor-mark.svg" type="image/svg+xml"'));
-  assert.ok(html.includes('content="https://vexlorlk.vercel.app/social-share.png"'));
+  assert.ok(html.includes('content="' + BRAND_SOCIAL_URL + '"'));
 });
 
 test("navigation has glass styling, solid accessibility fallback and a scrollable mobile menu", async () => {
@@ -257,4 +258,59 @@ test("hero logo motion is finite, perspective-based and image gated", async () =
   assert.ok(html.includes('rel="preload" href="/vexlor-mark.svg" as="image"'));
   assert.equal((html.match(/class="hero__mark-face"/g) ?? []).length, 1);
   assert.ok(!html.includes('data-logo-motion="playing"'));
+});
+
+test("ribbon SEO identity is consistent across homepage, schema, privacy and manifest", async () => {
+  const privacy = await readFile(new URL("../dist/privacy.html", import.meta.url), "utf8");
+  const manifest = JSON.parse(await readFile(new URL("../dist/site.webmanifest", import.meta.url), "utf8"));
+  const graph = siteStructuredData()["@graph"];
+  const organization = graph.find(node => node["@type"] === "Organization");
+  const website = graph.find(node => node["@type"] === "WebSite");
+  const page = graph.find(node => node["@type"] === "WebPage");
+  const primary = graph.find(node => node["@id"] === page.primaryImageOfPage["@id"]);
+  assert.equal(organization.name, SITE_NAME);
+  assert.equal(website.name, SITE_NAME);
+  assert.equal(organization.logo.url, BRAND_LOGO_URL);
+  assert.equal(organization.logo.contentUrl, BRAND_LOGO_URL);
+  assert.equal(organization.logo.width, 512);
+  assert.equal(organization.logo.height, 512);
+  assert.equal(primary.url, BRAND_SOCIAL_URL);
+  assert.equal(primary.contentUrl, BRAND_SOCIAL_URL);
+  assert.equal(primary.caption, BRAND_SOCIAL_ALT);
+  assert.equal(primary.width, 1200);
+  assert.equal(primary.height, 630);
+  for (const doc of [html, privacy]) {
+    for (const tag of [
+      'property="og:site_name" content="' + SITE_NAME + '"',
+      'property="og:image" content="' + BRAND_SOCIAL_URL + '"',
+      'name="twitter:image" content="' + BRAND_SOCIAL_URL + '"',
+      'property="og:image:alt" content="' + BRAND_SOCIAL_ALT + '"',
+      'name="twitter:image:alt" content="' + BRAND_SOCIAL_ALT + '"',
+      'href="/icon-192.png" type="image/png" sizes="192x192"',
+      'href="/vexlor-mark.svg" type="image/svg+xml" sizes="any"',
+      'href="/apple-touch-icon.png"'
+    ]) assert.ok(doc.includes(tag), tag);
+    assert.ok(!doc.includes('content="' + SITE_URL + 'social-share.png"'));
+  }
+  assert.ok(html.includes('property="og:image:secure_url" content="' + BRAND_SOCIAL_URL + '"'));
+  assert.ok(html.includes('property="og:description" content="' + SITE_DESCRIPTION + '"'));
+  assert.ok(html.includes('name="twitter:description" content="' + SITE_DESCRIPTION + '"'));
+  assert.equal(manifest.name, SITE_NAME);
+  assert.equal(manifest.short_name, SITE_NAME);
+  assert.equal(manifest.description, SITE_DESCRIPTION);
+  assert.equal(manifest.lang, SITE_LANGUAGE);
+  for (const icon of manifest.icons) {
+    const bytes = await readFile(new URL("../dist" + icon.src, import.meta.url));
+    const [w, h] = icon.sizes.split("x").map(Number);
+    assert.equal(bytes.readUInt32BE(16), w);
+    assert.equal(bytes.readUInt32BE(20), h);
+    assert.equal(icon.purpose, "any");
+  }
+  const logo = await readFile(new URL("../dist/icon-512.png", import.meta.url));
+  assert.equal(logo.readUInt32BE(16), organization.logo.width);
+  assert.equal(logo.readUInt32BE(20), organization.logo.height);
+  const preview = await readFile(new URL("../dist/vexlor-ribbon-social.png", import.meta.url));
+  assert.deepEqual(preview, await readFile(new URL("../dist/social-share.png", import.meta.url)));
+  assert.equal(preview.readUInt32BE(16), primary.width);
+  assert.equal(preview.readUInt32BE(20), primary.height);
 });

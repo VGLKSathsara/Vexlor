@@ -63,7 +63,9 @@ export function brandAssets() {
   function chunk(name,data){const type=Array.from(name,x=>x.charCodeAt(0));let c=0xffffffff;for(const v of type)c=crcTable[(c^v)&255]^(c>>>8);for(const v of data)c=crcTable[(c^v)&255]^(c>>>8);const r=new Uint8Array(data.length+12);r.set(be(data.length));r.set(type,4);r.set(data,8);r.set(be((c^0xffffffff)>>>0),8+data.length);return r;}
   function png(w,h,pixels){const stride=w*3,raw=new Uint8Array(h*(stride+1));for(let y=0;y<h;y++){const p=y*stride,r=y*(stride+1);let sub=0,up=0;for(let x=0;x<stride;x++){const v=pixels[p+x],a=(v-(x>=3?pixels[p+x-3]:0))&255,b=(v-(y?pixels[p+x-stride]:0))&255;sub+=Math.min(a,256-a);up+=Math.min(b,256-b);}const useUp=up<=sub;raw[r]=useUp?2:1;for(let x=0;x<stride;x++)raw[r+1+x]=(pixels[p+x]-(useUp?(y?pixels[p+x-stride]:0):(x>=3?pixels[p+x-3]:0)))&255;}
     const pieces=[Uint8Array.from([137,80,78,71,13,10,26,10]),chunk("IHDR",Uint8Array.from([...be(w),...be(h),8,2,0,0,0])),chunk("IDAT",deflate(raw)),chunk("IEND",new Uint8Array())];const out=new Uint8Array(pieces.reduce((n,p)=>n+p.length,0));let pos=0;for(const p of pieces){out.set(p,pos);pos+=p.length;}return out;}
-  const result={"vexlor-mark.svg":svg};for(const [name,w,h] of [["icon-192.png",192,192],["icon-512.png",512,512],["apple-touch-icon.png",180,180],["social-share.png",1200,630]])result[name]=png(w,h,raster(w,h,name==="social-share.png"));return result;
+  const result={"vexlor-mark.svg":svg};for(const [name,w,h] of [["icon-192.png",192,192],["icon-512.png",512,512],["apple-touch-icon.png",180,180],["social-share.png",1200,630]])result[name]=png(w,h,raster(w,h,name==="social-share.png"));
+  // Fresh preview URL; preserve legacy links with identical artwork.
+  result["vexlor-ribbon-social.png"]=result["social-share.png"];return result;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
