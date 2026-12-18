@@ -1,0 +1,141 @@
+/* Styles for standalone service pages (ServiceHeader, ServicePage). Reuses
+   the same tokens and the four brand colors as the rest of the site. */
+
+.header--service {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-header);
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header--service .header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--header-height);
+  width: min(var(--container), calc(100% - clamp(2rem, 6vw, 6rem)));
+  margin-inline: auto;
+}
+
+.service-header__nav {
+  margin-inline-start: auto;
+}
+
+.service-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--type-label);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.service-header__back:hover {
+  color: var(--color-text);
+}
+
+.service-header__back-icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  transform: rotate(180deg);
+}
+
+.service-page__breadcrumb {
+  width: min(var(--container), calc(100% - clamp(2rem, 6vw, 6rem)));
+  margin-inline: auto;
+  padding-top: var(--space-8);
+}
+
+.service-page__breadcrumb ol {
+  display: flex;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--type-footnote);
+}
+
+.service-page__breadcrumb li + li::before {
+  content: "/";
+  margin-inline-end: var(--space-2);
+}
+
+.service-page__breadcrumb a {
+  color: var(--color-text-tertiary);
+}
+
+.service-page__hero-inner h1 {
+  max-width: 48rem;
+  margin-bottom: var(--space-4);
+  font-size: var(--type-title-2);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.service-page__hero-inner .section__text {
+  margin-bottom: var(--space-4);
+}
+
+.service-page__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.service-page__highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.service-page__highlight-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+.service-page__highlight-card h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--type-title-3);
+  font-weight: 650;
+}
+
+.service-page__highlight-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.service-page__related-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.service-page__related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.service-page__related-link:hover {
+  border-color: var(--color-border-strong);
+}

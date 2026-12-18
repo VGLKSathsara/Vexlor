@@ -39,6 +39,7 @@ export const SERVICES = [
     title: "Premium Lot Calculator",
     text: "A trading workspace to size positions from your risk, journal trades, track wallet changes and review your progress.",
     url: "https://lost-size-calculator-frontend.vercel.app",
+    path: "/premium-lot-calculator",
     cta: "Open Service",
     telegram: "https://t.me/PremiumLotCalculator",
   },
@@ -49,6 +50,7 @@ export const SERVICES = [
     title: "LY Sweet & Fancy House",
     text: "Online shop in Kataragama for traditional sweets, pooja items, toys and gifts. Order easily through WhatsApp.",
     url: "https://l-y-sweet-house.vercel.app/",
+    path: "/ly-sweet-house",
     cta: "Visit Shop",
   },
   {
@@ -58,6 +60,7 @@ export const SERVICES = [
     title: "Kadadev Sadaluva",
     text: "Guesthouse and event venue in Kataragama New Town, near the Devalaya. AC and non-AC rooms, halls for groups and jeep safaris to Yala.",
     url: "https://kadadev-sadaluva.vercel.app/",
+    path: "/kadadev-sadaluva",
     cta: "View Stay",
   },
 ];
