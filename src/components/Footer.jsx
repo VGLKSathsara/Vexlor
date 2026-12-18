@@ -2,14 +2,16 @@ import { ABOUT, NAV } from "../data/site.js";
 import Icon from "./Icon.jsx";
 import SocialIcon from "./SocialIcons.jsx";
 
-export default function Footer() {
+// basePath is "" on the homepage (section links are in-page anchors) and "/"
+// on a standalone service page (section links must first navigate home).
+export default function Footer({ basePath = "" } = {}) {
   const footerLinks = NAV.filter(({ id }) => id !== "home");
 
   return (
     <footer className="footer">
       <div className="container footer__main">
         <div className="footer__intro">
-          <a className="brand footer__brand" href="#home" aria-label="Vexlor home">
+          <a className="brand footer__brand" href={`${basePath}#home`} aria-label="Vexlor home">
             <img src="/vexlor-mark.svg" width="30" height="30" alt="" className="brand__mark" />
             <span className="brand__text">Vexlor</span>
           </a>
@@ -22,7 +24,7 @@ export default function Footer() {
           <p className="footer__label">Explore</p>
           <ul className="footer__nav-list">
             {footerLinks.map(({ id, label }) => (
-              <li key={id}><a href={`#${id}`} className="footer__link">{label}</a></li>
+              <li key={id}><a href={`${basePath}#${id}`} className="footer__link">{label}</a></li>
             ))}
           </ul>
         </nav>
@@ -56,7 +58,7 @@ export default function Footer() {
         <small suppressHydrationWarning>© {new Date().getFullYear()} Vexlor. All rights reserved.</small>
         <div className="footer__legal">
           <a href="/privacy.html" className="footer__link">Privacy</a>
-          <a href="#home" className="footer__top">Back to top <Icon name="arrowUp" /></a>
+          <a href={basePath ? "#" : "#home"} className="footer__top">Back to top <Icon name="arrowUp" /></a>
         </div>
       </div>
     </footer>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-LK">
+  <head>
+    <meta name="google-adsense-account" content="ca-pub-4321351170191904" />
+
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#F5F5F5" />
+    <script>
+      (function () {
+        try {
+          var KEY = "vexlor-theme";
+          var stored = null;
+          try { stored = localStorage.getItem(KEY); } catch (e) {}
+          var theme =
+            stored === "dark" || stored === "light"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#000000" : "#F5F5F5";
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Order traditional Sri Lankan sweets, pooja items, toys and gifts from LY Sweet & Fancy House in Kataragama, with easy WhatsApp ordering." />
+    <meta name="author" content="Vexlor" />
+    <meta name="application-name" content="Vexlor" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://vexlorlk.vercel.app/ly-sweet-house" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:site_name" content="Vexlor" />
+    <meta property="og:url" content="https://vexlorlk.vercel.app/ly-sweet-house" />
+    <meta property="og:locale" content="en_LK" />
+    <meta property="og:title" content="LY Sweet & Fancy House | Traditional Sweets & Pooja Items, Kataragama — Vexlor" />
+    <meta property="og:description" content="Order traditional Sri Lankan sweets, pooja items, toys and gifts from LY Sweet & Fancy House in Kataragama, with easy WhatsApp ordering." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://vexlorlk.vercel.app/vexlor-ribbon-social.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vexlor wordmark beneath a blue and white ribbon V on a dark rounded-square icon" />
+    <meta property="og:image:secure_url" content="https://vexlorlk.vercel.app/vexlor-ribbon-social.png" />
+    <meta name="twitter:image" content="https://vexlorlk.vercel.app/vexlor-ribbon-social.png" />
+    <meta name="twitter:image:alt" content="Vexlor wordmark beneath a blue and white ribbon V on a dark rounded-square icon" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LY Sweet & Fancy House | Traditional Sweets & Pooja Items, Kataragama — Vexlor" />
+    <meta name="twitter:description" content="Order traditional Sri Lankan sweets, pooja items, toys and gifts from LY Sweet & Fancy House in Kataragama, with easy WhatsApp ordering." />
+
+    <title>LY Sweet & Fancy House | Traditional Sweets & Pooja Items, Kataragama — Vexlor</title>
+
+    <!-- Icons / PWA -->
+    <link rel="preload" href="/vexlor-mark.svg" as="image" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/vexlor-mark.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Vexlor" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Structured data is generated from src/data/seo.js (servicePageStructuredData) during prerendering. -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4321351170191904"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div id="root" data-page="ly-sweet-house"></div>
+    <script type="module" src="/src/main-service.jsx"></script>
+  </body>
+</html>

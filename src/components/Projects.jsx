@@ -68,8 +68,8 @@ export default function Projects() {
                   </div>
                   <h3>{project.service}</h3>
                   <p>{project.text}</p>
-                  <a className="project-card__link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.service} live project (opens in a new tab)`}>
-                    View project <Icon name="external" />
+                  <a className="project-card__link" href={project.path} aria-label={`View details for ${project.service}`}>
+                    View details <Icon name="arrowRight" />
                   </a>
                 </div>
               </article>

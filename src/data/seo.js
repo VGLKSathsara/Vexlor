@@ -16,6 +16,10 @@ const webpageId = `${SITE_URL}#webpage`;
 const primaryImageId = `${SITE_URL}#primaryimage`;
 const servicesId = `${SITE_URL}#services`;
 
+export function pageUrl(path) {
+  return SITE_URL + path.replace(/^\//, "");
+}
+
 export function serviceStructuredData() {
   return {
     "@type": "ItemList",
@@ -30,11 +34,75 @@ export function serviceStructuredData() {
         "@type": "Service",
         name: service.title,
         description: service.text,
-        url: service.url,
+        url: service.path ? pageUrl(service.path) : service.url,
+        ...(service.path ? { sameAs: [service.url] } : {}),
         provider: { "@id": organizationId },
         areaServed: { "@type": "Country", name: "Sri Lanka" },
       },
     })),
+  };
+}
+
+// Per-service-page structured data: a Service/LocalBusiness/LodgingBusiness
+// node for the dedicated page, plus an FAQPage node built only from the FAQ
+// copy that is actually rendered on that page (structured data must match
+// visible content: https://developers.google.com/search/docs/appearance/structured-data/sd-policies).
+export function servicePageStructuredData(page) {
+  const url = pageUrl(page.slug);
+  const pageId = `${url}#webpage`;
+  const entityId = `${url}#entity`;
+  const faqId = `${url}#faq`;
+
+  const entity = {
+    "@type": page.structuredDataType,
+    "@id": entityId,
+    name: page.service.title,
+    description: page.service.text,
+    url,
+    sameAs: [page.service.url],
+    image: BRAND_SOCIAL_URL,
+    ...(page.address ? { address: { "@type": "PostalAddress", ...page.address } } : {}),
+    ...(page.structuredDataType === "Service"
+      ? { provider: { "@id": organizationId }, areaServed: { "@type": "Country", name: "Sri Lanka" } }
+      : { parentOrganization: { "@id": organizationId } }),
+  };
+
+  const faqPage = page.faqs?.length
+    ? {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: page.faqs.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      }
+    : null;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url,
+        name: page.seoTitle,
+        description: page.seoDescription,
+        inLanguage: SITE_LANGUAGE,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": entityId },
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: SITE_NAME, item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: page.service.title, item: url },
+          ],
+        },
+        ...(faqPage ? { mainEntity: { "@id": faqId } } : {}),
+      },
+      entity,
+      ...(faqPage ? [faqPage] : []),
+    ],
   };
 }
 
