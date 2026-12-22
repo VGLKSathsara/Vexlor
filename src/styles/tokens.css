@@ -1,0 +1,160 @@
+:root {
+  color-scheme: dark;
+
+  /* SF Pro is supplied by Apple platforms; other systems use their native UI font. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Arial, sans-serif;
+  --type-caption: 0.75rem;
+  --type-footnote: 0.8125rem;
+  --type-label: 0.875rem;
+  --type-body: 1rem;
+  --type-callout: 1.0625rem;
+  --type-title-3: 1.25rem;
+  --type-title-2: clamp(2rem, 4.5vw, 3.5rem);
+  --type-title-1: clamp(3rem, 6.7vw, 5.75rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.75rem;
+  --radius-full: 999px;
+  --shadow-1: 0 1px 2px rgb(28 29 33 / 0.08), 0 8px 28px rgb(28 29 33 / 0.18);
+  --shadow-2: 0 18px 60px rgb(28 29 33 / 0.28);
+  --container: 78rem;
+  --measure: 42rem;
+  --header-height: 5.5rem;
+  --target-min: 2.75rem;
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --layer-content: 0;
+  --layer-header: 50;
+  --layer-float: 60;
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 240ms;
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Core brand (shared across themes) */
+  --palette-primary: #3C6EDB;
+  --palette-secondary: #6EACF9;
+  --palette-paper: #F3F4F9;
+  --palette-ink: #1E2433;
+
+  /* Dark-mode charcoal surfaces (from Dark Fintech guide) */
+  --bg-base: #25262B;
+  --bg-deep: #1C1D21;
+  --surface-card: #2E3037;
+  --surface-elevated: #383A42;
+  --surface-input: #2A2B31;
+  --border-subtle: #3A3C45;
+
+  /* Semantic (dark) */
+  --color-positive: #22C55E;
+  --color-negative: #FF5E62;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(115deg, #3C6EDB 0%, #6EACF9 100%);
+  --gradient-card-alt: linear-gradient(135deg, #25262B 0%, #3C6EDB 100%);
+  --gradient-progress: linear-gradient(90deg, #3C6EDB 0%, #6EACF9 60%, #F3F4F9 100%);
+  --glow-blue: 0 0 24px rgba(60, 110, 219, 0.35);
+
+  /* Mapped component tokens (dark default) */
+  --color-canvas: var(--bg-base);
+  --color-surface: var(--surface-card);
+  --color-surface-raised: var(--surface-elevated);
+  --color-surface-muted: var(--bg-deep);
+  --color-text: #F3F4F9;
+  --color-text-secondary: #9A9CA6;
+  --color-text-tertiary: #63656E;
+  --color-border: var(--border-subtle);
+  --color-border-strong: #4A4C56;
+  --color-accent: var(--palette-primary);
+  --color-accent-hover: #4A7EE3;
+  --color-accent-soft: rgba(60, 110, 219, 0.18);
+  --color-on-accent: #F3F4F9;
+  --color-link: var(--palette-secondary);
+  --color-focus: var(--palette-secondary);
+  --color-featured: var(--palette-primary);
+  --color-on-featured: #F3F4F9;
+  --color-on-featured-secondary: #F3F4F9;
+  --color-glass: rgb(28 29 33 / 0.82);
+  --color-glass-opaque: var(--bg-deep);
+  --color-overlay-line: rgba(243, 244, 249, 0.12);
+  --color-nav-glass-top: rgb(28 29 33 / 0.88);
+  --color-nav-glass-bottom: rgb(28 29 33 / 0.72);
+  --color-nav-stroke: rgba(58, 60, 69, 0.9);
+  --color-nav-sheen: rgba(243, 244, 249, 0.08);
+  --color-nav-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+  --color-nav-shadow-scrolled: 0 16px 48px rgb(0 0 0 / 0.45);
+  --color-whatsapp: var(--palette-primary);
+}
+
+/* Light mode (from Light Fintech guide) */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-base: #F8F9FC;
+  --bg-deep: #F1F3F8;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #E8EBF2;
+  --surface-input: #F4F6FA;
+  --border-subtle: #E2E5ED;
+
+  --color-positive: #16A34A;
+  --color-negative: #EF4444;
+
+  --gradient-card-alt: linear-gradient(135deg, #F8F9FC 0%, #3C6EDB 100%);
+  --gradient-progress: linear-gradient(90deg, #3C6EDB 0%, #6EACF9 60%, #FFFFFF 100%);
+  --glow-blue: 0 4px 20px rgba(60, 110, 219, 0.25);
+
+  --color-canvas: var(--bg-base);
+  --color-surface: var(--surface-card);
+  --color-surface-raised: var(--surface-elevated);
+  --color-surface-muted: var(--bg-deep);
+  --color-text: #1A1C23;
+  --color-text-secondary: #6B7280;
+  --color-text-tertiary: #9CA3AF;
+  --color-border: var(--border-subtle);
+  --color-border-strong: #C8CDD8;
+  --color-accent: var(--palette-primary);
+  --color-accent-hover: #2F5FC4;
+  --color-accent-soft: rgba(60, 110, 219, 0.12);
+  --color-on-accent: #FFFFFF;
+  --color-link: var(--palette-primary);
+  --color-focus: var(--palette-primary);
+  --color-featured: var(--palette-primary);
+  --color-on-featured: #FFFFFF;
+  --color-on-featured-secondary: #FFFFFF;
+  --color-glass: rgb(248 249 252 / 0.82);
+  --color-glass-opaque: var(--bg-deep);
+  --color-overlay-line: rgba(26, 28, 35, 0.08);
+  --color-nav-glass-top: rgb(248 249 252 / 0.9);
+  --color-nav-glass-bottom: rgb(241 243 248 / 0.78);
+  --color-nav-stroke: rgba(226, 229, 237, 0.95);
+  --color-nav-sheen: rgba(255, 255, 255, 0.85);
+  --color-nav-shadow: 0 8px 32px rgb(26 28 35 / 0.08);
+  --color-nav-shadow-scrolled: 0 16px 48px rgb(26 28 35 / 0.12);
+
+  --shadow-1: 0 1px 2px rgb(26 28 35 / 0.04), 0 8px 28px rgb(26 28 35 / 0.06);
+  --shadow-2: 0 18px 60px rgb(26 28 35 / 0.1);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-secondary: var(--color-text);
+    --color-text-tertiary: var(--color-text);
+    --color-border: var(--color-border-strong);
+    --color-glass: var(--color-glass-opaque);
+    --color-nav-stroke: var(--color-border-strong);
+  }
+}
