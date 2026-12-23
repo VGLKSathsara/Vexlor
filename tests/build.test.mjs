@@ -21,7 +21,7 @@ test("production HTML contains navigable content without JavaScript", () => {
   assert.ok(html.includes('class="hero__visual"'));
   assert.ok(html.includes('href="#main-content"'));
 });
-test("project showcase uses live hero frames and keeps the supplied order", () => {
+test("project showcase defers live frames and provides responsive previews in the supplied order", async () => {
   const projects = ["Kadadev Sadaluva", "Premium Lot Calculator", "LY Sweet &amp; Fancy House"];
   let previous = -1;
   for (const title of projects) {
@@ -29,9 +29,18 @@ test("project showcase uses live hero frames and keeps the supplied order", () =
     assert.ok(position > previous, `${title} project order`);
     previous = position;
   }
-  assert.equal((html.match(/class="project-card__live"/g) ?? []).length, 2);
-  assert.ok(html.includes('src="https://kadadev-sadaluva.vercel.app/"'));
-  assert.ok(html.includes('src="https://l-y-sweet-house.vercel.app/"'));
+  assert.ok(!html.includes("<iframe"), "no third-party previews before user interaction");
+  assert.equal((html.match(/class="preview-toggle"/g) ?? []).length, 2);
+  for (const name of ["project-kadadev", "project-sweet-house"]) {
+    for (const width of [480, 960]) {
+      const src = "/" + name + "-" + width + ".webp";
+      assert.ok(html.includes(src + " " + width + "w"));
+      const metadata = await sharp(await readFile(new URL("../dist" + src, import.meta.url))).metadata();
+      assert.equal(metadata.width, width);
+      assert.equal(metadata.format, "webp");
+    }
+  }
+  assert.ok(html.includes('src="/project-calculator-live.webp"'));
   assert.ok(html.includes('Open live website'));
   for (const name of ["project-kadadev", "project-calculator", "project-sweet-house"]) {
     assert.ok(!html.includes(`src="/${name}.png"`), `${name} old screenshot hidden`);
@@ -138,6 +147,10 @@ test("interface styles and metadata use the approved fintech brand palette", asy
   const files = [
     "../src/styles/tokens.css",
     "../src/styles/global.css",
+    "../src/styles/servicepage.css",
+    "../ly-sweet-house.html",
+    "../kadadev-sadaluva.html",
+    "../premium-lot-calculator.html",
     "../src/styles/motion.css",
     "../src/styles/showcase.css",
     "../public/legal.css",
@@ -145,26 +158,9 @@ test("interface styles and metadata use the approved fintech brand palette", asy
     "../public/privacy.html",
     "../index.html",
   ];
-  // Core VEXLOR brand blues + Soft White + Midnight (brand reference),
-  // plus the intentional dark/light fintech surface, text, border, and semantic
-  // colors from the Dark and Light Fintech UI/UX Color Guides.
-  const allowed = new Set([
-    // Core brand
-    "#3C6EDB", "#6EACF9", "#F3F4F9", "#1E2433",
-    // Dark charcoal system
-    "#25262B", "#1C1D21", "#2E3037", "#383A42", "#2A2B31", "#3A3C45",
-    "#9A9CA6", "#63656E", "#4A4C56", "#4A7EE3",
-    "#22C55E", "#FF5E62",
-    // Light system
-    "#F8F9FC", "#F1F3F8", "#FFFFFF", "#E8EBF2", "#F4F6FA", "#E2E5ED",
-    "#1A1C23", "#6B7280", "#9CA3AF", "#C8CDD8", "#2F5FC4",
-    "#16A34A", "#EF4444",
-    // Deep-space purple homepage accents
-    "#090611", "#100C20", "#BFA9FF", "#7C3AED", "#A855F7", "#C4B5FD", "#E879F9", "#A78BFA", "#A8D0FF",
-    "#19112D", "#171027", "#2E2347", "#4A3A70", "#4C1D95", "#8B5CF6",
-  ]);
+  const allowed = new Set(["#3C6EDB", "#6EACF9", "#F3F4F9", "#1E2433"]);
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
-  for (const required of ["#3C6EDB", "#6EACF9", "#25262B", "#F8F9FC"]) {
+  for (const required of allowed) {
     assert.ok(tokens.includes(required), `tokens.css retains ${required}`);
   }
   for (const file of files) {
@@ -183,9 +179,9 @@ test("approved ribbon branding is consistent across the active logo and exported
   assert.ok(mark.includes('#FFFFFF'));
   assert.ok(mark.includes('#0E111A'));
   const expected = brandAssets();
-  assert.equal(mark, expected["vexlor-mark.svg"], "canonical SVG matches generator");
+  assert.equal(mark.replaceAll("\r\n", "\n"), expected["vexlor-mark.svg"], "canonical SVG matches generator");
   assert.equal((html.match(/class="hero__mark-face"/g) ?? []).length, 1);
-  assert.ok(html.includes('class="hero__wordmark">Vexlor</span>'));
+  assert.ok(html.includes('class="brand__text">Vexlor</span>'));
   assert.ok(!html.includes("hero__mark-depth"));
   assert.ok(!html.includes("hero__mark-dots"));
   assert.ok(tokens.includes('--color-featured: var(--palette-primary)'));
@@ -229,15 +225,18 @@ test("navigation has glass styling, solid accessibility fallback and a scrollabl
   assert.ok(css.includes("(prefers-reduced-transparency: reduce), (prefers-contrast: more)"));
   assert.ok(html.includes('aria-label="Dark appearance"'));
   assert.ok(html.includes('aria-pressed="true"'));
-  assert.ok(html.includes('content="dark"'));
+  assert.ok(html.includes('name="color-scheme" content="dark light"'));
 });
 
 test("blue and featured surfaces retain visible focus and text contrast rules", async () => {
   const globalCss = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
   const showcaseCss = await readFile(new URL("../src/styles/showcase.css", import.meta.url), "utf8");
   const legalCss = await readFile(new URL("../public/legal.css", import.meta.url), "utf8");
-  assert.ok(globalCss.includes(".pricing-card--featured .pricing-card__cta:focus-visible { outline-color: var(--palette-paper); }"));
-  assert.ok(showcaseCss.includes("--color-focus: var(--portfolio-secondary)"));
+  assert.ok(globalCss.includes(":focus-visible { outline: 3px solid var(--color-focus)"));
+  assert.ok(showcaseCss.includes(".input-shell:focus-within { outline: 2px solid var(--color-focus)"));
+  assert.ok(showcaseCss.includes(".pricing-card:focus-within { border-color: var(--color-link)"));
+  const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
+  assert.ok(tokens.includes("--color-focus: var(--color-link)"));
   assert.match(legalCss, /\.legal-eyebrow\s*\{[^}]*color:\s*var\(--legal-link\)/);
 });
 
@@ -245,6 +244,10 @@ test("prices and invalid calculator inputs have accessible text feedback", () =>
   assert.ok(html.includes('class="pricing-card__price"><span class="pricing-sr-only">'));
   assert.ok(!html.includes('class="pricing-card__price" aria-label='));
   assert.ok(html.includes('id="risk-feedback"'));
+  assert.ok(html.includes('aria-label="Risk per trade presets"'));
+  assert.match(html, /aria-pressed="true">1(?:<!-- -->)?%<\/button>/);
+  assert.match(html, /<output[^>]+aria-live="polite">\$10\.00<\/output>/);
+  assert.ok(html.includes('class="risk-demo__reset" type="button"'));
   assert.ok(html.includes('aria-invalid="false"'));
   assert.match(html, /id="example-balance"[^>]*min="1"[^>]*step="any"/);
   assert.match(html, /id="example-risk"[^>]*min="0.1"[^>]*step="any"/);

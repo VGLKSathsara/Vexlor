@@ -2,8 +2,6 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { PAGES } from "./pages/registry.jsx";
 import "./styles/global.css";
-import "./styles/motion.css";
-import "./styles/showcase.css";
 import "./styles/servicepage.css";
 
 const root = document.getElementById("root");

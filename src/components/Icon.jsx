@@ -1,4 +1,7 @@
 const PATHS = {
+  upRight: "M5 19 19 5M6 5h13v13",
+  reset: "M3 11a9 9 0 1 1 2 7M3 4v7h7",
+  pin: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
   plus: "M12 5v14M5 12h14",
   chart: "M4 4v16h16M8 15l4-5 4 2 4-7",
   journal: "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Zm0 12h14M9 8h6M9 11h4",

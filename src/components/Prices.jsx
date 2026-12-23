@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { isOfferActive, formatPrice } from "../data/pricing.js";
 import { PRICING, ABOUT } from "../data/site.js";
 import Icon from "./Icon.jsx";
-import Reveal from "./Reveal.jsx";
 
 export default function Prices({ initialOfferActive } = {}) {
   const { offer } = PRICING;
@@ -29,7 +28,7 @@ export default function Prices({ initialOfferActive } = {}) {
   return (
     <section id="prices" className="section pricing-section" aria-labelledby="pricing-title" data-offer-active={offerActive}>
       <div className="container">
-        <Reveal className="pricing-heading">
+        <div className="pricing-heading">
           <div>
             <p className="eyebrow">{PRICING.eyebrow}</p>
             <h2 id="pricing-title" className="section__title">
@@ -39,13 +38,13 @@ export default function Prices({ initialOfferActive } = {}) {
           <div className="pricing-heading__aside">
             <p className="section__text">{PRICING.description}</p>
           </div>
-        </Reveal>
+        </div>
 
         {offerActive && (
-          <Reveal className="pricing-offer">
+          <div className="pricing-offer">
             <span><Icon name="sparkle" /> {offer.label}</span>
             <p>Save {Math.round((1 - offer.promotionalPrice / offer.regularPrice) * 100)}% on Pro Bundle through {offer.deadlineLabel}. Confirm eligibility before payment.</p>
-          </Reveal>
+          </div>
         )}
         <div className="pricing-grid" data-live data-count={PRICING.plans.length}>
           {PRICING.plans.map((plan, index) => {
@@ -61,14 +60,12 @@ export default function Prices({ initialOfferActive } = {}) {
             const purchaseUrl = makePurchaseUrl(offerActive);
 
             return (
-              <Reveal key={plan.name} delay={index * 50} className="pricing-cell">
+              <div key={plan.name} className="pricing-cell">
                 <article className={`pricing-card${plan.featured ? " pricing-card--featured" : ""}`} aria-labelledby={`plan-${index}`}>
                   <div className="pricing-card__top">
-                    <span className="pricing-card__icon" aria-hidden="true"><Icon name={plan.icon} /></span>
-                    {plan.featured && <span className="pricing-card__badge">{hasOffer ? "Best value" : "Lifetime bundle"}</span>}
+                    <h3 id={`plan-${index}`} className="pricing-card__name">{plan.name}</h3>
+                    {plan.featured && <span className="pricing-card__badge">{hasOffer ? "Best value" : "Lifetime"}</span>}
                   </div>
-                  <h3 id={`plan-${index}`} className="pricing-card__name">{plan.name}</h3>
-                  <p className="pricing-card__subtitle">{plan.subtitle}</p>
                   <div className="pricing-card__price-row">
                     <span className="pricing-card__price"><span className="pricing-sr-only">{hasOffer ? "Sale price: " : ""}{formatPrice(price)}</span><span aria-hidden="true">${price.toFixed(2)}</span><small aria-hidden="true">{PRICING.currency}</small></span>
                     {hasOffer && <del className="pricing-card__old-price"><span className="pricing-sr-only">Original price: </span>{formatPrice(offer.regularPrice)}</del>}
@@ -87,20 +84,19 @@ export default function Prices({ initialOfferActive } = {}) {
                   <a className={`button button--block pricing-card__cta${plan.featured ? " button--primary pricing-card__cta--featured" : " button--secondary"}`} href={purchaseUrl} target="_blank" rel="noopener noreferrer" aria-label={`${plan.cta} via WhatsApp (opens in a new tab)`} onClick={(event) => {
                     event.currentTarget.href = makePurchaseUrl(isOfferActive());
                   }}>
-                    {plan.cta} via WhatsApp
-                    {plan.featured && <Icon name="arrowRight" className="pricing-cta-arrow" />}
+                    {plan.cta} <Icon name="upRight" />
                   </a>
                   <p className="pricing-card__footnote">{plan.footnote}</p>
                 </article>
-              </Reveal>
+              </div>
             );
           })}
         </div>
 
-        <Reveal className="pricing-notes">
-          <div><Icon name="external" /><p><strong>Purchase with a conversation.</strong> Choose a plan to contact Vexlor on WhatsApp. We’ll confirm payment and access details before you buy.</p></div>
+        <div className="pricing-notes">
+          <div><Icon name="external" /><p><strong>Enquire via WhatsApp.</strong> Select a plan to open a message. We’ll confirm payment and access details before you buy.</p></div>
           <p className="pricing-purchase-info">{`All prices in ${PRICING.currency}. Lifetime refers to calculator access only. Confirm Chart Skin Pro access duration and any renewal terms before purchase.`}</p>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ export const SECTION_IDS = NAV.map((n) => n.id);
 export const HERO = {
   titleTop: "Trading tools.",
   titleBrand: "Local services.",
-  text: "Vexlor is a digital brand in Sri Lanka offering Forex and crypto trading tools, Chart Skin Pro, online shopping and local stays. Explore our projects and services.",
+  text: "Explore Vexlor’s Forex and crypto tools, shop for local gifts, or find a place to stay in Kataragama.",
 };
 
 export const ABOUT = {
@@ -69,10 +69,10 @@ export const SERVICES = [
 // without changing the layout. Set offer.active to false to end it early.
 // Access durations apply to Premium Lot Calculator, not Chart Skin Pro.
 export const PRICING = {
-  eyebrow: "Simple, transparent pricing",
-  title: "The right tools.",
-  titleAccent: "Your trading edge.",
-  description: "Start with a better-looking chart or unlock precision position sizing for your market.",
+  eyebrow: "Trading tools",
+  title: "Access",
+  titleAccent: "plans",
+  description: "Choose Chart Skin Pro on its own or with calculator access for one or both markets.",
   currency: "USD", // Confirm the advertised dollar currency before release.
   offer: {
     active: true,

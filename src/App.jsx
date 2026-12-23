@@ -6,11 +6,8 @@ import Prices from "./components/Prices.jsx";
 import Tools from "./components/Tools.jsx";
 import Questions from "./components/Questions.jsx";
 import Footer from "./components/Footer.jsx";
-import useReveal from "./hooks/useReveal.js";
 
 export default function App({ initialOfferActive } = {}) {
-  useReveal();
-
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
