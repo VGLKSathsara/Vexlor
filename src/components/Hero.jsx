@@ -9,7 +9,6 @@ export default function Hero() {
   useHeroLogoMotion(markRef, imageRef);
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
-<<<<<<< HEAD
       <div className="hero__aurora" aria-hidden="true">
         <span className="hero__orb hero__orb--violet" />
         <span className="hero__orb hero__orb--indigo" />
@@ -18,11 +17,6 @@ export default function Hero() {
       <div className="container hero__layout">
         <div className="hero__copy">
           <p className="eyebrow"><span className="status-dot" /> Sri Lankan digital studio</p>
-=======
-      <div className="container hero__layout">
-        <div className="hero__copy">
-          <p className="eyebrow"><span className="status-dot" /> Vexlor · Sri Lanka</p>
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
           <h1 id="hero-title" className="hero__title">
             {HERO.titleTop}
             <span>{HERO.titleBrand}</span>
@@ -34,14 +28,11 @@ export default function Hero() {
             </a>
             <a className="button button--secondary" href="#prices">View pricing</a>
           </div>
-<<<<<<< HEAD
           <div className="hero__proof" aria-label="Vexlor specialties">
             <span>Trading</span>
             <span>Commerce</span>
             <span>Stays</span>
           </div>
-=======
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
         </div>
         <div className="hero__art" aria-hidden="true">
           <div className="hero__visual">
