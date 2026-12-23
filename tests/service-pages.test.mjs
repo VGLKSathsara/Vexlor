@@ -11,6 +11,16 @@ for (const { slug } of SERVICE_PAGE_LIST) {
 const sitemap = await readFile(new URL("../dist/sitemap.xml", import.meta.url), "utf8");
 const homeHtml = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 
+test("Vexlor's Trustpilot review collector and fallback link are prerendered in each footer", () => {
+  for (const html of [homeHtml, ...Object.values(pages)]) {
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
+    assert.equal((footer.match(/class="trustpilot-widget"/g) ?? []).length, 1);
+    assert.ok(footer.includes('data-template-id="56278e9abfbbba0bdcd568bc"'));
+    assert.ok(footer.includes('data-businessunit-id="6b16978c886ba2aea7478c57"'));
+    assert.ok(footer.includes('href="https://www.trustpilot.com/review/vexlorlk.vercel.app"'));
+  }
+});
+
 test("every service has its own dedicated, indexable page", () => {
   for (const { slug } of SERVICE_PAGE_LIST) {
     assert.ok(pages[slug], `${slug}.html was not built`);
