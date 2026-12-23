@@ -11,9 +11,9 @@ export const NAV = [
 export const SECTION_IDS = NAV.map((n) => n.id);
 
 export const HERO = {
-  titleTop: "Trading tools.",
-  titleBrand: "Local services.",
-  text: "Vexlor is a digital brand in Sri Lanka offering Forex and crypto trading tools, Chart Skin Pro, online shopping and local stays. Explore our projects and services.",
+  titleTop: "Build clarity.",
+  titleBrand: "Move with purpose.",
+  text: "Trading tools and digital services shaped for a faster, more connected Sri Lanka.",
 };
 
 export const ABOUT = {
