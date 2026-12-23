@@ -158,12 +158,12 @@ test("interface styles and metadata use the approved Vexlor deep-space palette",
     "#F8F9FC", "#F1F3F8", "#FFFFFF", "#E8EBF2", "#F4F6FA", "#E2E5ED",
     "#1A1C23", "#6B7280", "#9CA3AF", "#C8CDD8", "#2F5FC4",
     "#16A34A", "#EF4444",
-    // Deep-space purple homepage accents
-    "#090611", "#100C20", "#BFA9FF", "#7C3AED", "#A855F7", "#C4B5FD", "#E879F9", "#A78BFA",
-    "#19112D", "#171027", "#2E2347", "#4A3A70", "#4C1D95", "#8B5CF6",
+    // Deep-space blue Aurora homepage accents
+    "#090611", "#100C20", "#6EACF9", "#3C6EDB", "#93C5FD", "#60A5FA",
+    "#19112D", "#171027", "#2E2347", "#355A9C", "#1E40AF", "#5689E8",
   ]);
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
-  for (const required of ["#3C6EDB", "#6EACF9", "#090611", "#100C20", "#7C3AED", "#4C1D95"]) {
+  for (const required of ["#3C6EDB", "#6EACF9", "#090611", "#100C20", "#60A5FA", "#1E40AF"]) {
     assert.ok(tokens.includes(required), `tokens.css retains ${required}`);
   }
   for (const file of files) {
@@ -187,7 +187,7 @@ test("approved ribbon branding is consistent across the active logo and exported
   assert.ok(html.includes('class="hero__wordmark">Vexlor</span>'));
   assert.ok(!html.includes("hero__mark-depth"));
   assert.ok(!html.includes("hero__mark-dots"));
-  assert.ok(tokens.includes("--color-featured: #4C1D95"));
+  assert.ok(tokens.includes("--color-featured: #1E40AF"));
   assert.ok(tokens.includes("--color-accent: var(--aurora-violet)"));
   for (const [file, width, height] of [
     ["icon-192.png", 192, 192],

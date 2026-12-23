@@ -95,9 +95,9 @@
 }
 
 .tools-section {
-  border-top: 1px solid rgb(196 181 253 / 0.10);
+  border-top: 1px solid rgb(110 172 249) / 0.10);
   background:
-    radial-gradient(ellipse at 92% 18%, rgb(124 58 237 / 0.10), transparent 30rem),
+    radial-gradient(ellipse at 92% 18%, rgb(60 110 219) / 0.10), transparent 30rem),
     var(--color-canvas);
 }
 
@@ -111,7 +111,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(ellipse at 100% 10%, rgb(168 85 247 / 0.16), transparent 55%),
+    radial-gradient(ellipse at 100% 10%, rgb(110 172 249) / 0.16), transparent 55%),
     linear-gradient(145deg, rgb(16 12 32 / 0.96), rgb(9 6 17 / 0.98));
 }
 
@@ -317,7 +317,7 @@
 
 .feature-card {
   padding: var(--space-8);
-  border: 1px solid rgb(196 181 253 / 0.12);
+  border: 1px solid rgb(110 172 249) / 0.12);
   border-radius: var(--radius-md);
   background: rgb(255 255 255 / 0.035);
   backdrop-filter: blur(12px);
@@ -424,13 +424,13 @@
 .about-section {
   border-block: 1px solid var(--color-border);
   background:
-    radial-gradient(ellipse at 12% 46%, rgb(217 70 239 / 0.08), transparent 28rem),
-    radial-gradient(ellipse at 88% 15%, rgb(124 58 237 / 0.12), transparent 30rem),
+    radial-gradient(ellipse at 12% 46%, rgb(96 165 250) / 0.08), transparent 28rem),
+    radial-gradient(ellipse at 88% 15%, rgb(60 110 219) / 0.12), transparent 30rem),
     var(--color-canvas);
 }
 
 .connect {
-  background: linear-gradient(145deg, rgb(196 181 253 / 0.07), rgb(124 58 237 / 0.035)), var(--color-surface);
+  background: linear-gradient(145deg, rgb(110 172 249) / 0.07), rgb(60 110 219) / 0.035)), var(--color-surface);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -503,8 +503,8 @@
 .pricing-section {
   border-block: 1px solid var(--color-border);
   background:
-    radial-gradient(ellipse at 68% 42%, rgb(124 58 237 / 0.14), transparent 58%),
-    radial-gradient(ellipse at 10% 100%, rgb(217 70 239 / 0.07), transparent 30rem),
+    radial-gradient(ellipse at 68% 42%, rgb(60 110 219) / 0.14), transparent 58%),
+    radial-gradient(ellipse at 10% 100%, rgb(96 165 250) / 0.07), transparent 30rem),
     var(--color-canvas);
 }
 
@@ -535,12 +535,12 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 100% 0%, rgb(124 58 237 / 0.10), transparent 28rem),
+    radial-gradient(ellipse at 100% 0%, rgb(60 110 219) / 0.10), transparent 28rem),
     var(--color-canvas);
 }
 
 .question {
-  border-bottom-color: rgb(196 181 253 / 0.12);
+  border-bottom-color: rgb(110 172 249) / 0.12);
 }
 
 .questions-intro .text-link {
@@ -745,13 +745,13 @@
   --color-text-tertiary: rgb(243 244 249 / 0.74);
   --color-border: rgb(243 244 249 / 0.16);
   --color-on-accent: var(--portfolio-white);
-  --color-link: #BFA9FF;
+  --color-link: #6EACF9;
   --color-focus: var(--portfolio-secondary);
-  --color-accent: #7C3AED;
-  --color-accent-soft: rgb(124 58 237 / 0.22);
+  --color-accent: #3C6EDB;
+  --color-accent-soft: rgb(60 110 219) / 0.22);
   color: var(--portfolio-white);
-  background: radial-gradient(circle at 72% 44%, rgb(124 58 237 / 0.2), transparent 25rem), #090611;
-  border-color: rgb(196 181 253 / 0.12);
+  background: radial-gradient(circle at 72% 44%, rgb(60 110 219) / 0.2), transparent 25rem), #090611;
+  border-color: rgb(110 172 249) / 0.12);
 }
 
 .hero__aurora {
@@ -775,14 +775,14 @@
 .hero__orb--violet {
   top: -22%;
   right: 4%;
-  background: radial-gradient(circle, rgb(168 85 247 / 0.9), rgb(124 58 237 / 0.08) 68%, transparent 72%);
+  background: radial-gradient(circle, rgb(110 172 249) / 0.9), rgb(60 110 219) / 0.08) 68%, transparent 72%);
   animation: aurora-drift 18s ease-in-out infinite alternate;
 }
 
 .hero__orb--indigo {
   bottom: -32%;
   left: 32%;
-  background: radial-gradient(circle, rgb(99 102 241 / 0.82), rgb(67 56 202 / 0.05) 68%, transparent 72%);
+  background: radial-gradient(circle, rgb(60 110 219) / 0.82), rgb(30 64 175) / 0.05) 68%, transparent 72%);
   animation: aurora-drift 24s ease-in-out -7s infinite alternate-reverse;
 }
 
@@ -790,13 +790,13 @@
   width: clamp(12rem, 23vw, 22rem);
   right: -8%;
   bottom: -12%;
-  background: radial-gradient(circle, rgb(217 70 239 / 0.48), rgb(192 38 211 / 0.04) 68%, transparent 72%);
+  background: radial-gradient(circle, rgb(96 165 250) / 0.48), rgb(60 110 219) / 0.04) 68%, transparent 72%);
   animation: aurora-drift 20s ease-in-out -12s infinite alternate;
 }
 
 .hero__title span {
   color: transparent;
-  background: linear-gradient(100deg, #C4B5FD 0%, #E879F9 56%, #A78BFA 100%);
+  background: linear-gradient(100deg, #6EACF9 0%, #3C6EDB 56%, #93C5FD 100%);
   background-clip: text;
   -webkit-background-clip: text;
 }
@@ -806,7 +806,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  border: 1px solid rgb(196 181 253 / 0.16);
+  border: 1px solid rgb(110 172 249) / 0.16);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -818,7 +818,7 @@
 
 .hero__art::after {
   inset: 18% 14%;
-  border-color: rgb(217 70 239 / 0.12);
+  border-color: rgb(96 165 250) / 0.12);
   transform: rotate(18deg);
 }
 
@@ -834,7 +834,7 @@
   min-height: 2.25rem;
   align-items: center;
   padding-inline: var(--space-3);
-  border: 1px solid rgb(196 181 253 / 0.16);
+  border: 1px solid rgb(110 172 249) / 0.16);
   border-radius: var(--radius-full);
   background: rgb(255 255 255 / 0.04);
   color: rgb(243 244 249 / 0.82);
@@ -847,8 +847,8 @@
 
 .hero__mark {
   box-shadow:
-    0 28px 80px rgb(124 58 237 / 0.28),
-    0 0 0 1px rgb(196 181 253 / 0.16);
+    0 28px 80px rgb(60 110 219) / 0.28),
+    0 0 0 1px rgb(110 172 249) / 0.16);
 }
 
 .hero .eyebrow,
@@ -858,15 +858,15 @@
 .hero__scene-caption { color: var(--color-text-secondary); }
 
 .hero .status-dot {
-  background: #C4B5FD;
-  box-shadow: 0 0 0 4px rgb(196 181 253 / 0.16);
+  background: #6EACF9;
+  box-shadow: 0 0 0 4px rgb(110 172 249) / 0.16);
 }
 
 .hero .button--primary {
   color: var(--portfolio-white);
-  background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
-  border-color: rgb(196 181 253 / 0.28);
-  box-shadow: 0 18px 44px rgb(124 58 237 / 0.28);
+  background: linear-gradient(135deg, #3C6EDB 0%, #6EACF9 100%);
+  border-color: rgb(110 172 249) / 0.28);
+  box-shadow: 0 18px 44px rgb(60 110 219) / 0.28);
 }
 
 .hero .button--secondary {
@@ -896,8 +896,8 @@
   padding: clamp(5rem, 9vw, 8.5rem) 0;
   color: var(--portfolio-white);
   background:
-    radial-gradient(ellipse at 100% 0%, rgb(124 58 237 / .16), transparent 32rem),
-    radial-gradient(ellipse at 0% 100%, rgb(217 70 239 / .09), transparent 32rem),
+    radial-gradient(ellipse at 100% 0%, rgb(60 110 219) / .16), transparent 32rem),
+    radial-gradient(ellipse at 0% 100%, rgb(96 165 250) / .09), transparent 32rem),
     #090611;
 }
 
