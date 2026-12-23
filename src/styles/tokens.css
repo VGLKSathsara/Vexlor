@@ -51,21 +51,12 @@
   --palette-ink: #1E2433;
 
   /* Dark-mode charcoal surfaces (from Dark Fintech guide) */
-<<<<<<< HEAD
-  --bg-base: #090611;
-  --bg-deep: #100C20;
-  --surface-card: #100C20;
-  --surface-elevated: #19112D;
-  --surface-input: #171027;
-  --border-subtle: #2E2347;
-=======
   --bg-base: #25262B;
   --bg-deep: #1C1D21;
   --surface-card: #2E3037;
   --surface-elevated: #383A42;
   --surface-input: #2A2B31;
   --border-subtle: #3A3C45;
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
 
   /* Semantic (dark) */
   --color-positive: #22C55E;
@@ -77,7 +68,6 @@
   --gradient-progress: linear-gradient(90deg, #3C6EDB 0%, #6EACF9 60%, #F3F4F9 100%);
   --glow-blue: 0 0 24px rgba(60, 110, 219, 0.35);
 
-<<<<<<< HEAD
   /* Deep-space marketing surfaces */
   --aurora-deep: #090611;
   --aurora-surface: #100C20;
@@ -85,8 +75,6 @@
   --aurora-lilac: #C4B5FD;
   --aurora-magenta: #E879F9;
 
-=======
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
   /* Mapped component tokens (dark default) */
   --color-canvas: var(--bg-base);
   --color-surface: var(--surface-card);
@@ -96,16 +84,6 @@
   --color-text-secondary: #9A9CA6;
   --color-text-tertiary: #63656E;
   --color-border: var(--border-subtle);
-<<<<<<< HEAD
-  --color-border-strong: #4A3A70;
-  --color-accent: var(--aurora-violet);
-  --color-accent-hover: #8B5CF6;
-  --color-accent-soft: rgba(124, 58, 237, 0.18);
-  --color-on-accent: #F3F4F9;
-  --color-link: var(--aurora-lilac);
-  --color-focus: var(--aurora-lilac);
-  --color-featured: #4C1D95;
-=======
   --color-border-strong: #4A4C56;
   --color-accent: var(--palette-primary);
   --color-accent-hover: #4A7EE3;
@@ -114,7 +92,6 @@
   --color-link: var(--palette-secondary);
   --color-focus: var(--palette-secondary);
   --color-featured: var(--palette-primary);
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
   --color-on-featured: #F3F4F9;
   --color-on-featured-secondary: #F3F4F9;
   --color-glass: rgb(28 29 33 / 0.82);
@@ -129,8 +106,6 @@
   --color-whatsapp: var(--palette-primary);
 }
 
-<<<<<<< HEAD
-=======
 /* Light mode (from Light Fintech guide) */
 :root[data-theme="light"] {
   color-scheme: light;
@@ -181,7 +156,6 @@
   --shadow-2: 0 18px 60px rgb(26 28 35 / 0.1);
 }
 
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
 @media (prefers-contrast: more) {
   :root {
     --color-text-secondary: var(--color-text);
