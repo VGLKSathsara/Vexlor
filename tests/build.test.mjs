@@ -134,7 +134,7 @@ test("work is shown once and mobile no-script navigation is present", () => {
   assert.ok(html.includes(".nav { position: static !important"));
 });
 
-test("interface styles and metadata use the approved fintech brand palette", async () => {
+test("interface styles and metadata use the approved Vexlor deep-space palette", async () => {
   const files = [
     "../src/styles/tokens.css",
     "../src/styles/global.css",
@@ -145,9 +145,8 @@ test("interface styles and metadata use the approved fintech brand palette", asy
     "../public/privacy.html",
     "../index.html",
   ];
-  // Core VEXLOR brand blues + Soft White + Midnight (brand reference),
-  // plus the intentional dark/light fintech surface, text, border, and semantic
-  // colors from the Dark and Light Fintech UI/UX Color Guides.
+  // Core VEXLOR brand colors plus the local deep-space dark theme.
+  // Keep this allow-list aligned with the preserved local design system.
   const allowed = new Set([
     // Core brand
     "#3C6EDB", "#6EACF9", "#F3F4F9", "#1E2433",
@@ -164,7 +163,7 @@ test("interface styles and metadata use the approved fintech brand palette", asy
     "#19112D", "#171027", "#2E2347", "#4A3A70", "#4C1D95", "#8B5CF6",
   ]);
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
-  for (const required of ["#3C6EDB", "#6EACF9", "#25262B", "#F8F9FC"]) {
+  for (const required of ["#3C6EDB", "#6EACF9", "#090611", "#100C20", "#7C3AED", "#4C1D95"]) {
     assert.ok(tokens.includes(required), `tokens.css retains ${required}`);
   }
   for (const file of files) {
@@ -188,7 +187,8 @@ test("approved ribbon branding is consistent across the active logo and exported
   assert.ok(html.includes('class="hero__wordmark">Vexlor</span>'));
   assert.ok(!html.includes("hero__mark-depth"));
   assert.ok(!html.includes("hero__mark-dots"));
-  assert.ok(tokens.includes('--color-featured: var(--palette-primary)'));
+  assert.ok(tokens.includes("--color-featured: #4C1D95"));
+  assert.ok(tokens.includes("--color-accent: var(--aurora-violet)"));
   for (const [file, width, height] of [
     ["icon-192.png", 192, 192],
     ["icon-512.png", 512, 512],
