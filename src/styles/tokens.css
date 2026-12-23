@@ -71,9 +71,9 @@
   /* Deep-space marketing surfaces */
   --aurora-deep: #090611;
   --aurora-surface: #100C20;
-  --aurora-violet: #7C3AED;
-  --aurora-lilac: #C4B5FD;
-  --aurora-magenta: #E879F9;
+  --aurora-violet: #3C6EDB;
+  --aurora-lilac: #6EACF9;
+  --aurora-magenta: #60A5FA;
 
   /* Mapped component tokens (dark default) */
   --color-canvas: var(--bg-base);
@@ -84,14 +84,14 @@
   --color-text-secondary: #9A9CA6;
   --color-text-tertiary: #63656E;
   --color-border: var(--border-subtle);
-  --color-border-strong: #4A3A70;
+  --color-border-strong: #355A9C;
   --color-accent: var(--aurora-violet);
-  --color-accent-hover: #8B5CF6;
-  --color-accent-soft: rgba(124, 58, 237, 0.18);
+  --color-accent-hover: #5689E8;
+  --color-accent-soft: rgba(60, 110, 219, 0.20);
   --color-on-accent: #F3F4F9;
   --color-link: var(--aurora-lilac);
   --color-focus: var(--aurora-lilac);
-  --color-featured: #4C1D95;
+  --color-featured: #1E40AF;
   --color-on-featured: #F3F4F9;
   --color-on-featured-secondary: #F3F4F9;
   --color-glass: rgb(28 29 33 / 0.82);
