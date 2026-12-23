@@ -2,31 +2,15 @@
 <html lang="en-LK">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#F5F5F5" />
+    <meta name="theme-color" content="#090611" />
+    <meta name="color-scheme" content="dark" />
     <script>
-      (function () {
-        try {
-          var KEY = "vexlor-theme";
-          var stored = null;
-          try { stored = localStorage.getItem(KEY); } catch (e) {}
-          var theme =
-            stored === "dark" || stored === "light"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#000000" : "#F5F5F5";
-        } catch (e) {
-          document.documentElement.dataset.theme = "light";
-        }
-      })();
+      document.documentElement.dataset.theme = "dark";
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Order traditional Sri Lankan sweets, pooja items, toys and gifts from LY Sweet & Fancy House in Kataragama, with easy WhatsApp ordering." />
     <meta name="author" content="Vexlor" />
     <meta name="application-name" content="Vexlor" />
-    <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://vexlorlk.vercel.app/ly-sweet-house" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
