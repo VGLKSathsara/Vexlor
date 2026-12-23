@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "aurora-ui": {
+      "commit": "3071c6610129602fa661b5a790657e268e6e0e54",
+      "computedHash": "26b5b114f6a9512264234da501543fbd5a989ba146c7d06bad3813e28fe23f87",
+      "skillPath": "plugins/agentic-awesome-skills/skills/design-it/aurora-ui/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
