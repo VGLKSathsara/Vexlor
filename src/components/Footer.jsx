@@ -1,6 +1,7 @@
 import { ABOUT, NAV } from "../data/site.js";
 import Icon from "./Icon.jsx";
 import SocialIcon from "./SocialIcons.jsx";
+import TrustpilotReview from "./TrustpilotReview.jsx";
 
 // basePath is "" on the homepage (section links are in-page anchors) and "/"
 // on a standalone service page (section links must first navigate home).
@@ -18,6 +19,7 @@ export default function Footer({ basePath = "" } = {}) {
           <p className="footer__eyebrow">Independent digital studio · Sri Lanka</p>
           <h2 className="footer__title">Useful things.<br />Thoughtfully made.</h2>
           <p className="footer__summary">Trading tools and local services designed to make the next step feel clear.</p>
+          <TrustpilotReview />
         </div>
 
         <nav className="footer__nav" aria-label="Footer navigation">
