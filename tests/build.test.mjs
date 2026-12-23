@@ -80,11 +80,7 @@ test("privacy and sitemap files are published and linked", async () => {
   assert.ok(!privacy.includes("My Ad Center"));
   assert.ok(!privacy.includes("advertising"));
   assert.equal((privacy.match(/href="\/"/g) ?? []).length, 1, "one route back to the home page");
-<<<<<<< HEAD
   assert.ok(privacy.includes("does not store appearance preferences"));
-=======
-  assert.ok(privacy.includes('localStorage.getItem("vexlor-theme")'));
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
   assert.ok(sitemap.includes("https://vexlorlk.vercel.app/privacy.html"));
 });
 
@@ -163,12 +159,9 @@ test("interface styles and metadata use the approved fintech brand palette", asy
     "#F8F9FC", "#F1F3F8", "#FFFFFF", "#E8EBF2", "#F4F6FA", "#E2E5ED",
     "#1A1C23", "#6B7280", "#9CA3AF", "#C8CDD8", "#2F5FC4",
     "#16A34A", "#EF4444",
-<<<<<<< HEAD
     // Deep-space purple homepage accents
-    "#090611", "#100C20", "#BFA9FF", "#7C3AED", "#A855F7", "#C4B5FD", "#E879F9", "#A78BFA",
+    "#090611", "#100C20", "#BFA9FF", "#7C3AED", "#A855F7", "#C4B5FD", "#E879F9", "#A78BFA", "#A8D0FF",
     "#19112D", "#171027", "#2E2347", "#4A3A70", "#4C1D95", "#8B5CF6",
-=======
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
   ]);
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
   for (const required of ["#3C6EDB", "#6EACF9", "#25262B", "#F8F9FC"]) {
@@ -234,13 +227,9 @@ test("navigation has glass styling, solid accessibility fallback and a scrollabl
   assert.ok(css.includes("max-height: calc(100dvh"));
   assert.ok(css.includes("overflow-y: auto"));
   assert.ok(css.includes("(prefers-reduced-transparency: reduce), (prefers-contrast: more)"));
-<<<<<<< HEAD
-  assert.ok(!html.includes('aria-label="Dark appearance"'));
-  assert.ok(html.includes('content="dark"'));
-=======
   assert.ok(html.includes('aria-label="Dark appearance"'));
   assert.ok(html.includes('aria-pressed="true"'));
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
+  assert.ok(html.includes('content="dark"'));
 });
 
 test("blue and featured surfaces retain visible focus and text contrast rules", async () => {
