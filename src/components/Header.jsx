@@ -2,18 +2,13 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { NAV, SECTION_IDS } from "../data/site.js";
 import useActiveSection from "../hooks/useActiveSection.js";
 
-<<<<<<< HEAD
-=======
 const THEME_KEY = "vexlor-theme";
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function Header() {
   const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
 
-<<<<<<< HEAD
-=======
   // Match the static HTML on the first render; the head bootstrap already
   // applies the saved or system theme before paint.
   const [dark, setDark] = useState(true);
@@ -36,7 +31,6 @@ export default function Header() {
     applyTheme(next);
     try { localStorage.setItem(THEME_KEY, theme); } catch {}
   }
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
   const [scrolled, setScrolled] = useState(false);
   const [pill, setPill] = useState(null);
   const [anim, setAnim] = useState(false);
@@ -176,10 +170,7 @@ export default function Header() {
           </span>
         </a>
 
-<<<<<<< HEAD
-=======
         <button className="theme-toggle" type="button" aria-label="Dark appearance" aria-pressed={dark} onClick={toggleTheme} title="Dark appearance"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></> : <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>}</svg></button>
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
         <button
           className={`burger ${open ? "is-open" : ""}`}
           onClick={() => setOpen((v) => !v)}
