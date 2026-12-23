@@ -173,7 +173,7 @@ a { text-decoration: none; }
   color-scheme: light;
   margin-top: 1rem;
   min-height: 52px;
-  max-width: 13rem;
+  max-width: 16rem;
 }
 .trustpilot-widget > a {
   display: inline-flex;
