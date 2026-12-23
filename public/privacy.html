@@ -5,21 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="How Vexlor handles website preferences and third-party services." />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#25262B" />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("vexlor-theme");
-          var theme = saved === "dark" || saved === "light"
-            ? saved
-            : "dark";
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#25262B" : "#F8F9FC";
-        } catch (e) {
-          document.documentElement.dataset.theme = "dark";
-        }
-      })();
-    </script>
+    <meta name="theme-color" content="#090611" />
+    <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://vexlorlk.vercel.app/privacy.html" />
     <meta property="og:site_name" content="Vexlor" />
     <meta property="og:type" content="website" />
@@ -62,7 +49,7 @@
 
       <section class="legal-section" aria-labelledby="information">
         <h2 id="information">Information used by this website</h2>
-        <p>Vexlor does not provide user accounts or a first-party contact form on this website. The site stores an appearance preference in your browser when you choose light or dark mode. Our hosting provider may process standard request information such as IP address, browser type, requested page and request time to deliver and protect the website.</p>
+        <p>Vexlor does not provide user accounts or a first-party contact form on this website, and it does not store appearance preferences. Our hosting provider may process standard request information such as IP address, browser type, requested page and request time to deliver and protect the website.</p>
       </section>
 
       <section class="legal-section" aria-labelledby="links">
@@ -73,7 +60,6 @@
       <section class="legal-section" aria-labelledby="choices">
         <h2 id="choices">Your choices</h2>
         <ul>
-          <li>Clear the <code>vexlor-theme</code> browser storage value to remove your saved appearance choice.</li>
           <li>Contact Vexlor through <a href="https://wa.me/94703714386" rel="noopener noreferrer">WhatsApp</a> with a privacy question.</li>
         </ul>
       </section>
