@@ -225,7 +225,7 @@ ul {
   min-height: 3.75rem;
   margin-inline: auto;
   padding: var(--space-2);
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: var(--space-2);
   border: 1px solid var(--color-nav-stroke);
@@ -272,7 +272,7 @@ ul {
 .nav {
   position: relative;
   display: flex;
-  grid-column: 3;
+  grid-column: 2;
   grid-row: 1;
   align-items: center;
   gap: var(--space-1);
@@ -318,7 +318,6 @@ ul {
   display: flex;
 }
 
-.theme-toggle,
 .burger {
   display: inline-grid;
   width: var(--target-min);
@@ -333,22 +332,10 @@ ul {
     transform var(--duration-fast) var(--ease-fluid);
 }
 
-.theme-toggle {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.theme-toggle svg {
-  width: var(--icon-md);
-  height: var(--icon-md);
-}
-
-.theme-toggle:hover,
 .burger:hover {
   background: var(--color-surface-muted);
 }
 
-.theme-toggle:active,
 .burger:active {
   transform: scale(0.94);
 }
@@ -1020,8 +1007,11 @@ ul {
 /* Footer */
 .footer {
   overflow: hidden;
-  border-top: 1px solid rgb(243 244 249 / 0.16);
-  background: var(--palette-ink);
+  border-top: 1px solid rgb(196 181 253 / 0.14);
+  background:
+    radial-gradient(ellipse at 82% 20%, rgb(124 58 237 / 0.16), transparent 28rem),
+    radial-gradient(ellipse at 12% 100%, rgb(217 70 239 / 0.08), transparent 24rem),
+    var(--aurora-deep);
   color: var(--palette-paper);
 }
 
@@ -1203,8 +1193,8 @@ ul {
 
 @media (hover: hover) and (pointer: fine) {
   .footer-social:hover {
-    border-color: var(--palette-secondary);
-    background: rgb(110 172 249 / 0.18);
+    border-color: var(--aurora-lilac);
+    background: rgb(124 58 237 / 0.18);
     transform: translateY(-2px);
   }
 
@@ -1293,11 +1283,7 @@ ul {
 @media (max-width: 51.25rem) {
   .header__bar {
     width: 100%;
-    grid-template-columns: 1fr auto auto;
-  }
-
-  .theme-toggle {
-    grid-column: 2;
+    grid-template-columns: 1fr auto;
   }
 
   .header__actions {
@@ -1306,7 +1292,7 @@ ul {
 
   .burger {
     display: inline-grid;
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
   }
 
@@ -1523,7 +1509,6 @@ ul {
     display: none;
   }
 
-  .theme-toggle,
   .burger {
     width: 44px;
     min-width: 44px;
