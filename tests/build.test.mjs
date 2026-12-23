@@ -160,7 +160,7 @@ test("interface styles and metadata use the approved fintech brand palette", asy
     "#1A1C23", "#6B7280", "#9CA3AF", "#C8CDD8", "#2F5FC4",
     "#16A34A", "#EF4444",
     // Deep-space purple homepage accents
-    "#090611", "#100C20", "#BFA9FF", "#7C3AED", "#A855F7", "#C4B5FD", "#E879F9", "#A78BFA",
+    "#090611", "#100C20", "#BFA9FF", "#7C3AED", "#A855F7", "#C4B5FD", "#E879F9", "#A78BFA", "#A8D0FF",
     "#19112D", "#171027", "#2E2347", "#4A3A70", "#4C1D95", "#8B5CF6",
   ]);
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
@@ -227,7 +227,8 @@ test("navigation has glass styling, solid accessibility fallback and a scrollabl
   assert.ok(css.includes("max-height: calc(100dvh"));
   assert.ok(css.includes("overflow-y: auto"));
   assert.ok(css.includes("(prefers-reduced-transparency: reduce), (prefers-contrast: more)"));
-  assert.ok(!html.includes('aria-label="Dark appearance"'));
+  assert.ok(html.includes('aria-label="Dark appearance"'));
+  assert.ok(html.includes('aria-pressed="true"'));
   assert.ok(html.includes('content="dark"'));
 });
 
