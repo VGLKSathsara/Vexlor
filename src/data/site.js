@@ -11,15 +11,9 @@ export const NAV = [
 export const SECTION_IDS = NAV.map((n) => n.id);
 
 export const HERO = {
-<<<<<<< HEAD
-  titleTop: "Build clarity.",
-  titleBrand: "Move with purpose.",
-  text: "Trading tools and digital services shaped for a faster, more connected Sri Lanka.",
-=======
   titleTop: "Trading tools.",
   titleBrand: "Local services.",
   text: "Vexlor is a digital brand in Sri Lanka offering Forex and crypto trading tools, Chart Skin Pro, online shopping and local stays. Explore our projects and services.",
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
 };
 
 export const ABOUT = {
