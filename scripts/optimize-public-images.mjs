@@ -2,12 +2,12 @@ import sharp from "sharp";
 import { writeFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const projects = ["project-kadadev", "project-calculator", "project-sweet-house"];
+const projects = ["project-kadadev", "project-sweet-house"];
 export async function optimizePublicImages(directory) {
   for (const name of projects) {
     const source = fileURLToPath(new URL(name + ".png", directory));
     const original = (await stat(source)).size;
-    for (const width of [480, 960, 1440]) {
+    for (const width of [480, 960]) {
       const target = fileURLToPath(new URL(name + "-" + width + ".webp", directory));
       // Keep screenshot proportions; exact width descriptors are required by srcset.
       const info = await sharp(source).resize({ width }).webp({ quality: 80, effort: 5 }).toFile(target);

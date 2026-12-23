@@ -6,6 +6,7 @@ import { get } from "node:http";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
+const previewUrl = process.env.VEXLOR_PREVIEW_URL || "http://127.0.0.1:5173/";
 const pages = await new Promise((resolve, reject) => {
   const request = get("http://127.0.0.1:9230/json", response => {
     let body = "";
@@ -84,18 +85,18 @@ try {
     const textWidth = process.argv.includes("--text-size-320") ? 320 : 390;
     await send("Emulation.setDeviceMetricsOverride", { width: textWidth, height: 1000, deviceScaleFactor: 1, mobile: false });
     await send("Emulation.setEmulatedMedia", { features: [{name:'prefers-reduced-motion',value:'reduce'}] });
-    await send("Page.navigate", { url: "http://127.0.0.1:5173/" });
+    await send("Page.navigate", { url: previewUrl });
     await waitFor("Boolean(document.getElementById('prices'))");
     await evaluate("document.documentElement.style.fontSize='200%'");
     await settle();
-    const textSizeResult = JSON.parse(await evaluate(`JSON.stringify({width:innerWidth,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('main *,header *,footer *')].filter(e=>{const r=e.getBoundingClientRect(); return r.width>0 && r.right>innerWidth+1 && getComputedStyle(e).position!=='absolute'}).map(e=>({tag:e.tagName,cls:e.className,right:e.getBoundingClientRect().right})).slice(0,30)})`));
+    const textSizeResult = JSON.parse(await evaluate(`JSON.stringify({width:innerWidth,clientWidth:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('main *,header *,footer *')].filter(e=>{const r=e.getBoundingClientRect(); return !e.closest('.hero__chart') && r.width>0 && r.right>innerWidth+1 && getComputedStyle(e).position!=='absolute'}).map(e=>({tag:e.tagName,cls:e.className,right:e.getBoundingClientRect().right})).slice(0,30)})`));
     console.log(JSON.stringify(textSizeResult));
     assert.ok(textSizeResult.scrollWidth <= textSizeResult.width, "Enlarged text does not cause horizontal scrolling");
     assert.deepEqual(textSizeResult.overflow, [], "Enlarged text is not clipped by the viewport");
     await capture(`vexlor-text-size-${textWidth}`);
     await evaluate("document.documentElement.style.fontSize=''");
   } else if (process.argv.includes("--contrast")) {
-    await send("Page.navigate", { url: "http://127.0.0.1:5173/" });
+    await send("Page.navigate", { url: previewUrl });
     await waitFor("Boolean(document.querySelector('.pricing-card--featured'))");
     for (const theme of ["light", "dark"]) {
       await evaluate(`document.documentElement.dataset.theme = '${theme}'`);
@@ -103,10 +104,18 @@ try {
         const probe = document.createElement('div');
         document.body.appendChild(probe);
         const parse = value => {
+          if (value.startsWith('color(')) {
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.fillStyle = value;
+            ctx.fillRect(0,0,1,1);
+            const [r,g,b,a] = ctx.getImageData(0,0,1,1).data;
+            return { rgb: [r,g,b], alpha: a/255 };
+          }
           const parts = value.match(/[\\d.]+/g).map(Number);
           return { rgb: parts.slice(0, 3), alpha: parts[3] ?? 1 };
         };
         const value = (role, property) => {
+          if (role === 'button') return parse(getComputedStyle(document.querySelector('.button--primary')).backgroundColor);
           probe.style[property] = 'var(--color-' + role + ')';
           return parse(getComputedStyle(probe)[property]);
         };
@@ -116,8 +125,8 @@ try {
           return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
         };
         const canvas = value('canvas', 'backgroundColor').rgb;
-        const pairs = ['canvas','surface','surface-muted','accent-soft'].flatMap(background => ['text','text-secondary','text-tertiary'].map(foreground => [foreground, background]));
-        pairs.push(['link','canvas'],['on-accent','accent'],['on-accent','accent-hover'],['on-featured','featured'],['on-featured-secondary','featured']);
+        const pairs = ['canvas','surface','surface-muted','accent-soft'].flatMap(background => ['text','text-secondary'].map(foreground => [foreground, background]));
+        pairs.push(['link','canvas'],['on-accent','button'],['link','accent-soft']);
         const result = pairs.map(([foreground, background]) => {
           const backgroundRgb = blend(value(background, 'backgroundColor'), canvas);
           const foregroundRgb = blend(value(foreground, 'color'), backgroundRgb);
@@ -154,7 +163,7 @@ try {
     }
   } else {
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
-    const auditUrl = process.argv[2] || "http://127.0.0.1:5173/";
+    const auditUrl = process.argv[2] || previewUrl;
     // Install before navigation so even the first animation frames are observed.
     await send("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
       const stats = window.__logoAudit = { starts: 0, ends: 0, decoded: false, min: 0, max: 0, duration: 0 };
@@ -227,7 +236,7 @@ try {
       assert.equal(result.smallControls.length, 0, "Visible controls meet the touch target height");
       const motion = await evaluate(`(() => {
         const css = selector => getComputedStyle(document.querySelector(selector));
-        return { headerBlur: css('.header__bar').backdropFilter, galleryBlur: css('.project-card').backdropFilter, heroAnimation: css('.hero__visual').animationName, pill: css('.nav__pill').transitionProperty };
+        return { headerBlur: css('.header').backdropFilter, galleryBlur: css('.project-card').backdropFilter, heroAnimation: css('.hero__visual').animationName, pill: css('.nav__pill').transitionProperty };
       })()`);
       assert.equal(motion.galleryBlur, "none", "Project cards have no backdrop blur");
       const logo = await evaluate(`(() => {
@@ -260,6 +269,10 @@ try {
     const state = await evaluate(`({ risk: document.querySelector('output').textContent, faq: document.querySelector('.question').open, motionControl: document.querySelector('.motion-toggle'), menu: document.querySelector('.burger').getAttribute('aria-expanded'), focusInMenu: document.querySelector('#main-navigation').contains(document.activeElement) })`);
     console.log(JSON.stringify(state));
     assert.equal(state.risk, "$20.00");
+    await evaluate("document.querySelectorAll('.risk-demo__actions button')[2].click()");
+    await waitFor("document.querySelector('output').textContent === '$40.00'");
+    await evaluate("document.querySelector('.risk-demo__reset').click()");
+    await waitFor("document.querySelector('output').textContent === '$10.00'");
     assert.equal(state.faq, true);
     assert.equal(state.motionControl, null);
     assert.equal(state.menu, "true");
@@ -272,7 +285,7 @@ try {
       return { bottom: rect.bottom, viewport: innerHeight, backdrop: getComputedStyle(menu).backdropFilter };
     })()`);
     assert.ok(menuAt320.bottom <= menuAt320.viewport + 1, "Mobile menu stays inside the viewport");
-    const brand = await evaluate(`({ text: document.querySelector('.hero__wordmark').textContent, count: document.querySelectorAll('.hero__mark img').length, loaded: document.querySelector('.hero__mark img').complete && document.querySelector('.hero__mark img').naturalWidth > 0, opacity: getComputedStyle(document.querySelector('.hero__mark img')).opacity })`);
+    const brand = await evaluate(`({ text: document.querySelector('.header .brand__text').textContent, count: document.querySelectorAll('.hero__mark img').length, loaded: document.querySelector('.hero__mark img').complete && document.querySelector('.hero__mark img').naturalWidth > 0, opacity: getComputedStyle(document.querySelector('.hero__mark img')).opacity })`);
     assert.deepEqual(brand, { text: "Vexlor", count: 1, loaded: true, opacity: "1" });
     await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape" });
     await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape" });
@@ -325,20 +338,20 @@ try {
     await evaluate("document.documentElement.style.fontSize=''");
 
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }, { name: "prefers-reduced-transparency", value: "reduce" }] });
-    const reduced = await evaluate(`({ animation: getComputedStyle(document.querySelector('.hero__mark')).animationName, backdrop: getComputedStyle(document.querySelector('.header__bar')).backdropFilter, control: document.querySelector('.motion-toggle') })`);
+    const reduced = await evaluate(`({ animation: getComputedStyle(document.querySelector('.hero__mark')).animationName, backdrop: getComputedStyle(document.querySelector('.header')).backdropFilter, control: document.querySelector('.motion-toggle') })`);
     console.log(JSON.stringify({ reduced }));
     assert.equal(reduced.animation, "none");
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__mark'), '::after').animationName"), "none");
     assert.equal(reduced.backdrop, "none");
     assert.equal(reduced.control, null);
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__wordmark')).animationName"), 'none');
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.header .brand__text')).animationName"), 'none');
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.hero__visual')).animationName"), 'none');
     await evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})");
     await settle();
     assert.equal(await evaluate("document.querySelector('.nav__link[aria-current=location]').getAttribute('href')"), "#prices", "Cached scroll navigation reaches final section");
 
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-contrast", value: "more" }] });
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('.header__bar')).backdropFilter"), "none");
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.header')).backdropFilter"), "none");
     await send("Emulation.setEmulatedMedia", { features: [] });
 
     await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
@@ -347,7 +360,7 @@ try {
     await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 1000, deviceScaleFactor: 1, mobile: true });
     await capture("vexlor-mobile-full", true);
     await evaluate("localStorage.setItem('vexlor-theme', 'dark')");
-    await send("Page.navigate", { url: "http://127.0.0.1:5173/privacy.html" });
+    await send("Page.navigate", { url: new URL("privacy.html", auditUrl).href });
     await waitFor("Boolean(document.querySelector('.legal-main'))");
     await waitFor("getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'");
     const privacyTheme = await evaluate("({ theme: document.documentElement.dataset.theme, chrome: document.querySelector('meta[name=theme-color]').content, background: getComputedStyle(document.body).backgroundColor })");

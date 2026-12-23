@@ -4,8 +4,8 @@
   "description": "Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka, built around clarity, quality and progress.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#25262B",
-  "theme_color": "#25262B",
+  "background_color": "#1E2433",
+  "theme_color": "#1E2433",
   "icons": [
     {
       "src": "/icon-192.png",

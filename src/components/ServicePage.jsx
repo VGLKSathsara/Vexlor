@@ -19,11 +19,11 @@ export default function ServicePage({ page }) {
           </ol>
         </nav>
 
-        <section className="section service-page__hero" aria-labelledby="service-title">
+        <section className="section service-page__hero" aria-label={service.title}>
           <div className="service-page__hero-inner container">
             <div className="service-page__hero-copy">
-              <p className="eyebrow"><span className="service-page__eyebrow-dot" />{eyebrow}</p>
-              <h1 id="service-title">{h1}</h1>
+              <p className="eyebrow">{eyebrow}</p>
+              <h1>{h1}</h1>
               <div className="service-page__intro">
                 {intro.map((paragraph) => <p className="section__text" key={paragraph}>{paragraph}</p>)}
               </div>
@@ -37,19 +37,11 @@ export default function ServicePage({ page }) {
                   </a>
                 )}
               </div>
-              <p className="service-page__reassurance"><Icon name="shield" /> Clear details. A direct way to get started.</p>
             </div>
             <aside className="service-page__hero-aside" aria-label="Service overview">
-              <span className="service-page__aside-label">A Vexlor experience</span>
-              <div className="service-page__aside-mark"><img src="/vexlor-mark.svg" width="42" height="42" alt="" /></div>
               <p className="service-page__aside-title">{service.title}</p>
-              <p className="service-page__aside-copy">Purpose-built, straightforward and close to what matters.</p>
-              <span className="service-page__aside-rule" />
-              <span className="service-page__aside-foot">Explore • Connect • Get started</span>
+              <ul>{service.details.map(detail => <li key={detail}><Icon name="check" />{detail}</li>)}</ul>
             </aside>
-          </div>
-          <div className="service-page__hero-bottom container" aria-hidden="true">
-            <span>01 / THE SERVICE</span><span>Designed around your next step <Icon name="arrowDown" /></span>
           </div>
         </section>
 
@@ -66,7 +58,6 @@ export default function ServicePage({ page }) {
                   <span className="service-page__card-icon"><Icon name="sparkle" /></span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
-                  <span className="service-page__card-line" />
                 </li>
               ))}
             </ul>

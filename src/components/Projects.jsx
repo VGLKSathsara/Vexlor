@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { SERVICES } from "../data/site.js";
 import Icon from "./Icon.jsx";
-import Reveal from "./Reveal.jsx";
 
 const PROJECTS = [
   {
@@ -31,71 +30,54 @@ const PROJECTS = [
 }));
 
 function ProjectPreview({ project }) {
-  const containerRef = useRef(null);
-  const [scale, setScale] = useState(0);
+  const [live, setLive] = useState(false);
   const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    if (project.service === "Premium Lot Calculator") return;
-
-    const container = containerRef.current;
-    if (!container) return;
-    const resize = () => setScale(container.clientWidth / 1280);
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, [project.service]);
-
-  if (project.service === "Premium Lot Calculator") {
-    return (
-      <div className="project-card__preview">
-        <img
-          className="project-card__approved-image"
-          src={project.preview}
-          alt={project.previewAlt}
-          width="1440"
-          height="1000"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    );
-  }
+  const toggleLabel = !live ? "Live preview" : loaded ? "Close preview" : "Cancel loading\u2026";
+  const interactive = project.icon !== "calculator";
+  const path = project.preview.replace(/\.png$/, "");
+  const srcSet = interactive && import.meta.env.PROD
+    ? `${path}-480.webp 480w, ${path}-960.webp 960w`
+    : undefined;
 
   return (
-    <div className="project-card__preview" ref={containerRef}>
-      <span className="project-card__loading" aria-hidden="true">
-        {loaded ? "" : "Loading live website…"}
-      </span>
-      <iframe
-        className="project-card__live"
-        title={`Live hero section of ${project.service}`}
-        src={project.url}
+    <div className="project-card__preview">
+      <img
+        src={srcSet ? `${path}-480.webp` : project.preview}
+        srcSet={srcSet}
+        sizes="(max-width: 51.25rem) 88vw, (max-width: 85rem) 29vw, 390px"
+        alt={project.previewAlt}
+        width="1440"
+        height="1000"
         loading="lazy"
-        tabIndex={-1}
-        style={{ transform: `scale(${scale})`, opacity: scale && loaded ? 1 : 0 }}
-        onLoad={() => setLoaded(true)}
+        decoding="async"
       />
+      {live && (
+        <iframe hidden={!loaded} className="project-card__live" title={`Live preview of ${project.service}`}
+          src={project.url} tabIndex={-1} inert="" onLoad={() => setLoaded(true)} />
+      )}
+      {interactive && (
+        <button className="preview-toggle" type="button" aria-expanded={live}
+          aria-label={`${toggleLabel} of ${project.service}`}
+          onClick={() => { setLoaded(false); setLive(!live); }}>
+          {toggleLabel}
+        </button>
+      )}
     </div>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="projects" aria-labelledby="projects-title">
+    <section id="projects" className="section projects" aria-labelledby="projects-title">
       <div className="container projects__inner">
-        <Reveal className="projects__heading">
-          <div>
-            <p className="projects__eyebrow">Selected work</p>
-            <h2 id="projects-title">Built for real moments.</h2>
-          </div>
-          <p>Three focused digital products, shaped around the people who use them.</p>
-        </Reveal>
+        <div className="projects__heading">
+          <h2 id="projects-title" className="section__title">Selected work</h2>
+          <a href="#tools">Try the risk calculator <Icon name="arrowDown" /></a>
+        </div>
 
         <ol className="projects__grid">
-          {PROJECTS.map((project, index) => (
-            <Reveal as="li" variant="zoom" delay={index * 90} key={project.service}>
+          {PROJECTS.map((project) => (
+            <li key={project.service}>
               <article className="project-card">
                 <ProjectPreview project={project} />
                 <div className="project-card__body">
@@ -116,12 +98,12 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       aria-label={`Open live ${project.service} website in a new tab`}
                     >
-                      Open live website <Icon name="arrowRight" />
+                      Open live website <Icon name="upRight" />
                     </a>
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </li>
           ))}
         </ol>
       </div>

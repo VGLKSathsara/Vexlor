@@ -1,5 +1,5 @@
 import { build } from "vite";
-import sharp from "sharp";
+import { optimizePublicImages } from "./optimize-public-images.mjs";
 import { readFile, writeFile, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { SERVICE_PAGE_LIST } from "../src/data/servicePages.js";
@@ -23,21 +23,7 @@ function injectPrerender(template, { html, structuredData, rootAttrs = "" }) {
 try {
   await build({ root });
 
-  // Keep /favicon.ico in sync with the current ribbon icon.
-  const faviconPng = await sharp(fileURLToPath(new URL("../public/icon-192.png", import.meta.url)))
-    .resize(48, 48)
-    .png()
-    .toBuffer();
-  const icoHeader = Buffer.alloc(22);
-  icoHeader.writeUInt16LE(1, 2); // ICO type
-  icoHeader.writeUInt16LE(1, 4); // one image
-  icoHeader.writeUInt8(48, 6);
-  icoHeader.writeUInt8(48, 7);
-  icoHeader.writeUInt16LE(1, 10); // color planes
-  icoHeader.writeUInt16LE(32, 12); // color depth
-  icoHeader.writeUInt32LE(faviconPng.length, 14);
-  icoHeader.writeUInt32LE(22, 18); // PNG data offset
-  await writeFile(new URL("favicon.ico", distDir), Buffer.concat([icoHeader, faviconPng]));
+  await optimizePublicImages(distDir);
 
   // Home page: single render(), as before.
   await build({
