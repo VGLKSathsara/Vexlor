@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-import Icon from "./Icon.jsx";
-
-// A compact header for standalone service pages: same brand mark as the
-// homepage Header, but no scroll-spy or single-page nav, since these pages are
-// their own routes rather than sections of "/".
-export default function ServiceHeader() {
-=======
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 
@@ -38,7 +30,6 @@ export default function ServiceHeader() {
     try { localStorage.setItem(THEME_KEY, theme); } catch {}
   }
 
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
   return (
     <header className="header header--service">
       <div className="header__bar">
@@ -52,8 +43,6 @@ export default function ServiceHeader() {
             All Vexlor services
           </a>
         </nav>
-<<<<<<< HEAD
-=======
         <button className="theme-toggle" type="button" aria-label="Dark appearance" aria-pressed={dark} onClick={toggleTheme} title="Dark appearance">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             {dark
@@ -61,7 +50,6 @@ export default function ServiceHeader() {
               : <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" />}
           </svg>
         </button>
->>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
       </div>
     </header>
   );
