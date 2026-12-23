@@ -51,12 +51,21 @@
   --palette-ink: #1E2433;
 
   /* Dark-mode charcoal surfaces (from Dark Fintech guide) */
+<<<<<<< HEAD
   --bg-base: #090611;
   --bg-deep: #100C20;
   --surface-card: #100C20;
   --surface-elevated: #19112D;
   --surface-input: #171027;
   --border-subtle: #2E2347;
+=======
+  --bg-base: #25262B;
+  --bg-deep: #1C1D21;
+  --surface-card: #2E3037;
+  --surface-elevated: #383A42;
+  --surface-input: #2A2B31;
+  --border-subtle: #3A3C45;
+>>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
 
   /* Semantic (dark) */
   --color-positive: #22C55E;
@@ -68,6 +77,7 @@
   --gradient-progress: linear-gradient(90deg, #3C6EDB 0%, #6EACF9 60%, #F3F4F9 100%);
   --glow-blue: 0 0 24px rgba(60, 110, 219, 0.35);
 
+<<<<<<< HEAD
   /* Deep-space marketing surfaces */
   --aurora-deep: #090611;
   --aurora-surface: #100C20;
@@ -75,6 +85,8 @@
   --aurora-lilac: #C4B5FD;
   --aurora-magenta: #E879F9;
 
+=======
+>>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
   /* Mapped component tokens (dark default) */
   --color-canvas: var(--bg-base);
   --color-surface: var(--surface-card);
@@ -84,6 +96,7 @@
   --color-text-secondary: #9A9CA6;
   --color-text-tertiary: #63656E;
   --color-border: var(--border-subtle);
+<<<<<<< HEAD
   --color-border-strong: #4A3A70;
   --color-accent: var(--aurora-violet);
   --color-accent-hover: #8B5CF6;
@@ -92,6 +105,16 @@
   --color-link: var(--aurora-lilac);
   --color-focus: var(--aurora-lilac);
   --color-featured: #4C1D95;
+=======
+  --color-border-strong: #4A4C56;
+  --color-accent: var(--palette-primary);
+  --color-accent-hover: #4A7EE3;
+  --color-accent-soft: rgba(60, 110, 219, 0.18);
+  --color-on-accent: #F3F4F9;
+  --color-link: var(--palette-secondary);
+  --color-focus: var(--palette-secondary);
+  --color-featured: var(--palette-primary);
+>>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
   --color-on-featured: #F3F4F9;
   --color-on-featured-secondary: #F3F4F9;
   --color-glass: rgb(28 29 33 / 0.82);
@@ -106,6 +129,59 @@
   --color-whatsapp: var(--palette-primary);
 }
 
+<<<<<<< HEAD
+=======
+/* Light mode (from Light Fintech guide) */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-base: #F8F9FC;
+  --bg-deep: #F1F3F8;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #E8EBF2;
+  --surface-input: #F4F6FA;
+  --border-subtle: #E2E5ED;
+
+  --color-positive: #16A34A;
+  --color-negative: #EF4444;
+
+  --gradient-card-alt: linear-gradient(135deg, #F8F9FC 0%, #3C6EDB 100%);
+  --gradient-progress: linear-gradient(90deg, #3C6EDB 0%, #6EACF9 60%, #FFFFFF 100%);
+  --glow-blue: 0 4px 20px rgba(60, 110, 219, 0.25);
+
+  --color-canvas: var(--bg-base);
+  --color-surface: var(--surface-card);
+  --color-surface-raised: var(--surface-elevated);
+  --color-surface-muted: var(--bg-deep);
+  --color-text: #1A1C23;
+  --color-text-secondary: #6B7280;
+  --color-text-tertiary: #9CA3AF;
+  --color-border: var(--border-subtle);
+  --color-border-strong: #C8CDD8;
+  --color-accent: var(--palette-primary);
+  --color-accent-hover: #2F5FC4;
+  --color-accent-soft: rgba(60, 110, 219, 0.12);
+  --color-on-accent: #FFFFFF;
+  --color-link: var(--palette-primary);
+  --color-focus: var(--palette-primary);
+  --color-featured: var(--palette-primary);
+  --color-on-featured: #FFFFFF;
+  --color-on-featured-secondary: #FFFFFF;
+  --color-glass: rgb(248 249 252 / 0.82);
+  --color-glass-opaque: var(--bg-deep);
+  --color-overlay-line: rgba(26, 28, 35, 0.08);
+  --color-nav-glass-top: rgb(248 249 252 / 0.9);
+  --color-nav-glass-bottom: rgb(241 243 248 / 0.78);
+  --color-nav-stroke: rgba(226, 229, 237, 0.95);
+  --color-nav-sheen: rgba(255, 255, 255, 0.85);
+  --color-nav-shadow: 0 8px 32px rgb(26 28 35 / 0.08);
+  --color-nav-shadow-scrolled: 0 16px 48px rgb(26 28 35 / 0.12);
+
+  --shadow-1: 0 1px 2px rgb(26 28 35 / 0.04), 0 8px 28px rgb(26 28 35 / 0.06);
+  --shadow-2: 0 18px 60px rgb(26 28 35 / 0.1);
+}
+
+>>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
 @media (prefers-contrast: more) {
   :root {
     --color-text-secondary: var(--color-text);

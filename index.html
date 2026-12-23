@@ -3,15 +3,40 @@
   <head>
     <meta name="google-site-verification" content="gwMOZBdr6wKnF4ybxhuoVpM1dnPBZNk775_FevzTxzo" />
     <meta charset="UTF-8" />
+<<<<<<< HEAD
     <meta name="theme-color" content="#090611" />
     <meta name="color-scheme" content="dark" />
     <script>
       document.documentElement.dataset.theme = "dark";
+=======
+    <meta name="theme-color" content="#25262B" />
+    <!-- Theme bootstrap runs before CSS paints; Header keeps theme-color in sync. -->
+    <script>
+      (function () {
+        try {
+          var KEY = "vexlor-theme";
+          var stored = null;
+          try { stored = localStorage.getItem(KEY); } catch (e) {}
+          var theme =
+            stored === "dark" || stored === "light"
+              ? stored
+              : "dark";
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#25262B" : "#F8F9FC";
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+>>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka, built around clarity, quality and progress." />
     <meta name="author" content="Vexlor" />
     <meta name="application-name" content="Vexlor" />
+<<<<<<< HEAD
+=======
+    <meta name="color-scheme" content="light dark" />
+>>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://vexlorlk.vercel.app/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -49,7 +74,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <noscript><style>
+<<<<<<< HEAD
       .burger { display: none !important; }
+=======
+      .theme-toggle, .burger { display: none !important; }
+>>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
       @media (max-width: 820px) {
         .header { position: static !important; }
         .header__bar { height: auto !important; padding: 12px !important; display: flex !important; flex-wrap: wrap; }

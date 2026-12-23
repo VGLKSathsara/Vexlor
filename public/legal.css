@@ -129,3 +129,15 @@ ul {
   border-top: 1px solid var(--legal-border);
 }
 
+<<<<<<< HEAD
+=======
+:root[data-theme="light"] {
+  color-scheme: light;
+  --legal-canvas: #F8F9FC;
+  --legal-text: #1A1C23;
+  --legal-muted: rgb(30 36 51 / 0.82);
+  --legal-meta: rgb(30 36 51 / 0.72);
+  --legal-border: rgb(30 36 51 / 0.18);
+  --legal-link: #3C6EDB;
+}
+>>>>>>> 93826b4d82b025f5174f903be8e7f06b53c4e06b
