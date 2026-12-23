@@ -350,8 +350,8 @@ try {
     await send("Page.navigate", { url: "http://127.0.0.1:5173/privacy.html" });
     await waitFor("Boolean(document.querySelector('.legal-main'))");
     await waitFor("getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'");
-    const privacyTheme = await evaluate("({ theme: document.documentElement.dataset.theme, chrome: document.querySelector('meta[name=theme-color]').content, background: getComputedStyle(document.body).backgroundColor })");
-    assert.deepEqual(privacyTheme, { theme: "dark", chrome: "#1E2433", background: "rgb(30, 36, 51)" });
+    const privacyTheme = await evaluate("({ chrome: document.querySelector('meta[name=theme-color]').content, background: getComputedStyle(document.body).backgroundColor, colorScheme: getComputedStyle(document.documentElement).colorScheme })");
+    assert.deepEqual(privacyTheme, { chrome: "#090611", background: "rgb(37, 38, 43)", colorScheme: "dark" });
     assert.deepEqual(errors, [], "No browser runtime exceptions");
     console.log("PASS: responsive layout, risk example, FAQ, motion control, menu, reduced motion/transparency, and browser runtime.");
   }
