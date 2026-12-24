@@ -26,7 +26,7 @@ export const ABOUT = {
     { id: "telegram", label: "Telegram", handle: "@vexlor_lk", url: "https://t.me/vexlor_lk" },
     { id: "whatsapp", label: "WhatsApp", handle: "+94 70 371 4386", url: "https://wa.me/94703714386" },
     { id: "tiktok", label: "TikTok", handle: "@Vexlorlk", url: "https://www.tiktok.com/@Vexlorlk" },
-    { id: "facebook", label: "Facebook", handle: "Vexlor page", url: "https://www.facebook.com/share/1ECv43UeP1/" },
+    { id: "facebook", label: "Facebook", handle: "Vexlor page", url: "https://www.facebook.com/share/1EdE1RuHPT/?mibextid=wwXIfr" },
   ],
 };
 
