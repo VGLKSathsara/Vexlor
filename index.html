@@ -4,23 +4,17 @@
     <meta name="google-site-verification" content="gwMOZBdr6wKnF4ybxhuoVpM1dnPBZNk775_FevzTxzo" />
     <meta name="trustpilot-one-time-domain-verification-id" content="09dc1bb8-4d80-46c3-8823-c02bc8f13e9a"/>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#1E2433" />
-    <!-- Theme bootstrap runs before CSS paints; Header keeps theme-color in sync. -->
+    <meta name="theme-color" content="#160D2B" />
     <script>
       (function () {
         try {
           var KEY = "vexlor-theme";
           var stored = null;
           try { stored = localStorage.getItem(KEY); } catch (e) {}
-          var theme =
-            stored === "dark" || stored === "light"
-              ? stored
-              : "dark";
+          var theme = stored === "dark" || stored === "light" ? stored : "dark";
           document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#1E2433" : "#F3F4F9";
-        } catch (e) {
-          document.documentElement.dataset.theme = "dark";
-        }
+          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#160D2B" : "#FBF9FF";
+        } catch (e) { document.documentElement.dataset.theme = "dark"; }
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,39 +25,27 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://vexlorlk.vercel.app/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-
-    <!-- Open Graph / Twitter -->
     <meta property="og:site_name" content="Vexlor" />
     <meta property="og:url" content="https://vexlorlk.vercel.app/" />
     <meta property="og:locale" content="en_LK" />
     <meta property="og:title" content="Vexlor | Trading Tools & Digital Services in Sri Lanka" />
     <meta property="og:description" content="Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka, built around clarity, quality and progress." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://vexlorlk.vercel.app/vexlor-ribbon-social.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Vexlor wordmark beneath a blue and white ribbon V on a dark rounded-square icon" />
-    <meta property="og:image:secure_url" content="https://vexlorlk.vercel.app/vexlor-ribbon-social.png" />
-    <meta name="twitter:image" content="https://vexlorlk.vercel.app/vexlor-ribbon-social.png" />
-    <meta name="twitter:image:alt" content="Vexlor wordmark beneath a blue and white ribbon V on a dark rounded-square icon" />
+    <meta property="og:image" content="https://vexlorlk.vercel.app/vexlor-mascot.svg" />
+    <meta property="og:image:alt" content="Vexlor's friendly purple astronaut coding mascot" />
+    <meta name="twitter:image" content="https://vexlorlk.vercel.app/vexlor-mascot.svg" />
+    <meta name="twitter:image:alt" content="Vexlor's friendly purple astronaut coding mascot" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Vexlor | Trading Tools & Digital Services in Sri Lanka" />
     <meta name="twitter:description" content="Explore Vexlor's trading tools, Chart Skin Pro, online shopping and local stays in Sri Lanka, built around clarity, quality and progress." />
-
     <title>Vexlor | Trading Tools & Digital Services in Sri Lanka</title>
-
-    <!-- Icons / PWA -->
-    <link rel="preload" href="/vexlor-mark.svg" as="image" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
-    <link rel="icon" href="/vexlor-mark.svg" type="image/svg+xml" sizes="any" />
+    <link rel="preload" href="/vexlor-mascot.svg" as="image" type="image/svg+xml" />
+    <link rel="icon" href="/vexlor-mascot.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Vexlor" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-
     <noscript><style>
       .risk-demo__fields, .risk-demo__actions, .risk-demo__reset, .preview-toggle, .theme-toggle, .burger { display: none !important; }
       @media (max-width: 820px) {
@@ -73,13 +55,9 @@
         .hero { padding-top: 40px !important; }
       }
     </style></noscript>
-
-    <!-- Production structured data is generated from src/data/seo.js during prerendering. -->
   </head>
   <body>
-    
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    
   </body>
 </html>

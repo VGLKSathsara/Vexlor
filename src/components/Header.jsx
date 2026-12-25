@@ -143,7 +143,7 @@ export default function Header() {
       <div className="progress" ref={barRef} aria-hidden="true" />
       <div className="header__bar">
         <a href="#home" className="brand" onClick={go} aria-label="Vexlor home">
-          <img src="/vexlor-mark.svg" width="30" height="30" alt="" className="brand__mark" />
+          <img src="/vexlor-mascot.svg" width="30" height="30" alt="" className="brand__mark" />
           <span className="brand__text">Vexlor</span>
         </a>
 
