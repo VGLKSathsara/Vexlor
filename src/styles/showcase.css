@@ -198,3 +198,38 @@
   .project-card, .pricing-card, .project-card__preview img { transition: none; }
   .project-card:is(:hover, :focus-within), .pricing-card:is(:hover, :focus-within) { transform: none; }
 }
+
+/* Translucent surfaces let the blurred aurora show through subtly. */
+.project-card, .pricing-card, .risk-demo {
+  background: rgb(24 15 42 / .58);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+  border-color: rgb(217 184 255 / .16);
+}
+.project-card:is(:hover, :focus-within), .pricing-card:is(:hover, :focus-within) {
+  background: rgb(34 19 58 / .72);
+  border-color: rgb(185 75 255 / .48);
+}
+:root[data-theme="light"] .project-card,
+:root[data-theme="light"] .pricing-card,
+:root[data-theme="light"] .risk-demo {
+  background: rgb(255 255 255 / .64);
+  border-color: rgb(95 25 181 / .13);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+:root[data-theme="light"] .project-card:is(:hover, :focus-within),
+:root[data-theme="light"] .pricing-card:is(:hover, :focus-within) {
+  background: rgb(255 255 255 / .82);
+  border-color: rgb(118 36 214 / .35);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .project-card, .pricing-card, .risk-demo,
+  :root[data-theme="light"] .project-card,
+  :root[data-theme="light"] .pricing-card,
+  :root[data-theme="light"] .risk-demo {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--color-canvas);
+  }
+}
