@@ -41,7 +41,7 @@ export const SERVICES = [
     url: "https://lost-size-calculator-frontend.vercel.app",
     path: "/premium-lot-calculator",
     cta: "Open Service",
-    telegram: "https://t.me/PremiumLotCalculator",
+    telegram: "https://t.me/vexlor_lk",
   },
   {
     icon: "gift",
