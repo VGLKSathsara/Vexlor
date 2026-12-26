@@ -175,9 +175,9 @@ test("approved ribbon branding is consistent across the active logo and exported
   const mark = await readFile(new URL("../public/vexlor-mark.svg", import.meta.url), "utf8");
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
   assert.ok(mark.includes('viewBox="0 0 1000 1000"'));
-  assert.ok(mark.includes('#86C8FF'));
+  assert.ok(mark.includes('#D34DFF'));
   assert.ok(mark.includes('#FFFFFF'));
-  assert.ok(mark.includes('#0E111A'));
+  assert.ok(mark.includes('#070512'));
   const expected = brandAssets();
   assert.equal(mark.replaceAll("\r\n", "\n"), expected["vexlor-mark.svg"], "canonical SVG matches generator");
   assert.equal((html.match(/class="hero__mark-face"/g) ?? []).length, 1);
