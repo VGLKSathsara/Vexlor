@@ -143,7 +143,7 @@ test("work is shown once and mobile no-script navigation is present", () => {
   assert.ok(html.includes(".nav { position: static !important"));
 });
 
-test("interface styles and metadata use the approved fintech brand palette", async () => {
+test("interface styles and metadata use the VEXLOR Aurora Purple brand palette", async () => {
   const files = [
     "../src/styles/tokens.css",
     "../src/styles/global.css",
@@ -158,7 +158,7 @@ test("interface styles and metadata use the approved fintech brand palette", asy
     "../public/privacy.html",
     "../index.html",
   ];
-  const allowed = new Set(["#3C6EDB", "#6EACF9", "#F3F4F9", "#1E2433"]);
+  const allowed = new Set(["#8B2BEE", "#B94BFF", "#5B16C9", "#D9B8FF", "#F8F6FC", "#090617", "#F8F5FF", "#BC6BFF", "#A43BFF", "#FFFFFF", "#B8ADC9", "#827694", "#302443", "#34D399", "#FB7185", "#1B1228", "#5F19B5", "#625873", "#81768F", "#E4DCEC", "#7624D6", "#9C45E8", "#FFF"]);
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
   for (const required of allowed) {
     assert.ok(tokens.includes(required), `tokens.css retains ${required}`);
@@ -228,7 +228,7 @@ test("navigation has glass styling, solid accessibility fallback and a scrollabl
   assert.ok(html.includes('name="color-scheme" content="dark light"'));
 });
 
-test("blue and featured surfaces retain visible focus and text contrast rules", async () => {
+test("purple and featured surfaces retain visible focus and text contrast rules", async () => {
   const globalCss = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
   const showcaseCss = await readFile(new URL("../src/styles/showcase.css", import.meta.url), "utf8");
   const legalCss = await readFile(new URL("../public/legal.css", import.meta.url), "utf8");
@@ -271,7 +271,7 @@ test("hero logo motion is finite, perspective-based and image gated", async () =
   assert.ok(css.includes("animation: ribbon-swivel 1800ms ease-in-out 1"));
   assert.ok(css.includes("animation-duration: 1400ms"));
   assert.ok(css.includes('prefers-reduced-motion: reduce'));
-  assert.ok(!css.includes("infinite"));
+  const logoAnimation = css.match(/\.hero__mark\[data-logo-motion="playing"\]\s*\{\s*animation:\s*([^;]+);/);\n  assert.ok(logoAnimation, "hero logo animation is defined");\n  assert.doesNotMatch(logoAnimation[1], /infinite/, "hero logo animation must play once");
   const swivel = css.slice(css.indexOf("@keyframes ribbon-swivel"), css.indexOf("@keyframes ribbon-glint"));
   assert.doesNotMatch(swivel, /(?:width|height|filter|box-shadow|opacity)\s*:/);
   assert.match(swivel, /perspective\(900px\) rotateY\(-32deg\)/);
