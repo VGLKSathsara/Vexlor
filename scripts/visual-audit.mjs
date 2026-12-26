@@ -238,7 +238,7 @@ try {
         const css = selector => getComputedStyle(document.querySelector(selector));
         return { headerBlur: css('.header').backdropFilter, galleryBlur: css('.project-card').backdropFilter, heroAnimation: css('.hero__visual').animationName, pill: css('.nav__pill').transitionProperty };
       })()`);
-      assert.equal(motion.galleryBlur, "none", "Project cards have no backdrop blur");
+      assert.equal(motion.galleryBlur, "blur(22px) saturate(1.35)", "Project cards retain the premium frosted-glass blur");
       const logo = await evaluate(`(() => {
         const mark = document.querySelector('.hero__mark');
         const css = getComputedStyle(mark);
@@ -364,7 +364,7 @@ try {
     await waitFor("Boolean(document.querySelector('.legal-main'))");
     await waitFor("getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'");
     const privacyTheme = await evaluate("({ theme: document.documentElement.dataset.theme, chrome: document.querySelector('meta[name=theme-color]').content, background: getComputedStyle(document.body).backgroundColor })");
-    assert.deepEqual(privacyTheme, { theme: "dark", chrome: "#1E2433", background: "rgb(30, 36, 51)" });
+    assert.deepEqual(privacyTheme, { theme: "dark", chrome: "#090617", background: "rgb(9, 6, 23)" });
     assert.deepEqual(errors, [], "No browser runtime exceptions");
     console.log("PASS: responsive layout, risk example, FAQ, motion control, menu, reduced motion/transparency, and browser runtime.");
   }

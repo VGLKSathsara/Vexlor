@@ -107,3 +107,104 @@
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .hero__mark[data-logo-motion="playing"]::after { display: none; }
 }
+
+/* Aurora atmosphere: slow, layered light with no particle or snow effects. */
+body { background: transparent; }
+#root { position: relative; z-index: 1; }
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: -18%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 38% at 12% 12%, rgb(91 22 201 / .22), transparent 72%),
+    radial-gradient(ellipse 30% 34% at 84% 24%, rgb(185 75 255 / .13), transparent 74%),
+    radial-gradient(ellipse 38% 30% at 62% 88%, rgb(139 43 238 / .12), transparent 75%);
+  filter: blur(28px);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse 58% 82% at 82% 46%, rgb(139 43 238 / .20), transparent 72%),
+    radial-gradient(ellipse 42% 62% at 12% 8%, rgb(91 22 201 / .16), transparent 72%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(52vw, 680px);
+  aspect-ratio: 1;
+  right: -13%;
+  top: -35%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(185 75 255 / .20), rgb(91 22 201 / .07) 42%, transparent 70%);
+  filter: blur(24px);
+  animation: aurora-orbit 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.hero__visual::before {
+  background:
+    radial-gradient(ellipse 44% 58%, rgb(139 43 238 / .42), transparent 82%),
+    radial-gradient(ellipse 38% 42% at 70% 35%, rgb(185 75 255 / .20), transparent 80%);
+}
+.hero__mark { filter: drop-shadow(0 18px 30px rgb(139 43 238 / .25)); }
+@keyframes aurora-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to { transform: translate3d(2%, 2%, 0) scale(1.08); }
+}
+@keyframes aurora-orbit {
+  from { transform: translate3d(-4%, 0, 0) scale(.94); opacity: .72; }
+  to { transform: translate3d(5%, 7%, 0) scale(1.08); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, .hero::after { animation: none !important; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body::before, .hero::after { opacity: .35; filter: none; }
+}
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 34% 38% at 12% 12%, rgb(139 43 238 / .12), transparent 72%),
+    radial-gradient(ellipse 30% 34% at 84% 24%, rgb(185 75 255 / .10), transparent 74%),
+    radial-gradient(ellipse 38% 30% at 62% 88%, rgb(91 22 201 / .08), transparent 75%);
+}
+:root[data-theme="light"] .hero {
+  background:
+    radial-gradient(ellipse 58% 82% at 82% 46%, rgb(139 43 238 / .11), transparent 72%),
+    radial-gradient(ellipse 42% 62% at 12% 8%, rgb(91 22 201 / .08), transparent 72%);
+}
+
+/* Premium blurred aurora layers: ambient light stays behind interactive content. */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: -24%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 26rem 22rem at 18% 38%, rgb(139 43 238 / .17), transparent 74%),
+    radial-gradient(ellipse 30rem 25rem at 78% 62%, rgb(185 75 255 / .13), transparent 76%),
+    radial-gradient(ellipse 22rem 18rem at 52% 8%, rgb(91 22 201 / .13), transparent 75%);
+  filter: blur(72px);
+  opacity: .9;
+  transform: translate3d(0,0,0);
+  animation: aurora-breathe 32s ease-in-out infinite alternate;
+}
+@keyframes aurora-breathe {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(.98); }
+  100% { transform: translate3d(1.5%, 1.5%, 0) scale(1.04); }
+}
+:root[data-theme="light"] body::after {
+  background:
+    radial-gradient(ellipse 26rem 22rem at 18% 38%, rgb(139 43 238 / .10), transparent 74%),
+    radial-gradient(ellipse 30rem 25rem at 78% 62%, rgb(185 75 255 / .09), transparent 76%),
+    radial-gradient(ellipse 22rem 18rem at 52% 8%, rgb(91 22 201 / .07), transparent 75%);
+  opacity: .8;
+}
+@media (prefers-reduced-motion: reduce) { body::after { animation: none !important; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body::after { opacity: .3; filter: blur(24px); }
+}

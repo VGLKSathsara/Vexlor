@@ -26,14 +26,32 @@ jobs:
           google-chrome --headless=new --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9230 --user-data-dir="$(mktemp -d)" about:blank > /tmp/vexlor-chrome.log 2>&1 &
           chrome_pid=$!
           trap 'kill "$server_pid" "$chrome_pid" 2>/dev/null || true' EXIT
-          for attempt in {1..30}; do
-            if curl -fsS http://127.0.0.1:5173/ > /dev/null && curl -fsS http://127.0.0.1:9230/json > /dev/null; then
+          ready=false
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1:5173/ > /dev/null 2>&1 && curl -fsS http://127.0.0.1:9230/json > /dev/null 2>&1; then
+              ready=true
               break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              echo "Vite preview exited before becoming ready."
+              cat /tmp/vexlor-preview.log
+              exit 1
+            fi
+            if ! kill -0 "$chrome_pid" 2>/dev/null; then
+              echo "Headless Chrome exited before becoming ready."
+              cat /tmp/vexlor-chrome.log
+              exit 1
             fi
             sleep 1
           done
-          curl -fsS http://127.0.0.1:5173/ > /dev/null
-          curl -fsS http://127.0.0.1:9230/json > /dev/null
+          if [ "$ready" != true ]; then
+            echo "Browser audit services did not become ready within 60 seconds."
+            echo "--- Vite preview log ---"
+            cat /tmp/vexlor-preview.log
+            echo "--- Chrome log ---"
+            cat /tmp/vexlor-chrome.log
+            exit 1
+          fi
           node scripts/visual-audit.mjs http://127.0.0.1:5173/
       - name: Upload browser audit screenshots
         if: always()

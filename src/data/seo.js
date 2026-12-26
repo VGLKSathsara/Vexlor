@@ -8,7 +8,7 @@ export const SITE_DESCRIPTION = "Explore Vexlor's trading tools, Chart Skin Pro,
 
 export const BRAND_LOGO_URL = SITE_URL + "icon-512.png";
 export const BRAND_SOCIAL_URL = SITE_URL + "vexlor-ribbon-social.png";
-export const BRAND_SOCIAL_ALT = "Vexlor wordmark beneath a blue and white ribbon V on a dark rounded-square icon";
+export const BRAND_SOCIAL_ALT = "Vexlor wordmark beneath a white and purple ribbon V on a deep-purple rounded-square icon";
 
 const organizationId = `${SITE_URL}#organization`;
 const websiteId = `${SITE_URL}#website`;
@@ -127,7 +127,7 @@ export function siteStructuredData() {
           url: BRAND_LOGO_URL,
           contentUrl: BRAND_LOGO_URL,
           encodingFormat: "image/png",
-          caption: "Vexlor blue and white ribbon V logo",
+          caption: "Vexlor white and purple ribbon V logo",
           width: 512,
           height: 512,
         },

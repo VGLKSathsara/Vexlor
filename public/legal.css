@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Arial, sans-serif;
-  --legal-canvas: #1E2433;
-  --legal-text: #F3F4F9;
+  --legal-canvas: #090617;
+  --legal-text: #F8F6FC;
   --legal-muted: rgb(243 244 249 / 0.84);
   --legal-meta: rgb(243 244 249 / 0.78);
   --legal-border: rgb(243 244 249 / 0.22);
-  --legal-link: #6EACF9;
+  --legal-link: #B94BFF;
   background: var(--legal-canvas);
   color: var(--legal-text);
 }
@@ -29,7 +29,7 @@ a {
 }
 
 a:focus-visible {
-  outline: 3px solid #6EACF9;
+  outline: 3px solid #B94BFF;
   outline-offset: 3px;
 }
 
