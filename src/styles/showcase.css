@@ -175,3 +175,26 @@
   .risk-demo__result { padding: min(1.25rem, 4vw); }
   .pricing-card { padding: min(1.4rem, 6vw); }
 }
+
+/* Elevated cards and purposeful hover depth */
+.project-card, .pricing-card, .risk-demo {
+  border-color: color-mix(in srgb, var(--color-link) 13%, var(--color-border));
+  box-shadow: 0 14px 44px rgb(3 1 12 / .12);
+}
+.project-card, .pricing-card {
+  transition: transform 360ms var(--ease-fluid), border-color 240ms ease, box-shadow 360ms ease, background-color 240ms ease;
+}
+.project-card:is(:hover, :focus-within), .pricing-card:is(:hover, :focus-within) {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--color-link) 58%, var(--color-border));
+  box-shadow: 0 22px 56px rgb(3 1 12 / .24), 0 0 32px rgb(139 43 238 / .10);
+}
+.project-card__preview img { transition: transform 700ms var(--ease-fluid), filter 500ms ease; }
+.project-card:hover .project-card__preview img { transform: scale(1.035); }
+.pricing-card--featured { box-shadow: inset 0 3px var(--color-featured), 0 18px 54px rgb(139 43 238 / .12); }
+.pricing-card__badge { background: linear-gradient(110deg, #8B2BEE, #B94BFF); color: #fff; }
+.risk-demo { background: color-mix(in srgb, var(--color-canvas) 86%, var(--color-accent)); backdrop-filter: blur(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .pricing-card, .project-card__preview img { transition: none; }
+  .project-card:is(:hover, :focus-within), .pricing-card:is(:hover, :focus-within) { transform: none; }
+}
