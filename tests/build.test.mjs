@@ -271,7 +271,9 @@ test("hero logo motion is finite, perspective-based and image gated", async () =
   assert.ok(css.includes("animation: ribbon-swivel 1800ms ease-in-out 1"));
   assert.ok(css.includes("animation-duration: 1400ms"));
   assert.ok(css.includes('prefers-reduced-motion: reduce'));
-  const logoAnimation = css.match(/\.hero__mark\[data-logo-motion="playing"\]\s*\{\s*animation:\s*([^;]+);/);\n  assert.ok(logoAnimation, "hero logo animation is defined");\n  assert.doesNotMatch(logoAnimation[1], /infinite/, "hero logo animation must play once");
+  const logoAnimation = css.match(/\.hero__mark\[data-logo-motion="playing"\]\s*\{\s*animation:\s*([^;]+);/);
+  assert.ok(logoAnimation, "hero logo animation is defined");
+  assert.doesNotMatch(logoAnimation[1], /infinite/, "hero logo animation must play once");
   const swivel = css.slice(css.indexOf("@keyframes ribbon-swivel"), css.indexOf("@keyframes ribbon-glint"));
   assert.doesNotMatch(swivel, /(?:width|height|filter|box-shadow|opacity)\s*:/);
   assert.match(swivel, /perspective\(900px\) rotateY\(-32deg\)/);
