@@ -273,3 +273,14 @@ a { text-decoration: none; }
     box-shadow: none;
   }
 }
+
+/* Keep the mobile header crisp and performant; reserve glass blur for cards. */
+@media (max-width: 51.25rem), (pointer: coarse) {
+  .header, .header.is-scrolled,
+  :root[data-theme="light"] .header,
+  :root[data-theme="light"] .header.is-scrolled {
+    background: var(--color-canvas);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
