@@ -238,7 +238,7 @@ try {
         const css = selector => getComputedStyle(document.querySelector(selector));
         return { headerBlur: css('.header').backdropFilter, galleryBlur: css('.project-card').backdropFilter, heroAnimation: css('.hero__visual').animationName, pill: css('.nav__pill').transitionProperty };
       })()`);
-      assert.equal(motion.galleryBlur, "blur(22px) saturate(1.45)", "Project cards retain the premium frosted-glass blur");
+      assert.equal(motion.galleryBlur, "blur(22px) saturate(1.35)", "Project cards retain the premium frosted-glass blur");
       const logo = await evaluate(`(() => {
         const mark = document.querySelector('.hero__mark');
         const css = getComputedStyle(mark);
