@@ -364,7 +364,7 @@ try {
     await waitFor("Boolean(document.querySelector('.legal-main'))");
     await waitFor("getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'");
     const privacyTheme = await evaluate("({ theme: document.documentElement.dataset.theme, chrome: document.querySelector('meta[name=theme-color]').content, background: getComputedStyle(document.body).backgroundColor })");
-    assert.deepEqual(privacyTheme, { theme: "dark", chrome: "#1E2433", background: "rgb(30, 36, 51)" });
+    assert.deepEqual(privacyTheme, { theme: "dark", chrome: "#090617", background: "rgb(9, 6, 23)" });
     assert.deepEqual(errors, [], "No browser runtime exceptions");
     console.log("PASS: responsive layout, risk example, FAQ, motion control, menu, reduced motion/transparency, and browser runtime.");
   }
