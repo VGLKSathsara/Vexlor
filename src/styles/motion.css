@@ -176,3 +176,35 @@ body::before {
     radial-gradient(ellipse 58% 82% at 82% 46%, rgb(139 43 238 / .11), transparent 72%),
     radial-gradient(ellipse 42% 62% at 12% 8%, rgb(91 22 201 / .08), transparent 72%);
 }
+
+/* Premium blurred aurora layers: ambient light stays behind interactive content. */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: -24%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 26rem 22rem at 18% 38%, rgb(139 43 238 / .17), transparent 74%),
+    radial-gradient(ellipse 30rem 25rem at 78% 62%, rgb(185 75 255 / .13), transparent 76%),
+    radial-gradient(ellipse 22rem 18rem at 52% 8%, rgb(91 22 201 / .13), transparent 75%);
+  filter: blur(72px);
+  opacity: .9;
+  transform: translate3d(0,0,0);
+  animation: aurora-breathe 32s ease-in-out infinite alternate;
+}
+@keyframes aurora-breathe {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(.98); }
+  100% { transform: translate3d(1.5%, 1.5%, 0) scale(1.04); }
+}
+:root[data-theme="light"] body::after {
+  background:
+    radial-gradient(ellipse 26rem 22rem at 18% 38%, rgb(139 43 238 / .10), transparent 74%),
+    radial-gradient(ellipse 30rem 25rem at 78% 62%, rgb(185 75 255 / .09), transparent 76%),
+    radial-gradient(ellipse 22rem 18rem at 52% 8%, rgb(91 22 201 / .07), transparent 75%);
+  opacity: .8;
+}
+@media (prefers-reduced-motion: reduce) { body::after { animation: none !important; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body::after { opacity: .3; filter: blur(24px); }
+}
